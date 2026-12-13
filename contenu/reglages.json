@@ -1,0 +1,100 @@
+{
+  "misAJour": "13 décembre 2026",
+  "coordination": {
+    "telephone": "02 764 61 00"
+  },
+  "horsHoraires": {
+    "telephone": "",
+    "note": "Uniquement pour les appels urgents."
+  },
+  "horaires": {
+    "urgenceDebut": "8h",
+    "urgenceFin": "15h",
+    "nonUrgentDebut": "10h",
+    "nonUrgentFin": "12h"
+  },
+  "medecins": {
+    "telephone": ""
+  },
+  "autresContacts": [
+    {
+      "nom": "Psychologues",
+      "telephone": "02 764 82 74"
+    },
+    {
+      "nom": "Psychologues (second numéro)",
+      "telephone": "02 764 17 55"
+    },
+    {
+      "nom": "Assistante sociale",
+      "telephone": "02 764 98 47"
+    },
+    {
+      "nom": "Infirmière d'insuffisance cardiaque",
+      "telephone": "02 764 28 85"
+    }
+  ],
+  "destinataires": [
+    {
+      "groupe": "Coordination",
+      "choix": [
+        {
+          "nom": "Coordination de transplantation (boîte commune)",
+          "email": "transplantationcardiaque@saintluc.uclouvain.be",
+          "coche": true
+        }
+      ]
+    },
+    {
+      "groupe": "Coordinateurs de transplantation",
+      "choix": [
+        {
+          "nom": "Véronique Place",
+          "email": "veronique.place@saintluc.uclouvain.be"
+        },
+        {
+          "nom": "Catherine Van De Wyer",
+          "email": "catherine.vandewyer@uclouvain.be"
+        },
+        {
+          "nom": "Thierry Timmermans",
+          "email": "thierry.timmermans@uclouvain.be"
+        },
+        {
+          "nom": "Amir Soltani",
+          "email": "amir.soltani@saintluc.uclouvain.be"
+        }
+      ]
+    },
+    {
+      "groupe": "Cardiologues",
+      "replie": true,
+      "choix": [
+        {
+          "nom": "Dr Maria Badii",
+          "email": ""
+        },
+        {
+          "nom": "Pr Anne-Catherine Pouleur",
+          "email": ""
+        },
+        {
+          "nom": "Pr Olivier Gurné",
+          "email": ""
+        },
+        {
+          "nom": "Dr Camille Laivier",
+          "email": ""
+        }
+      ]
+    }
+  ],
+  "visitesProches": {
+    "soins-intensifs": {
+      "etage": "",
+      "route": "",
+      "heures": "",
+      "chemin": []
+    }
+  }
+}

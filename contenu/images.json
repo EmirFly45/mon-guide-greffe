@@ -1,0 +1,179 @@
+{
+ "radiographie": {
+  "images": [
+   {
+    "f": "radio-face.jpg",
+    "t": "De face",
+    "a": "Radiographie normale du thorax, de face"
+   },
+   {
+    "f": "radio-profil.jpg",
+    "t": "De profil",
+    "a": "Radiographie normale du thorax, de profil"
+   }
+  ],
+  "note": "Exemple d'une vraie radiographie normale. Les poumons apparaissent en noir, le cœur et les os en clair."
+ },
+ "carte": {
+  "images": [
+   {
+    "f": "carte-rappel.jpg",
+    "t": "Le rappel des précautions, sur la carte",
+    "a": "Carte de traitement : jamais sans nous contacter, interdits, un doute"
+   },
+   {
+    "f": "carte-interieur.jpg",
+    "t": "L'intérieur : la date, votre traitement au milieu et le prochain contrôle",
+    "a": "Intérieur vide de la carte de traitement"
+   }
+  ],
+  "note": "Modèle vide de la carte. La vôtre contient votre traitement du moment.",
+  "pile": 1
+ },
+ "prise-de-sang": {
+  "images": [
+   {
+    "f": "prise-de-sang.svg",
+    "t": "Une prise de sang au pli du coude. Elle dure quelques minutes.",
+    "a": "Illustration : une main gantée tient le petit tube relié au pli du coude, un garrot serre le haut du bras"
+   }
+  ]
+ },
+ "echographie": {
+  "images": [
+   {
+    "f": "echo-examen.jpg",
+    "t": "1. Vous êtes couché sur le côté gauche. 2. La sonde, avec un peu de gel, glisse sur la poitrine. 3. Elle vise le cœur. 4. L'image apparaît à l'écran. C'est indolore.",
+    "a": "Dessin médical : une personne couchée sur le côté gauche, le soignant pose la sonde sur sa poitrine, le cœur apparaît à l'écran"
+   },
+   {
+    "f": "echo-coeur.webp",
+    "t": "Ce que le médecin voit : un vrai cœur qui bat, vu par ultrasons.",
+    "a": "Échographie réelle en mouvement d'un cœur qui bat"
+   }
+  ],
+  "note": "Les ultrasons rebondissent sur le cœur et forment une image en mouvement.",
+  "pile": 1
+ },
+ "association": {
+  "logo": 1,
+  "images": [
+   {
+    "f": "logo-espoir.png",
+    "t": "Association Espoir des greffés cardiaques",
+    "a": "Logo de l'association Espoir : trois cœurs verts et un ruban bleu"
+   }
+  ]
+ },
+ "lvad-complet": {
+  "images": [
+   {
+    "f": "lvad-materiel-complet.jpg",
+    "t": "Le matériel principal du HeartMate 3",
+    "a": "Cinq éléments photographiés : la pompe, le contrôleur, deux batteries, le chargeur de batteries et l'alimentation sur secteur avec son câble"
+   }
+  ],
+  "note": "La pompe est dans le corps. Le reste du matériel est à l'extérieur. Les tailles ne sont pas comparables entre elles."
+ },
+ "lvad-porter": {
+  "images": [
+   {
+    "f": "lvad-gilet.jpg",
+    "t": "Le gilet : les batteries sur les côtés, le contrôleur à la ceinture",
+    "a": "Gilet noir avec deux étuis pour les batteries et une ceinture pour le contrôleur"
+   },
+   {
+    "f": "lvad-sacoche.jpg",
+    "t": "La sacoche : le contrôleur et les batteries dans un seul sac",
+    "a": "Sacoche noire à bandoulière"
+   }
+  ],
+  "note": "Demandez à l'équipe quel modèle vous convient."
+ },
+ "lvad-elements": {
+  "images": [
+   {
+    "f": "lvad-pompe.jpg",
+    "t": "1. La pompe",
+    "a": "Pompe HeartMate 3 en métal, photographiée seule"
+   },
+   {
+    "f": "lvad-cable.jpg",
+    "t": "2. Le câble : son bout se branche dans le contrôleur",
+    "a": "Embout métallique du câble devant sa prise sur le contrôleur"
+   },
+   {
+    "f": "lvad-controleur.jpg",
+    "t": "3. Le contrôleur",
+    "a": "Face avant du contrôleur HeartMate 3"
+   },
+   {
+    "f": "lvad-batterie.jpg",
+    "t": "4. Les batteries",
+    "a": "Batterie glissée dans son support"
+   }
+  ]
+ },
+ "lvad-materiel": {
+  "liste": 1,
+  "images": [
+   {
+    "f": "lvad-pompe.jpg",
+    "t": "La pompe",
+    "d": "Elle est à l'intérieur du corps, fixée au cœur, et pousse le sang.",
+    "a": "Pompe HeartMate 3 en métal, photographiée seule"
+   },
+   {
+    "f": "lvad-cable.jpg",
+    "t": "Le câble",
+    "d": "Il sort par la peau du ventre et relie la pompe au contrôleur. La photo montre son embout en métal et sa prise.",
+    "a": "Embout métallique du câble devant sa prise sur le contrôleur"
+   },
+   {
+    "f": "lvad-controleur.jpg",
+    "t": "Le contrôleur (la console)",
+    "d": "C'est le petit ordinateur qui fait fonctionner la pompe et vous prévient en cas de problème. Il montre la charge des batteries et les messages.",
+    "a": "Face avant du contrôleur HeartMate 3"
+   },
+   {
+    "f": "lvad-batterie.jpg",
+    "t": "Les deux batteries",
+    "d": "Elles alimentent la pompe quand vous vous déplacez.",
+    "a": "Batterie glissée dans son support"
+   },
+   {
+    "f": "lvad-secteur.jpg",
+    "t": "L'alimentation sur secteur",
+    "d": "Elle se branche sur une prise, par exemple la nuit.",
+    "a": "Boîtier d'alimentation gris et son long câble"
+   },
+   {
+    "f": "lvad-chargeur.jpg",
+    "t": "Le chargeur de batteries",
+    "d": "Il recharge les batteries que vous n'utilisez pas.",
+    "a": "Chargeur avec quatre batteries en place"
+   }
+  ]
+ },
+ "lvad-ensemble": {
+  "images": [
+   {
+    "f": "lvad-ensemble.jpg",
+    "t": "Le contrôleur relié à ses deux batteries, avec deux batteries de réserve",
+    "a": "Contrôleur et quatre batteries posés sur une table, deux mains assemblent une batterie et son support"
+   }
+  ]
+ },
+ "credits": [
+  "Logo de l'association Espoir des greffés cardiaques : © Association Espoir, repris de son site internet.",
+  "Radiographies de face et de profil : Mikael Häggström, domaine public (CC0), Wikimedia Commons.",
+  "Pompe, câble, contrôleur, batterie, chargeur, alimentation, gilet et sacoche : © Abbott, guides officiels du HeartMate 3 pour les patients. Images recadrées et assemblées.",
+  "Ensemble du matériel sur une table : étude comparative CorWave et HeartMate 3, 2026, article PMC13021134, licence CC BY 4.0. Image recadrée.",
+  "Boîtes et comprimés : © Medipim, photothèque des pharmacies belges. Images recadrées.",
+  "Dessin de l'échographie : National Heart, Lung, and Blood Institute (États-Unis), domaine public. Textes remplacés par des numéros.",
+  "Échographie en mouvement : « Valves Of Heart Ultrasound », domaine public, Wikimedia Commons.",
+  "Biopsie, coronarographie et cathétérisme : dessins repris des cours d'éducation thérapeutique de l'équipe.",
+  "Carte de traitement : modèle de l'équipe, sans les coordonnées.",
+  "Dessins des médicaments : réalisés d'après les descriptions des notices officielles belges et européennes."
+ ]
+}

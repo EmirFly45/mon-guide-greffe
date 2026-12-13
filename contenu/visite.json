@@ -1,0 +1,143 @@
+{
+ "etapes": [
+  {
+   "titre": "Avant de partir",
+   "heure": "Le matin",
+   "etage": "",
+   "route": "",
+   "texte": [
+    "Restez à jeun. Vous pouvez boire de l'eau.",
+    "Ne prenez pas encore vos médicaments du matin, mais emportez-les.",
+    "Prenez votre carte de médicaments à jour et vos résultats d'examens réalisés ailleurs."
+   ],
+   "chemin": [],
+   "icone": "maison",
+   "court": "Départ à jeun"
+  },
+  {
+   "titre": "Inscription aux bornes",
+   "heure": "Avant 8h00",
+   "etage": "0",
+   "route": "",
+   "texte": [
+    "Inscrivez-vous aux bornes de consultation, à l'entrée de l'hôpital."
+   ],
+   "chemin": [],
+   "icone": "liste",
+   "court": "Inscrip­tion"
+  },
+  {
+   "titre": "Bureau de la transplantation",
+   "heure": "8h00",
+   "etage": "+6",
+   "route": "65",
+   "texte": [
+    "Un coordinateur prend vos paramètres et fait votre prise de sang.",
+    "Il vérifie vos médicaments et répond à vos questions."
+   ],
+   "chemin": [],
+   "icone": "goutte",
+   "court": "Prise de sang",
+   "examen": "prise-de-sang"
+  },
+  {
+   "titre": "Prise de vos médicaments",
+   "heure": "Après la prise de sang",
+   "etage": "+6",
+   "route": "",
+   "texte": [
+    "Vous pouvez maintenant prendre vos médicaments du matin."
+   ],
+   "chemin": [],
+   "icone": "pilule",
+   "court": "Médica­ments"
+  },
+  {
+   "titre": "Biopsie cardiaque, si elle est prévue",
+   "heure": "Matinée",
+   "etage": "−1",
+   "route": "355",
+   "texte": [
+    "La radiographie du thorax se fait toujours après la biopsie."
+   ],
+   "chemin": [],
+   "examen": "biopsie",
+   "icone": "catheter",
+   "court": "Biopsie*"
+  },
+  {
+   "titre": "Radiographie du thorax",
+   "heure": "Matinée",
+   "etage": "−2",
+   "route": "610",
+   "texte": [
+    "Deux images : de face et de profil."
+   ],
+   "chemin": [],
+   "examen": "radiographie",
+   "icone": "poumons",
+   "court": "Radio­graphie"
+  },
+  {
+   "titre": "Électrocardiogramme",
+   "heure": "Matinée",
+   "etage": "−2",
+   "route": "555",
+   "texte": [
+    "L'activité électrique de votre cœur est enregistrée."
+   ],
+   "chemin": [],
+   "examen": "electrocardiogramme",
+   "icone": "ecg",
+   "court": "Électro­cardio­gramme"
+  },
+  {
+   "titre": "Échographie cardiaque, si elle est prévue",
+   "heure": "Matinée",
+   "etage": "−2",
+   "route": "588",
+   "texte": [
+    "Le médecin décide si cet examen est utile."
+   ],
+   "chemin": [],
+   "examen": "echographie",
+   "icone": "ultrason",
+   "court": "Écho­graphie*"
+  },
+  {
+   "titre": "Consultation avec le médecin",
+   "heure": "À partir de 13h00",
+   "etage": "−2",
+   "route": "555",
+   "texte": [
+    "Le médecin vous examine et vous donne vos résultats.",
+    "Il adapte votre traitement si nécessaire et fixe le prochain rendez-vous."
+   ],
+   "chemin": [],
+   "icone": "medecin",
+   "court": "Consul­tation"
+  }
+ ],
+ "suivi": [
+  [
+   "3 premiers mois",
+   "Toutes les 2 semaines"
+  ],
+  [
+   "Jusqu'au 6e mois",
+   "Tous les mois"
+  ],
+  [
+   "Jusqu'à 1 an",
+   "Toutes les 6 semaines"
+  ],
+  [
+   "2e année",
+   "Tous les 3 mois"
+  ],
+  [
+   "À partir de 2 ans",
+   "Tous les 6 mois"
+  ]
+ ]
+}

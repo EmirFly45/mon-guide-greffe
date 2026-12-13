@@ -1,0 +1,58 @@
+{
+ "tacrolimus": [
+  {"nom": "Prograft® 0,5 mg", "photo": "prograft-0-5.jpg", "forme": "gelule", "c": "#f7edb5", "b": "#f7edb5", "encre": "#a3161c", "t1": "0,5 mg", "t2": "ƒ 607", "desc": "Gélule jaune clair, inscriptions rouges"},
+  {"nom": "Prograft® 1 mg", "photo": "prograft-1.jpg", "forme": "gelule", "c": "#ffffff", "b": "#ffffff", "encre": "#a3161c", "t1": "1 mg", "t2": "ƒ 617", "desc": "Gélule blanche, inscriptions rouges"},
+  {"nom": "Prograft® 5 mg", "photo": "prograft-5.jpg", "forme": "gelule", "c": "#93605b", "b": "#93605b", "encre": "#ffffff", "t1": "5 mg", "t2": "ƒ 657", "desc": "Gélule gris-rouge, inscriptions blanches"},
+  {"nom": "Adoport® 0,5 mg", "photo": "adoport-0-5.jpg", "forme": "gelule", "c": "#f3e6bd", "b": "#ffffff", "encre": "#14213d", "t1": "", "t2": "", "desc": "Corps blanc, coiffe ivoire"},
+  {"nom": "Adoport® 1 mg", "photo": "adoport-1.jpg", "forme": "gelule", "c": "#c79f74", "b": "#ffffff", "encre": "#14213d", "t1": "", "t2": "", "desc": "Corps blanc, coiffe brun clair"},
+  {"nom": "Adoport® 2 mg", "photo": "adoport-2.jpg", "forme": "gelule", "c": "#4d9a6c", "b": "#4d9a6c", "encre": "#000000", "t1": "2 mg", "t2": "", "desc": "Gélule vert foncé, inscription noire"},
+  {"nom": "Adoport® 5 mg", "photo": "adoport-5.jpg", "forme": "gelule", "c": "#ee8a2c", "b": "#ffffff", "encre": "#14213d", "t1": "", "t2": "", "desc": "Corps blanc, coiffe orange"},
+  {"nom": "Advagraf® 0,5 mg", "photo": "advagraf-0-5.jpg", "forme": "gelule", "c": "#f7edb5", "b": "#f3a75f", "encre": "#a3161c", "t1": "0.5 mg", "t2": "ƒ 647", "desc": "Coiffe jaune clair, corps orange, inscriptions rouges"},
+  {"nom": "Advagraf® 1 mg", "photo": "advagraf-1.jpg", "forme": "gelule", "c": "#ffffff", "b": "#f3a75f", "encre": "#a3161c", "t1": "1 mg", "t2": "ƒ 677", "desc": "Coiffe blanche, corps orange, inscriptions rouges"},
+  {"nom": "Advagraf® 3 mg", "photo": "advagraf-3.jpg", "forme": "gelule", "c": "#f3a75f", "b": "#f3a75f", "encre": "#a3161c", "t1": "3 mg", "t2": "ƒ 637", "desc": "Gélule orange, inscriptions rouges"},
+  {"nom": "Advagraf® 5 mg", "photo": "advagraf-5.jpg", "forme": "gelule", "c": "#c9a6a0", "b": "#f3a75f", "encre": "#a3161c", "t1": "5 mg", "t2": "ƒ 687", "desc": "Coiffe gris-rouge, corps orange, inscriptions rouges"}
+ ],
+ "ciclosporine": [
+  {"nom": "Néoral® 10 mg", "photo": "neoral-10.jpg", "forme": "ovale", "c": "#f8f0cf", "t1": "NVR 10", "verso": "", "desc": "Capsule ovale, jaune à blanche, inscription rouge", "encre": "#a3161c"},
+  {"nom": "Néoral® 25 mg", "photo": "neoral-25.jpg", "forme": "ovale", "c": "#c3ced6", "t1": "NVR 25mg", "verso": "", "desc": "Capsule ovale, bleue à grise, inscription rouge", "encre": "#a3161c"},
+  {"nom": "Néoral® 50 mg", "photo": "neoral-50.jpg", "forme": "oblong", "c": "#f8f0cf", "t1": "NVR 50mg", "verso": "", "desc": "Capsule allongée, jaune à blanche, inscription rouge", "encre": "#a3161c"},
+  {"nom": "Néoral® 100 mg", "photo": "neoral-100.jpg", "forme": "oblong", "c": "#c3ced6", "t1": "NVR 100mg", "verso": "", "desc": "Capsule allongée, bleue à grise, inscription rouge", "encre": "#a3161c"}
+ ],
+ "mycophenolate": [
+  {"nom": "Cellcept® 250 mg", "photo": "cellcept-250.jpg", "forme": "gelule", "c": "#7fabd6", "b": "#c58a5f", "encre": "#000000", "t1": "CellCept 250", "t2": "Roche", "desc": "Gélule bleue et marron, inscriptions noires"},
+  {"nom": "Cellcept® 500 mg", "photo": "cellcept-500.jpg", "forme": "oblong", "c": "#c6b3d6", "t1": "CellCept 500", "verso": "Roche", "desc": "Comprimé allongé, couleur lavande"}
+ ],
+ "methylprednisolone": [
+  {"nom": "Medrol® 4 mg", "photo": "medrol-4.jpg", "forme": "ovale", "c": "#ffffff", "t1": "MEDROL 4", "verso": "croix", "desc": "Comprimé blanc, ovale, double barre au dos"},
+  {"nom": "Medrol® 16 mg", "photo": "medrol-16.jpg", "forme": "ovale", "c": "#ffffff", "t1": "MEDROL 16", "verso": "croix", "desc": "Comprimé blanc, ovale et bombé, croix au dos"},
+  {"nom": "Medrol® 32 mg", "photo": "medrol-32.jpg", "forme": "ovale", "c": "#ffffff", "t1": "UPJOHN 176", "verso": "croix", "desc": "Comprimé blanc, ovale et bombé, croix au dos"}
+ ],
+ "azathioprine": [
+  {"nom": "Imuran® 25 mg", "photo": "imuran-25.jpg", "desc": "La boîte porte le nom « Imuran mitis »"},
+  {"nom": "Imuran® 50 mg", "photo": "imuran-50.jpg", "desc": ""}
+ ],
+ "aspirine": [
+  {"nom": "Asaflow® 80 mg", "photo": "asaflow-80.jpg", "comprime": "comprime-asaflow-80.jpg", "desc": "Petit comprimé blanc, rond, environ 6 mm"},
+  {"nom": "Asaflow® 160 mg", "photo": "asaflow-160.jpg", "comprime": "comprime-asaflow-160.jpg", "desc": "Comprimé blanc, rond, environ 8 mm"},
+  {"nom": "Asa EG® 100 mg", "photo": "asa-eg-100.jpg", "forme": "rond", "c": "#ffffff", "t1": "", "verso": "", "desc": "Comprimé blanc, rond et bombé"},
+  {"nom": "Cardioaspirine® 100 mg", "photo": "cardioaspirine-100.jpg", "comprime": "comprime-cardioaspirine-100.jpg", "desc": "Comprimé blanc, rond, environ 7 mm"}
+ ],
+ "pravastatine": [
+  {"nom": "Pravastatine Sandoz® 20 mg", "photo": "pravastatine-20.jpg", "forme": "ovale", "c": "#dfc7a5", "t1": "P 20", "verso": "barre", "desc": "Comprimé ovale, brun clair marbré, barre de cassure"},
+  {"nom": "Pravastatine Sandoz® 40 mg", "photo": "pravastatine-40.jpg", "forme": "ovale", "c": "#dfc7a5", "t1": "P 40", "verso": "barre", "desc": "Comprimé ovale, brun clair marbré, barre de cassure"}
+ ],
+ "pantoprazole": [
+  {"nom": "Pantomed® 20 mg", "photo": "pantomed-20.jpg", "forme": "ovale", "c": "#f4d35e", "t1": "P20", "verso": "", "desc": "Comprimé jaune, ovale et bombé"},
+  {"nom": "Pantomed® 40 mg", "photo": "pantomed-40.jpg", "forme": "ovale", "c": "#f4d35e", "t1": "P40", "verso": "", "desc": "Comprimé jaune, ovale et bombé"}
+ ],
+ "valganciclovir": [
+  {"nom": "Valganciclovir Sandoz® 450 mg", "photo": "valganciclovir-450.jpg", "forme": "ovale", "c": "#f0b7c0", "t1": "J", "verso": "156", "desc": "Comprimé rose, ovale et bombé", "encre": "#14213d"}
+ ],
+ "cotrimoxazole": [
+  {"nom": "Bactrim® Forte 800 mg / 160 mg", "photo": "bactrim-forte.jpg", "forme": "oblong", "c": "#ffffff", "t1": "BACTRIM 800+160", "verso": "barre", "desc": "Comprimé blanc, allongé, barre de cassure"}
+ ],
+ "acenocoumarol": [
+  {"nom": "Sintrom® 1 mg", "photo": "sintrom-1.jpg", "forme": "rond", "c": "#ffffff", "t1": "CG", "verso": "AA", "desc": "Comprimé blanc, rond et plat"},
+  {"nom": "Sintrom® 4 mg", "photo": "sintrom-4.jpg", "forme": "rond", "c": "#ffffff", "t1": "CG", "verso": "croixA", "desc": "Comprimé blanc, rond et plat, croix et lettre A au dos"}
+ ]
+}

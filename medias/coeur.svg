@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Cœur humain avec ses artères coronaires">
+<defs>
+<radialGradient id="m" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#e8705f"/><stop offset=".35" stop-color="#c8402f"/><stop offset=".72" stop-color="#942019"/><stop offset="1" stop-color="#560d0c"/></radialGradient>
+<radialGradient id="at" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#d9695c"/><stop offset=".55" stop-color="#a8352b"/><stop offset="1" stop-color="#651412"/></radialGradient>
+<linearGradient id="ao" x1="0" x2="1" y2=".25"><stop offset="0" stop-color="#8f1714"/><stop offset=".35" stop-color="#ef6a58"/><stop offset=".6" stop-color="#d23a2d"/><stop offset="1" stop-color="#7d100f"/></linearGradient>
+<linearGradient id="ve" x1="0" x2="1"><stop offset="0" stop-color="#24407c"/><stop offset=".38" stop-color="#7d9ddb"/><stop offset=".65" stop-color="#4668b0"/><stop offset="1" stop-color="#1b2f60"/></linearGradient>
+<linearGradient id="pu" x1="0" y1="0" x2="1" y2=".5"><stop offset="0" stop-color="#2b4688"/><stop offset=".4" stop-color="#8aa6e0"/><stop offset=".7" stop-color="#4a69b3"/><stop offset="1" stop-color="#1d3266"/></linearGradient>
+<linearGradient id="co" x1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a70"/><stop offset=".5" stop-color="#e02d22"/><stop offset="1" stop-color="#9c0f0f"/></linearGradient>
+<filter id="b4" filterUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><feGaussianBlur stdDeviation="4"/></filter>
+<filter id="b12" filterUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><feGaussianBlur stdDeviation="12"/></filter>
+<filter id="b24" filterUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><feGaussianBlur stdDeviation="22"/></filter>
+<filter id="fi" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012 .07" numOctaves="4" seed="8"/><feColorMatrix values="0 0 0 0 .25  0 0 0 0 .02  0 0 0 0 .02  1.5 0 0 0 -.62"/></filter>
+<path id="V" d="M118 246C98 292 108 356 152 404C196 450 262 486 318 488C352 489 374 468 392 430C416 380 428 316 408 262C392 220 352 196 300 192C234 188 146 196 118 246Z"/>
+<clipPath id="cv"><use href="#V"/></clipPath>
+</defs>
+<ellipse cx="270" cy="494" rx="130" ry="11" fill="#000" opacity=".16" filter="url(#b4)"/>
+<!-- vaisseaux arrière -->
+<path d="M392 208C430 192 462 196 486 188L490 220C462 228 436 236 400 240Z" fill="url(#at)"/>
+<path d="M398 246C434 238 462 246 484 244L484 272C456 276 430 276 404 272Z" fill="url(#at)"/>
+<path d="M106 318C106 380 110 430 106 466L146 470C150 440 154 420 170 392L170 330Z" fill="url(#ve)"/>
+<path d="M112 24C116 80 112 130 108 196L162 200C162 136 164 78 166 24Z" fill="url(#ve)"/><ellipse cx="139" cy="24" rx="27" ry="8" fill="#16274f"/>
+<!-- branches de la crosse -->
+<path d="M214 84L206 14L236 10L244 80Z" fill="url(#ao)"/><ellipse cx="221" cy="12" rx="15" ry="5" fill="#5b0a0a"/>
+<path d="M262 74L262 8L284 8L286 76Z" fill="url(#ao)"/><ellipse cx="273" cy="8" rx="11" ry="4" fill="#5b0a0a"/>
+<path d="M306 84L318 16L340 20L332 96Z" fill="url(#ao)"/><ellipse cx="329" cy="18" rx="11" ry="4" fill="#5b0a0a"/>
+<path d="M330 128C372 128 412 116 452 112L458 154C420 160 378 172 336 172Z" fill="url(#pu)"/><ellipse cx="455" cy="133" rx="8" ry="21" fill="#16274f"/>
+<!-- aorte -->
+<path d="M178 226C170 168 168 112 212 78C254 48 320 58 346 102C358 124 364 160 366 214L314 214C314 170 310 136 296 124C274 108 246 116 238 144C232 168 236 196 242 226Z" fill="url(#ao)"/>
+<path d="M196 200C186 150 190 112 226 92C262 72 304 78 326 106" fill="none" stroke="#ffb7a6" stroke-width="11" stroke-linecap="round" opacity=".55" filter="url(#b4)"/>
+<!-- oreillette droite -->
+<path d="M104 180C74 206 66 262 88 312C98 336 122 344 140 330C158 300 164 262 186 230C188 204 170 178 146 172C130 168 116 170 104 180Z" fill="url(#at)"/>
+<path d="M98 204C84 236 86 272 100 300" fill="none" stroke="#f3a093" stroke-width="12" stroke-linecap="round" opacity=".5" filter="url(#b4)"/>
+<!-- ventricules -->
+<use href="#V" fill="url(#m)"/>
+<g clip-path="url(#cv)">
+<rect x="80" y="170" width="360" height="330" filter="url(#fi)" opacity=".38" transform="rotate(-38 260 340)"/>
+<path d="M420 250C430 340 400 440 330 500L470 500L470 230Z" fill="#3c0606" opacity=".5" filter="url(#b24)"/>
+<path d="M110 330C140 420 230 480 320 492L100 510Z" fill="#3c0606" opacity=".5" filter="url(#b24)"/>
+<path d="M150 262C170 316 206 366 256 398" fill="none" stroke="#ff9d8a" stroke-width="30" stroke-linecap="round" opacity=".33" filter="url(#b12)"/>
+<path d="M352 246C376 288 372 350 350 400" fill="none" stroke="#ff9d8a" stroke-width="24" stroke-linecap="round" opacity=".36" filter="url(#b12)"/>
+<!-- graisse des sillons -->
+<path d="M120 336C124 290 150 240 204 216C250 198 330 196 396 232" fill="none" stroke="#f0c878" stroke-width="25" opacity=".85" filter="url(#b4)"/>
+<path d="M296 210C292 262 312 318 326 372C334 410 336 444 330 482" fill="none" stroke="#f0c878" stroke-width="17" opacity=".72" filter="url(#b4)"/>
+</g>
+<!-- tronc pulmonaire et auricule gauche -->
+<path d="M226 250C226 196 244 150 296 128C318 118 346 120 352 138C356 156 336 170 322 184C306 200 302 222 304 246C282 262 248 264 226 250Z" fill="url(#pu)"/>
+<path d="M244 236C246 194 264 164 304 146" fill="none" stroke="#d5e2ff" stroke-width="10" stroke-linecap="round" opacity=".6" filter="url(#b4)"/>
+<path d="M314 206C326 180 366 172 392 190C414 206 414 236 394 244C380 250 372 238 358 242C342 248 322 240 314 206Z" fill="url(#at)"/>
+<path d="M332 204C346 190 370 188 386 200" fill="none" stroke="#f7ab9e" stroke-width="7" stroke-linecap="round" opacity=".6" filter="url(#b4)"/>
+<!-- veines -->
+<g fill="none" stroke="#3a5596" stroke-linecap="round" opacity=".9"><path d="M312 250C308 300 336 348 344 400C348 428 346 450 342 466" stroke-width="5"/><path d="M336 350C360 336 380 320 396 292" stroke-width="3.2"/><path d="M134 352C176 372 214 404 250 448" stroke-width="3.4"/></g>
+<!-- ombres des coronaires -->
+<g fill="none" stroke="#2c0404" stroke-linecap="round" opacity=".5" filter="url(#b4)" transform="translate(4 5)"><path d="M194 226C152 244 126 286 124 342C136 378 162 402 198 424" stroke-width="9"/><path d="M300 238C290 284 318 332 326 384C330 420 328 450 318 478" stroke-width="9"/></g>
+<!-- coronaires -->
+<g fill="none" stroke="url(#co)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M196 224C152 242 126 284 124 340C134 376 162 402 200 424" stroke-width="10"/>
+<path d="M142 278C172 288 196 306 214 334" stroke-width="5.5"/><path d="M186 300C204 298 220 304 232 316" stroke-width="3.4"/>
+<path d="M125 338C158 346 190 366 214 398" stroke-width="5.5"/><path d="M178 360C200 356 220 364 236 378" stroke-width="3.2"/>
+<path d="M300 234C290 282 318 330 326 382C330 418 328 448 318 476" stroke-width="10"/>
+<path d="M299 262C330 280 352 308 362 346" stroke-width="6"/><path d="M336 288C358 290 376 304 386 324" stroke-width="3.6"/>
+<path d="M316 332C342 350 358 378 360 412" stroke-width="5.4"/><path d="M345 362C362 366 374 378 380 394" stroke-width="3.2"/>
+<path d="M300 290C280 306 266 326 260 350" stroke-width="4.2"/><path d="M322 362C298 376 284 396 280 420" stroke-width="4"/><path d="M329 416C312 426 302 440 300 456" stroke-width="3.2"/>
+<path d="M392 246C408 274 408 310 398 344" stroke-width="6"/><path d="M405 282C396 296 388 312 386 330" stroke-width="3"/>
+</g>
+<g fill="none" stroke="#ffd0c2" stroke-linecap="round" opacity=".75"><path d="M184 228C150 246 128 284 122 332" stroke-width="2.4"/><path d="M297 244C291 284 316 328 323 378" stroke-width="2.4"/><path d="M306 265C332 282 350 308 359 336" stroke-width="1.5"/></g>
+<!-- reflets humides -->
+<g fill="#fff" filter="url(#b4)"><ellipse cx="184" cy="272" rx="9" ry="22" transform="rotate(-38 184 272)" opacity=".42"/><ellipse cx="250" cy="300" rx="7" ry="20" transform="rotate(-24 250 300)" opacity=".32"/><ellipse cx="374" cy="286" rx="5" ry="16" transform="rotate(-8 374 286)" opacity=".38"/></g>
+</svg>

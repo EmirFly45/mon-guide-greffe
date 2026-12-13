@@ -1,0 +1,364 @@
+// Application d'information. Aucune donnée de santé n'est enregistrée ni envoyée par ce code.
+(async () => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const page = $('#page'), barre = $('#barre');
+const ech = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const memoire = { lire: k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } }, ecrire: (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch {} } };
+const tel = n => `<a href="tel:${n.replace(/\D/g, '').replace(/^0/, '+32')}">${n.replace(/ /g, ' ')}</a>`;
+const boutonTel = (n, texte = 'Appeler le') => `<a class="bouton" href="tel:${n.replace(/\D/g, '').replace(/^0/, '+32')}">${texte} ${n.replace(/ /g, ' ')}</a>`;
+
+const plat = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/œ/gi, 'oe').replace(/’/g, "'").toLowerCase();
+
+/* ---------- Chargement ---------- */
+const NOMS = { pre: 'Pré-greffe', post: 'Post-greffe', lvad: 'Assistance cardiaque', examens: 'Examens', medicaments: 'Médicaments', aide: 'Aide et vie privée', contact: 'Nous contacter et horaires', visite: 'Ma visite', feuille: 'Feuille à imprimer' };
+const COULEURS = { pre: 'var(--bleu)', post: 'var(--vert)', lvad: 'var(--prune)' };
+const textes = {};
+let R, V, P, M;
+const ic = (n, c) => ICONES.svg(n, c);
+try {
+  const lire = async (f, j) => { const r = await fetch('contenu/' + f); if (!r.ok) throw Error(f); return j ? r.json() : r.text(); };
+  [R, V, P, M] = await Promise.all(['reglages', 'visite', 'images', 'aspects'].map(f => lire(f + '.json', 1)));
+  await Promise.all(['pre', 'post', 'lvad', 'examens', 'medicaments', 'aide'].map(async n => textes[n] = analyser(await lire(n + '.md'))));
+} catch (e) {
+  page.innerHTML = `<h1>Contenu indisponible</h1><p>Vérifiez votre connexion internet, puis rechargez la page.</p>${boutonTel('02 764 61 00', 'Coordinateurs :')}`; return;
+}
+
+/* ---------- Format des contenus : # chapitre, ## section, ### intertitre ---------- */
+function analyser(t) {
+  const chapitres = []; let c, s;
+  for (const l of t.split(/\r?\n/)) {
+    if (!l.trim()) continue;
+    const m = l.match(/^(#{1,2}) (.+?) \{#([\w-]+)\}$/);
+    if (m) { const n = { titre: m[2].replace(/ ([;:?!])/g, '\u00a0$1'), id: m[3], lignes: [], sections: [], meta: {} }; if (m[1] === '#') { chapitres.push(c = n); s = n; } else { c.sections.push(n); s = n; } continue; }
+    const k = l.match(/^@(\w+) (.+)/);
+    k ? s.meta[k[1]] = k[2] : s.lignes.push(l);
+  }
+  return chapitres;
+}
+const enLigne = s => ech(s).replace(/ ([;:?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\b0\d{1,2}[ \/]\d{3}[ .]\d{2}[ .]\d{2}\b/g, m => tel(m.replace(/[\/.]/g, ' ')));
+function corps(lignes, ctx) {
+  let h = '', dernier = '', liste = false, table = false, pour = 'tous'; // %%post, %%autres, %%tous : texte réservé à un parcours
+  const post = ctx === 'post' || ctx === 'examens';
+  const fin = () => { if (liste) h += '</ul>'; if (table) h += '</table>'; liste = table = false; };
+  for (const l of lignes) {
+    let m;
+    if (l.startsWith('%%')) { fin(); pour = l.slice(2); if (ctx === 'examens' && pour === 'post') h += '<p><strong>Après la greffe :</strong></p>'; if (ctx === 'examens' && pour === 'autres') h += '<p><strong>Avant la greffe ou avec une assistance cardiaque :</strong></p>'; continue; }
+    if (pour === 'post' && !post || pour === 'autres' && ctx === 'post') continue;
+    if (l.startsWith('- ')) { if (!liste) { fin(); h += '<ul>'; liste = true; } const i = ICONES.texte(plat(l.slice(2))); h += `<li class="${i ? 'ico' : ''}">${ic(i)}<span>${enLigne(l.slice(2))}</span></li>`; continue; }
+    if (l[0] === '|') {
+      const tete = l[1] === '=', cel = l.slice(tete ? 2 : 1).split('|').map(x => enLigne(x.trim()));
+      if (!table) { fin(); h += '<table>'; table = true; }
+      h += '<tr>' + cel.map((x, i) => tete ? `<th scope="col">${x}</th>` : i ? `<td>${x}</td>` : `<th scope="row">${x}</th>`).join('') + '</tr>'; continue;
+    }
+    fin();
+    if (l.startsWith('### ')) { const i = ICONES.texte(plat(l.slice(4))); h += `<h4>${ic(i)}<span>${enLigne(l.slice(4))}</span></h4>`; dernier = i; }
+    else if (l.startsWith('!! ')) h += `<p class="attention ico">${ic(/interdit|jamais|ne pas |ne prenez pas/.test(plat(l)) ? 'interdit' : 'alerte')}<span>${enLigne(l.slice(3))}</span></p>`;
+    else if (m = l.match(/^\[\[(.+?)\|(.+)\]\]$/)) { const ext = /^(https?|mailto):/.test(m[1]); h += `<a class="bouton clair" href="${ext ? ech(m[1]) : '#/' + m[1]}"${/^http/.test(m[1]) ? ' target="_blank" rel="noopener noreferrer"' : ''}>${enLigne(m[2])}</a>`; }
+    else if (m = l.match(/^\{\{(\w+)(?::(.+))?\}\}$/)) h += inserer(m[1], m[2], ctx);
+    else { const i = ICONES.texte(plat(l)), v = i && i !== dernier; if (v) dernier = i; h += `<p class="${v ? 'ico' : ''}">${v ? ic(i) : ''}<span>${enLigne(l)}</span></p>`; }
+  }
+  fin(); return h;
+}
+const trouver = (col, id) => textes[col].find(x => x.id === id);
+function inserer(type, v, ctx) {
+  if (type === 'anim') return animation(v);
+  if (type === 'pictos') return `<ul class="pictos">${v.split(';').map(x => { const [i, ...s] = x.split('='); return `<li>${ic(i)}<span>${ech(s.join('='))}</span></li>`; }).join('')}</ul>`;
+  if (type === 'photo') return album(v);
+  if (type === 'credits') return `<ul>${P.credits.map(x => `<li>${ech(x)}</li>`).join('')}</ul>`;
+  if (type === 'visites') return visitesProches(R.visitesProches[v]);
+  if (type === 'examen') return fiche(examen(trouver('examens', v), ctx));
+  if (type === 'medicament') return fiche(medicament(trouver('medicaments', v)));
+  if (type === 'avalider') return `<p class="note">${ech(v)}</p>`;
+  if (type === 'installer') return installer();
+  if (type === 'qr') return '<p>Scannez ce code avec l\'appareil photo d\'un autre téléphone pour ouvrir l\'application.</p><div id="qr"></div><p id="qr-adresse"></p>';
+  return '';
+}
+function animation(n) {
+  if (n && window.FILMS[n]) return film(n);
+  const a = n && window.ANIMATIONS[n]; if (!a) return '';
+  return `<figure class="anim"><svg viewBox="${a[2] || '0 0 320 230'}" role="img" aria-label="${ech(a[0])}">${a[1].replace(/(id="|href="#|url\(#)(z|sort|peau|loupe)\b/g, `$1${n}-$2`)}</svg><figcaption>${ech(a[0])}</figcaption><button type="button" class="pause">Pause</button></figure>`;
+}
+/* Examen en étapes : un dessin animé et une phrase à la fois, avec Précédent, Pause et Suivant */
+const DUREE = 8;
+const vueFilm = (n, k) => { const [t, d, v] = FILMS[n][k]; return `<svg viewBox="${v || '0 0 400 330'}" role="img" aria-label="${ech(t)}">${d}</svg>`; };
+function film(n) {
+  const l = FILMS[n];
+  return `<figure class="anim film" data-film="${n}" data-k="0"><div class="ecran">${vueFilm(n, 0)}</div><div class="points" aria-hidden="true">${l.map((x, i) => `<i${i ? '' : ' class="ici"'}></i>`).join('')}</div><figcaption>${l.map((x, i) => `<p${i ? '' : ' class="ici"'}><b>Étape ${i + 1} sur ${l.length}</b><br>${ech(x[0])}</p>`).join('')}</figcaption><div class="trio"><button type="button" class="bouton clair" data-sens="-1">Précédent</button><button type="button" class="pause">Pause</button><button type="button" class="bouton" data-sens="1">Suivant</button></div></figure>`;
+}
+function montrer(f, k) {
+  const n = f.dataset.film, t = FILMS[n].length; k = (k + t) % t; f.dataset.k = k; f.dataset.t = 0;
+  $('.ecran', f).innerHTML = vueFilm(n, k); $('svg', f).setCurrentTime(0);
+  for (const s of ['figcaption p', '.points i']) $$(s, f).forEach((x, i) => x.classList.toggle('ici', i === k));
+}
+const figer = (f, oui) => { f.classList.toggle('fige', oui); $('svg', f)[oui ? 'pauseAnimations' : 'unpauseAnimations'](); $('.pause', f).textContent = oui ? 'Reprendre' : 'Pause'; };
+setInterval(() => { if (!document.hidden) $$('.film:not(.fige)').forEach(f => { if (!f.offsetParent) return; const t = +(f.dataset.t || 0) + 1; f.dataset.t = t; if (t >= DUREE) montrer(f, +f.dataset.k + 1); }); }, 1000);
+const vide = (i, s) => `<div class="photo">${ic(i, 'grand-ic')}<span>${s}</span></div>`;
+function album(n) {
+  const a = P[n]; if (!a) return '';
+  const img = x => x.f ? `<img loading="lazy" src="medias/photos/${x.f}" alt="${ech(x.a || x.t)}">` : vide(x.i, 'Photo à ajouter');
+  if (a.liste) return `<div class="materiel">${a.images.map(x => `<figure>${img(x)}<figcaption><strong>${ech(x.t)}</strong><br>${ech(x.d)}</figcaption></figure>`).join('')}</div>`;
+  return `<div class="album${a.images.length > 1 && !a.pile ? ' deux' : ''}${a.logo ? ' logo' : ''}">${a.images.map(x => `<figure>${img(x)}<figcaption>${ech(x.t)}</figcaption></figure>`).join('')}</div>${a.note ? `<p class="legende">${ech(a.note)}</p>` : ''}`;
+}
+const chemin = c => c && c.length ? `<ol>${c.map(x => `<li>${ech(x.texte || x)}${x.photo ? `<img loading="lazy" style="width:100%" src="medias/itineraires/${encodeURIComponent(x.photo)}" alt="">` : ''}</li>`).join('')}</ol>` : '<p>Le chemin détaillé sera ajouté ici. En attendant, demandez à l\'accueil.</p>';
+const repere = (etage, route) => `<span class="repere">${ic('ascenseur')}<b>${etage ? `Niveau ${ech(etage)}` : 'Étage à préciser'}</b></span><span class="repere">${ic('lieu')}<b>${route ? `Route ${ech(route)}` : 'Route à préciser'}</b></span>`;
+function visitesProches(v) {
+  return `<div class="acces"><h4>${ic('famille')}<span>Pour les proches : accès et heures de visite</span></h4><p>${repere(v.etage, v.route)}<span class="repere">${ic('horloge')}<b>${v.heures ? ech(v.heures) : 'Heures de visite à préciser'}</b></span></p>${v.etage && v.heures ? '' : '<p>Ces informations seront ajoutées ici. En attendant, demandez-les à l\'équipe.</p>'}${v.chemin.length ? chemin(v.chemin) : ''}</div>`;
+}
+const fiche = f => `<details class="fiche" data-id="${f.id}"><summary>${ic(f.icone, 'rond')}<span><h3>${ech(f.titre)}</h3><small>${ech(f.petit)}</small></span></summary><div class="corps">${f.html}</div></details>`;
+function examen(e, ctx) {
+  const notes = ctx === 'pre' || ctx === 'post' ? [ctx] : ctx === 'lvad' ? [] : ['pre', 'post'], visiteur = ctx === 'post' || ctx === 'examens';
+  const note = notes.filter(n => e.meta[n]).map(n => `<p class="note"><strong>${NOMS[n]} :</strong> ${enLigne(e.meta[n])}</p>`).join('');
+  const [, etage, route] = (e.meta.lieu || '').match(/Niveau (\S+), route (\d+)/) || [], k = V.etapes.findIndex(x => x.examen === e.id), s = V.etapes[k];
+  const lieu = `<div class="acces"><h4>${ic('lieu')}<span>Où aller ?</span></h4><p>${repere(etage, route)}</p>${etage ? '' : '<p>L\'équipe vous indique l\'étage et la route de cet examen.</p>'}${s && visiteur ? `<p><strong>Moment, lors d'une visite après la greffe :</strong> ${ech(s.heure)}</p>` : ''}<h4>${ic('marche')}<span>Le chemin</span></h4>${chemin(s && s.chemin)}${s && visiteur ? `<a class="bouton clair" href="#/visite/etape-${k}">Voir cet examen dans la journée</a>` : ''}</div>`;
+  return { titre: e.titre, id: e.id, icone: ICONES.titre(plat(e.titre)), petit: etage ? `Niveau ${etage} – route ${route}` : 'Étage et route : à préciser', html: `${animation(e.meta.anim)}${e.meta.photo ? album(e.meta.photo) : ''}${note}${lieu}${corps(e.lignes, ctx)}` };
+}
+function dessin(x) { // schéma d'un médicament d'après la description de sa notice
+  const txt = (s, cx, y, l, c) => { if (!s) return ''; const m = s.length > 7 ? s.split(/ (?=\S+$)/) : [s], t = Math.min(15, l / Math.max(...m.map(z => z.length)) * 1.6); return m.map((z, i) => `<text x="${cx}" y="${(y + (i - (m.length - 1) / 2) * t * 1.05 + t * .35).toFixed(1)}" style="font-size:${t.toFixed(1)}px" text-anchor="middle" fill="${c}">${ech(z)}</text>`).join(''); };
+  const o = 'stroke="#5b6679" stroke-width="1.5"', e = x.encre || '#39445a';
+  if (x.forme === 'gelule') return `<svg viewBox="0 0 200 76" aria-hidden="true"><path d="M96 15H158a23 23 0 0 1 0 46H96z" fill="${x.b}" ${o}/><path d="M104 12H42a26 26 0 0 0 0 52H104z" fill="${x.c}" ${o}/><path d="M40 20H98M110 22H156" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".45"/>${txt(x.t1, 62, 41, 66, e)}${txt(x.t2, 138, 41, 52, e)}</svg>`;
+  const seul = !x.verso, w = { rond: 29, ovale: seul ? 52 : 45, oblong: seul ? 70 : 47 }[x.forme], h = { rond: 29, ovale: 28, oblong: 19 }[x.forme];
+  const face = cx => x.forme === 'oblong' ? `<rect x="${cx - w}" y="${38 - h}" width="${2 * w}" height="${2 * h}" rx="${h}" fill="${x.c}" ${o}/>` : `<ellipse cx="${cx}" cy="38" rx="${w}" ry="${h}" fill="${x.c}" ${o}/>`;
+  const g = seul ? 100 : 50; let s = face(g) + txt(x.t1, g, 38, w * 1.6, e);
+  if (!seul) {
+    const b = `<path d="M150 ${40 - h}V${36 + h}" ${o}/>`, c = `<path d="M${152 - w} 38H${148 + w}" ${o}/>`;
+    s += face(150) + (x.verso === 'barre' ? b : x.verso.startsWith('croix') ? b + c + (x.verso === 'croixA' ? [[-11, -10], [11, -10], [-11, 11], [11, 11]].map(([i, j]) => txt('A', 150 + i, 38 + j, 8, e)).join('') : '') : txt(x.verso, 150, 38, w * 1.6, e));
+  }
+  return `<svg viewBox="0 0 200 76" aria-hidden="true">${s}</svg>`;
+}
+function aspects(id) { // boîte : photo. Gélule ou comprimé : photo si elle existe, sinon dessin d'après la notice
+  const l = M[id] || [], d = l.some(x => x.forme && !x.comprime), img = (f, t) => `<img loading="lazy" src="medias/medicaments/${encodeURIComponent(f)}" alt="${ech(t)}">`;
+  return `<h4>${ic('photo')}<span>À quoi ressemble-t-il ?</span></h4><div class="aspects">${l.map(x => `<figure><figcaption><strong>${ech(x.nom)}</strong></figcaption>${x.photo ? `<div class="boite">${img(x.photo, 'Boîte de ' + x.nom)}</div>` : `<div class="sans">${ic('photo')}<span>Photo à ajouter</span></div>`}${x.comprime ? img(x.comprime, 'Comprimés de ' + x.nom + ', des deux côtés, avec une règle en centimètres') : x.forme ? dessin(x) : ''}${x.desc ? `<figcaption>${ech(x.desc)}</figcaption>` : ''}</figure>`).join('')}</div><p class="note">${d ? 'Les boîtes sont des photos. Sans règle graduée, la gélule ou le comprimé est un dessin fait d\'après la notice officielle. ' : ''}L'aspect peut changer. Vérifiez toujours le nom et le dosage sur la boîte.</p>`;
+}
+function medicament(m) {
+  return { titre: m.titre, id: m.id, icone: 'pilule', petit: m.meta.role, html: `${m.meta.famille ? `<p><strong>Type :</strong> ${ech(m.meta.famille)}</p>` : ''}${aspects(m.id)}${corps(m.lignes)}<p class="note">Suivez toujours votre ordonnance et les consignes de votre équipe.</p>` };
+}
+function chapitre(c, n) {
+  return { titre: c.titre, id: c.id, icone: ICONES.titre(plat(c.titre)), html: corps(c.lignes, n) + c.sections.map(s => `<details class="section" data-id="${s.id}"><summary>${ic(ICONES.titre(plat(s.titre)), 'rond')}<h3>${ech(s.titre)}</h3></summary><div class="corps">${corps(s.lignes, n)}</div></details>`).join('') };
+}
+/* Chaque page de textes est un menu. Toucher une ligne ouvre un nouvel écran avec cette seule rubrique. */
+const rubrique = (c, n) => n === 'examens' ? examen(c, n) : n === 'medicaments' ? medicament(c) : chapitre(c, n);
+const contient = (c, id) => c.id === id || c.sections.some(s => s.id === id) || [c, ...c.sections].some(s => s.lignes.some(l => l.endsWith(`:${id}}}`)));
+const menu = n => (n === 'examens' ? '<p>Les mêmes fiches servent avant et après la greffe.</p>' : '') + textes[n].map(c => { const f = rubrique(c, n); return `<a class="entree" href="#/${n}/${c.id}">${ic(f.icone, 'rond')}<span><b>${ech(f.titre)}</b>${f.petit ? `<small>${ech(f.petit)}</small>` : ''}</span></a>`; }).join('');
+
+/* ---------- Recherche ---------- */
+const index = [];
+const nettoyer = l => l.join(' ').replace(/\{\{photo:([\w-]+)\}\}/g, (m, n) => P[n].images.map(x => `${x.t} ${x.d || ''}`).join(' ')).replace(/\{\{pictos:(.+?)\}\}/g, '$1').replace(/%%\w+|\{\{.*?\}\}|\[\[.*?\]\]|[#|=*]|!!/g, ' ');
+for (const n of ['pre', 'post', 'lvad', 'examens', 'medicaments', 'aide']) for (const c of textes[n]) {
+  index.push({ titre: c.titre, ou: NOMS[n], lien: `${n}/${c.id}`, t: plat(c.titre), x: plat(nettoyer(c.lignes) + ' ' + Object.values(c.meta).join(' ')) });
+  for (const s of c.sections) index.push({ titre: s.titre, ou: `${NOMS[n]} › ${c.titre}`, lien: `${n}/${s.id}`, t: plat(s.titre), x: plat(nettoyer(s.lignes)) });
+}
+index.push({ titre: 'Numéros et horaires', ou: NOMS.contact, lien: 'contact', t: 'numeros horaires contact telephone urgence coordinateur cardiologue', x: 'appeler nuit week-end ferie' },
+  { titre: 'Envoyer un e-mail avec photo', ou: NOMS.contact, lien: 'contact/email', t: 'envoyer e-mail email mail photo', x: 'plaie traitement message' });
+V.etapes.forEach((e, i) => index.push({ titre: e.titre, ou: NOMS.visite, lien: `visite/etape-${i}`, t: plat(e.titre), x: plat(`etage route ${e.route} ${e.texte.join(' ')}`) }));
+function chercher(q) {
+  const mots = plat(q).split(/[^a-z0-9]+/).filter(m => m.length > 1).map(m => m.length > 4 ? m.replace(/s$/, '') : m);
+  if (!mots.length) return null;
+  return index.map(e => ({ e, n: mots.every(m => e.t.includes(m) || e.x.includes(m)) ? mots.reduce((a, m) => a + (e.t.includes(m) ? 10 : 1), 0) : 0 })).filter(r => r.n).sort((a, b) => b.n - a.n).slice(0, 12).map(r => r.e);
+}
+
+/* ---------- Accueil ---------- */
+function accueil() {
+  return `<div class="entete"><img src="medias/coeur.svg" alt=""><div><h1>Mon Guide Greffe &amp; LVAD</h1><p>Le guide de la greffe du cœur et de l'assistance cardiaque, pour vous et vos proches</p></div></div>
+  <div class="recherche"><label for="q">Que cherchez-vous ?</label><input id="q" type="search" autocomplete="off" placeholder="Exemple : fièvre, biopsie"><ul class="resultats" id="res" aria-live="polite"></ul></div>
+  <a class="case" style="--c:var(--bleu)" href="#/pre">${ic('horloge')}<b>Pré-greffe</b><span>La période d'attente et le jour de la greffe</span></a>
+  <a class="case" style="--c:var(--vert)" href="#/post">${ic('coeur')}<b>Post-greffe</b><span>Le suivi, les médicaments et la vie après la greffe</span></a>
+  <a class="case" style="--c:var(--prune)" href="#/lvad">${ic('pompe')}<b>Assistance cardiaque</b><span>LVAD – HeartMate 3</span></a>
+  <nav class="petites" aria-label="Accès directs"><a href="#/medicaments">${ic('pilule')}Médicaments</a><a href="#/examens">${ic('ecg')}Examens</a><a href="#/visite">${ic('ascenseur')}Ma visite : étapes et étages</a><a href="#/aide">${ic('question')}Aide et installation</a></nav>
+  <a class="case contact" href="#/contact">${ic('telephone')}<b>Nous contacter et horaires</b><span>Téléphones, urgences, e-mail avec photo</span></a>`;
+}
+
+/* ---------- Contact ---------- */
+function moment(d = new Date()) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Brussels', weekday: 'short', year: 'numeric', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(d).map(x => [x.type, x.value]));
+  const a = +p.year, h = +p.hour + p.minute / 60, n = s => parseFloat(s.replace('h', '.')) % 1 ? +s.split('h')[0] + s.split('h')[1] / 60 : parseInt(s);
+  const k = Math.floor, g = a % 19, c = k(a / 100), hh = (c - k(c / 4) - k((8 * c + 13) / 25) + 19 * g + 15) % 30, i = hh - k(hh / 28) * (1 - k(29 / (hh + 1)) * k((21 - g) / 11)), j = (a + k(a / 4) + i + 2 - c + k(c / 4)) % 7, l = i - j, mo = 3 + k((l + 40) / 44), jo = l + 28 - 31 * k(mo / 4);
+  const pq = Date.UTC(a, mo - 1, jo), js = Date.UTC(a, p.month - 1, p.day), ecart = (js - pq) / 864e5;
+  const ferie = ['1/1', '1/5', '21/7', '15/8', '1/11', '11/11', '25/12'].includes(`${+p.day}/${+p.month}`) || [0, 1, 39, 49, 50].includes(ecart);
+  const H = R.horaires;
+  if (ferie || p.weekday === 'Sat' || p.weekday === 'Sun' || h < n(H.urgenceDebut) || h >= n(H.urgenceFin)) return 'hors';
+  return h >= n(H.nonUrgentDebut) && h < n(H.nonUrgentFin) ? 'tout' : 'urgent';
+}
+window.__moment = moment;
+function contact() {
+  const H = R.horaires, m = moment(), c = R.coordination.telephone, w = R.horsHoraires, ici = '<span class="maintenant">En ce moment</span>';
+  const ligne = (cle, coul, titre, quand, reste) => `<section class="ligne${cle.includes(m) ? ' active' : ''}" style="--c:${coul}">${cle.includes(m) ? ici : ''}<h3>${titre}</h3><p><strong>${quand}</strong></p>${reste}</section>`;
+  return `<h2>Qui appeler, et quand ?</h2>
+  <section class="ligne" style="--c:var(--rouge)"><h3>Urgence vitale</h3><p><strong>À tout moment, jour et nuit</strong></p><p>Douleur forte dans la poitrine, grande difficulté à respirer, perte de connaissance : n'attendez pas.</p><a class="bouton" style="background:var(--rouge)" href="tel:112">Appeler le 112</a></section>
+  ${ligne(['tout'], 'var(--vert)', 'Question non urgente', `Du lundi au vendredi, de ${H.nonUrgentDebut} à ${H.nonUrgentFin}`, `<p>Pour une question sur vos rendez-vous, vos médicaments ou votre suivi, appelez un coordinateur.</p>${boutonTel(c)}`)}
+  ${ligne(['urgent', 'tout'], '#a86a00', "Besoin urgent d'un coordinateur", `Du lundi au vendredi, de ${H.urgenceDebut} à ${H.urgenceFin}`, `<p>Si vous estimez que vous avez besoin en urgence d'un coordinateur, nous sommes disponibles pendant ces heures.</p>${boutonTel(c)}`)}
+  ${ligne(['hors'], 'var(--prune)', 'Appel urgent en dehors de ces heures', `Avant ${H.urgenceDebut}, après ${H.urgenceFin}, le week-end et les jours fériés`, `<p>${ech(w.note)} Les questions non urgentes attendent le prochain jour ouvrable.</p>${w.telephone ? boutonTel(w.telephone) : '<p class="note">Le numéro sera ajouté ici. En cas d\'urgence vitale, appelez le 112.</p>'}`)}
+  <h2>Autres numéros</h2><table><tr><th scope="col">Service</th><th scope="col">Téléphone</th></tr>${R.medecins.telephone ? `<tr><th scope="row">Médecins</th><td>${tel(R.medecins.telephone)}</td></tr>` : ''}${R.autresContacts.map(x => `<tr><th scope="row">${ech(x.nom)}</th><td>${tel(x.telephone)}</td></tr>`).join('')}</table>
+  <details class="chapitre" data-id="email"><summary>${ic('lettre', 'rond')}<h2>Envoyer un e-mail, avec ou sans photo</h2></summary><div class="corps">${formulaire()}</div></details>`;
+}
+let photos = [];
+const DEST = R.destinataires.flatMap(g => g.choix);
+function formulaire() {
+  const a = memoire.lire('adresse');
+  return `<p class="attention">N'utilisez jamais l'e-mail pour une urgence. Il n'est pas lu en continu. En cas d'urgence, téléphonez.</p>
+  <form id="mail" novalidate>
+  <fieldset><legend>1. À qui écrivez-vous ?</legend><p>Vous pouvez choisir plusieurs personnes, dans plusieurs groupes.</p>${R.destinataires.map((g, n) => {
+    const l = `${g.choix.map(d => `<label class="choix"><input type="checkbox" name="dest" value="${DEST.indexOf(d)}" ${d.coche ? 'checked' : ''}><span>${ech(d.nom)}</span></label>`).join('')}${g.choix.some(d => !d.email) ? '<p class="note">Certaines adresses ne sont pas encore connues. Votre message part alors à la coordination, avec le nom du ou des cardiologues choisis.</p>' : ''}`;
+    return g.replie ? `<h4>${ech(g.groupe)}</h4><label class="choix"><input type="checkbox" data-groupe="g${n}"><span>Écrire à un ou plusieurs cardiologues</span></label><div class="sous" id="g${n}" hidden>${l}</div>` : `<h4>${ech(g.groupe)}</h4>${l}`;
+  }).join('')}</fieldset>
+  <fieldset><legend>2. Votre adresse e-mail</legend><label for="exp">L'équipe vous répondra à cette adresse.</label><input id="exp" type="email" autocomplete="email" inputmode="email" placeholder="prenom@exemple.be" value="${ech(a)}"><label class="choix"><input type="checkbox" id="garder" ${a ? 'checked' : ''}><span>Garder mon adresse sur ce téléphone</span></label></fieldset>
+  <fieldset><legend>3. Votre message</legend><label for="sujet">Sujet</label><select id="sujet"><option>Question sur mon traitement</option><option>Photo d'une plaie ou d'un pansement</option><option>Question sur un rendez-vous</option><option>Autre question</option></select><label for="texte">Message</label><textarea id="texte" rows="6"></textarea></fieldset>
+  <fieldset><legend>4. Photos (facultatif, 4 au maximum)</legend><div class="duo"><button type="button" class="bouton clair" data-ouvre="appareil">Prendre une photo</button><button type="button" class="bouton clair" data-ouvre="galerie">Choisir dans la galerie</button></div><input class="cache" id="appareil" type="file" accept="image/*" capture="environment" tabindex="-1" aria-label="Appareil photo"><input class="cache" id="galerie" type="file" accept="image/*" multiple tabindex="-1" aria-label="Galerie"><div class="apercus" id="apercus"></div>
+  <p>Montrez seulement la zone utile. Évitez votre visage et tout document avec votre nom ou votre numéro national.</p></fieldset>
+  <div id="erreur" role="alert"></div><button class="bouton">Préparer mon e-mail</button></form><div id="envoi" aria-live="polite"></div>
+  <p><small>L'e-mail part de la messagerie de votre téléphone. L'application ne garde ni votre message, ni vos photos.</small></p>`;
+}
+async function reduire(f) { // réduit la taille et supprime les données cachées (lieu, date) de la photo
+  const u = URL.createObjectURL(f);
+  try {
+    const i = new Image(); i.src = u; await i.decode();
+    const k = Math.min(1, 1600 / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement('canvas');
+    c.width = Math.round(i.naturalWidth * k); c.height = Math.round(i.naturalHeight * k); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height);
+    const b = await new Promise(r => c.toBlob(r, 'image/jpeg', .85)); if (!b) throw 0;
+    return b;
+  } finally { URL.revokeObjectURL(u); }
+}
+const viderPhotos = () => { photos.forEach(p => URL.revokeObjectURL(p.url)); photos = []; };
+function apercus() { $('#apercus').innerHTML = photos.map((p, i) => `<div><img src="${p.url}" alt="Photo ${i + 1}"><button type="button" data-retire="${i}">Retirer</button></div>`).join(''); $('#envoi').innerHTML = ''; }
+const erreur = t => { $('#erreur').innerHTML = t ? `<p class="erreur">${ech(t)}</p>` : ''; };
+let courrier;
+function preparer() {
+  const choisis = $$('[name=dest]:checked').map(x => DEST[x.value]), sans = choisis.filter(d => !d.email), dest = [...new Set([...(sans.length ? [DEST[0]] : []), ...choisis.filter(d => d.email)].map(d => d.email))], exp = $('#exp'), texte = $('#texte').value.trim();
+  if (!dest.length) return erreur('Choisissez au moins un destinataire.');
+  if (!exp.value.trim() || !exp.checkValidity()) { erreur('Écrivez votre adresse e-mail complète, par exemple prenom@exemple.be.'); return exp.focus(); }
+  if (!texte && !photos.length) return erreur('Écrivez un message ou ajoutez une photo.');
+  erreur(''); memoire.ecrire('adresse', $('#garder').checked ? exp.value.trim() : '');
+  const sujet = $('#sujet').value, message = `${sans.length ? `À l'attention de : ${sans.map(d => d.nom).join(', ')}\n\n` : ''}${texte}\n\nMon adresse pour la réponse : ${exp.value.trim()}`;
+  const fichiers = photos.map((p, i) => new File([p.blob], `photo-${i + 1}.jpg`, { type: 'image/jpeg' }));
+  courrier = { dest, sujet, message, fichiers };
+  const lien = `mailto:${dest.map(encodeURIComponent).join(',').replace(/%40/g, '@')}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(message.replace(/\n/g, '\r\n'))}`;
+  const partage = fichiers.length && navigator.canShare && navigator.canShare({ files: fichiers });
+  const adresses = `<p class="note" id="adresses">${dest.map(ech).join('<br>')}</p>`;
+  $('#envoi').innerHTML = !fichiers.length
+    ? `<h3>Votre e-mail est prêt</h3><p>Votre messagerie va s'ouvrir avec les destinataires et le texte. Appuyez ensuite sur « Envoyer ».</p><a class="bouton" href="${ech(lien)}">Ouvrir ma messagerie</a>`
+    : partage
+      ? `<h3>Votre e-mail est prêt</h3><ol><li>Copiez les adresses : ${adresses}<button type="button" class="bouton clair" id="copier">Copier les adresses</button></li><li>Touchez le bouton ci-dessous et choisissez votre messagerie (Mail, Gmail, Outlook…). La photo et le texte sont déjà joints.<button type="button" class="bouton" id="partager">Joindre et ouvrir ma messagerie</button></li><li>Collez les adresses dans le champ « À », vérifiez-les, puis envoyez.</li></ol>`
+      : `<h3>Votre e-mail est prêt</h3><p class="attention">Ce navigateur ne peut pas joindre la photo automatiquement. Ajoutez-la vous-même dans votre messagerie avant d'envoyer.</p><a class="bouton" href="${ech(lien)}">Ouvrir ma messagerie</a>`;
+  $('#envoi').scrollIntoView({ block: 'start' });
+}
+
+/* ---------- Visite ---------- */
+let etape = 0, minuteur;
+function visite() {
+  const arret = i => { const e = V.etapes[i]; return `<button type="button" class="arret" data-etape="${i}">${i ? `<i>${i}</i>` : ''}${ic(e.icone)}<span>${ech(e.court)}</span>${e.route ? `<b>Route ${e.route}</b>` : ''}</button>`; };
+  const rang = (n, titre) => `<div class="etage" data-etage="${n}"><div class="niveau">${titre}</div><div class="arrets">${V.etapes.map((e, i) => e.etage === n ? arret(i) : '').join('')}</div></div>`;
+  return `<p>Votre journée de consultation après la greffe. Suivez les numéros de 1 à ${V.etapes.length - 1}, de haut en bas. L'ordre des examens peut changer : suivez les indications de l'équipe.</p>
+  <div class="immeuble">${rang('', ic('maison') + '<small>Chez vous</small>')}${[...new Set(V.etapes.map(e => e.etage).filter(Boolean))].map(n => rang(n, `<small>Niveau</small><b>${n}</b>`)).join('')}</div><p class="legende">* Si cet examen est prévu pour vous.</p>
+  <div id="etape-texte"></div><div class="trio"><button type="button" class="bouton clair" id="avant">Précédent</button><button type="button" class="pause" id="lecture">Pause</button><button type="button" class="bouton" id="apres">Suivant</button></div>
+  <h2>Le détail de chaque étape</h2>
+  <ol class="temps">${V.etapes.map((e, i) => `<li data-i="${i}"><details data-id="etape-${i}"><summary>${ic(e.icone, 'rond')}<span><small>${ech(e.heure)}</small><h3>${i ? `${i}. ` : ''}${ech(e.titre)}</h3><small><b>${e.etage ? `Niveau ${e.etage}${e.route ? ` – route ${e.route}` : ''}` : 'Chez vous'}</b></small></span></summary><div class="corps">${e.etage ? `<p>${repere(e.etage, e.route)}</p>` : ''}${corps(e.texte.map(x => '- ' + x))}${e.etage ? `<h4>${ic('marche')}<span>Le chemin</span></h4>${chemin(e.chemin)}` : ''}${e.examen ? `<a class="bouton clair" href="#/examens/${e.examen}">Comprendre cet examen</a>` : ''}</div></details></li>`).join('')}</ol>
+  <details class="chapitre" style="--c:var(--vert)" data-id="rythme"><summary>${ic('calendrier', 'rond')}<h2>À quelle fréquence dois-je venir ?</h2></summary><div class="corps"><div class="frise">${V.suivi.map((s, i) => `<div style="animation-delay:${i * .25}s"><strong>${ech(s[0])}</strong><span>${ech(s[1])}</span></div>`).join('')}</div><p>Le rythme peut changer selon votre situation.</p></div></details>`;
+}
+function allerEtape(n) {
+  etape = Math.max(0, Math.min(V.etapes.length - 1, n)); const e = V.etapes[etape];
+  $$('.temps>li').forEach((l, i) => { l.classList.toggle('fait', i < etape); l.classList.toggle('ici', i === etape); });
+  $$('.arret').forEach(x => { const i = +x.dataset.etape; x.classList.toggle('fait', i < etape); x.classList.toggle('ici', i === etape); i === etape ? x.setAttribute('aria-current', 'step') : x.removeAttribute('aria-current'); });
+  $$('.etage').forEach(x => x.classList.toggle('ici', x.dataset.etage === e.etage));
+  $('#etape-texte').innerHTML = `${ic(e.icone, 'rond')}<p><small>${etape ? `Étape ${etape} sur ${V.etapes.length - 1} – ` : ''}${ech(e.heure)}</small><br><strong>${ech(e.titre)}</strong><br>${e.etage ? `Niveau ${e.etage}` : 'Chez vous'}${e.route ? `, route ${e.route}` : ''}</p>`;
+}
+function arreter() { clearInterval(minuteur); minuteur = 0; const b = $('#lecture'); if (b) b.textContent = 'Reprendre'; }
+function lancer() { clearInterval(minuteur); minuteur = setInterval(() => allerEtape((etape + 1) % V.etapes.length), 2800); $('#lecture').textContent = 'Pause'; }
+function choisirEtape(n) { arreter(); n = Math.max(0, Math.min(V.etapes.length - 1, n)); if (n === etape) return; allerEtape(n); history.replaceState({ i: ici }, '', `#/visite/etape-${n}`); }
+
+/* ---------- Aide ---------- */
+let invite;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); invite = e; const b = $('#poser'); if (b) b.hidden = false; });
+const partageIos = '<svg viewBox="0 0 24 24" width="28" height="28" style="vertical-align:middle" aria-hidden="true"><path d="M12 15V3M7.5 7L12 2.5 16.500 7M8 10H5v11h14V10h-3" fill="none" stroke="#123f7a" stroke-width="2"/></svg>';
+function installer() {
+  return `<button type="button" class="bouton" id="poser" ${invite ? '' : 'hidden'}>Ajouter à mon écran d'accueil</button>
+  <h4>Sur iPhone</h4><ol><li>Ouvrez cette page avec Safari.</li><li>Touchez le bouton « Partager » ${partageIos}. Il se trouve parfois derrière les trois points.</li><li>Choisissez « Sur l'écran d'accueil ».</li><li>Touchez « Ajouter ».</li></ol>
+  <h4>Sur Android</h4><ol><li>Ouvrez cette page avec Chrome.</li><li>Touchez les trois points <strong aria-hidden="true">⋮</strong> en haut à droite.</li><li>Choisissez « Ajouter à l'écran d'accueil » ou « Installer l'application ».</li><li>Confirmez.</li></ol><p>Le cœur apparaît ensuite parmi vos applications.</p>`;
+}
+function dessinerQr() {
+  const d = $('#qr'); if (!d) return;
+  const u = location.origin + location.pathname, q = qrcode(0, 'M'); q.addData(u); q.make();
+  d.innerHTML = q.createSvgTag({ cellSize: 4, margin: 16, scalable: true }); $('#qr-adresse').textContent = u;
+  if (/^(localhost|127\.)/.test(location.hostname)) $('#qr-adresse').textContent += ' (version d\'essai : ce code ne fonctionnera sur un téléphone qu\'après la mise en ligne)';
+}
+const feuille = () => `<button type="button" class="bouton" id="imprimer">Imprimer cette feuille</button><p>Écrivez sur le papier. L'application n'enregistre rien.</p><h2>Mes points à surveiller</h2><table class="feuille"><tr><th>Date</th><th>Tension</th><th>Poids</th><th>Activité</th><th>Autre</th></tr>${'<tr><td></td><td></td><td></td><td></td><td></td></tr>'.repeat(14)}</table><h2>Mes questions</h2><table class="feuille">${'<tr><td></td></tr>'.repeat(6)}</table>`;
+
+/* ---------- Navigation ---------- */
+const TAILLES = ['', 'grand', 'tres-grand'];
+const taille = () => document.documentElement.className = TAILLES[+memoire.lire('taille')] || '';
+let vue;
+function afficher() {
+  const [v = '', id] = location.hash.replace(/^#\/?/, '').split('/');
+  clearInterval(minuteur); minuteur = 0; viderPhotos(); courrier = null;
+  const vues = { '': accueil, contact, visite, feuille };
+  const n = vue = v in vues ? v : textes[v] ? v : '', c = id && textes[n] && (textes[n].find(x => x.id === id) || textes[n].find(x => contient(x, id))), f = c && rubrique(c, n);
+  barre.innerHTML = (n ? `<button type="button" id="retour">‹ Retour</button><a href="#/" aria-label="Accueil">${ic('maison')}</a>` : '') + `<b>${n ? NOMS[n] : 'Accueil'}</b><button type="button" id="taille" aria-label="Changer la taille du texte">A+</button>`;
+  page.style.setProperty('--c', COULEURS[n] || 'var(--bleu)');
+  page.innerHTML = (f ? `<h1 class="titre">${ic(f.icone, 'rond')}<span>${ech(f.titre)}${f.petit ? `<small>${ech(f.petit)}</small>` : ''}</span></h1><div class="ecran-rubrique">${f.html}</div>` : (n ? `<h1>${NOMS[n]}${n === 'lvad' ? ' : LVAD – HeartMate 3' : ''}</h1>` : '') + (vues[n] ? vues[n]() : menu(n))) + `<footer><p>Informations générales, mises à jour le ${ech(R.misAJour)}. Elles ne remplacent pas l'avis de votre équipe.</p><a href="#/aide/installer">Installer</a><a href="#/aide/qr">QR code</a><a href="#/aide/mode-emploi">Mode d'emploi</a><a href="#/aide/vie-privee">Vie privée</a><a href="#/aide/credits">Images</a></footer>`;
+  document.title = (f ? f.titre + ' – ' : n ? NOMS[n] + ' – ' : '') + 'Mon Guide Greffe & LVAD';
+  if (n === 'aide') dessinerQr();
+  if (n === 'visite') { const d = id && id.startsWith('etape-'); allerEtape(d ? +id.slice(6) : 0); d ? arreter() : lancer(); }
+  const cible = id && $$('[data-id]', page).find(e => e.dataset.id === id);
+  if (cible) { for (let e = cible; e && e !== page; e = e.parentElement) if (e.tagName === 'DETAILS') e.open = true; scrollTo(0, cible.getBoundingClientRect().top + scrollY - barre.offsetHeight - 10); $('summary', cible).focus({ preventScroll: true }); }
+  else { scrollTo(0, 0); page.focus({ preventScroll: true }); }
+}
+
+/* ---------- Retour : un appui = l'écran précédent ----------
+   Les sous-menus dépliés ne comptent jamais comme une étape.
+   L'écran précédent revient comme on l'avait laissé : même hauteur, mêmes sous-menus ouverts. */
+let pas = {}, ici = 0;
+try { pas = JSON.parse(sessionStorage.getItem('pas')) || {}; } catch {}
+const noter = () => { pas[ici] = { ouverts: $$('details', page).flatMap((d, i) => d.open ? [i] : []), y: scrollY, etape, q: ($('#q') || {}).value || '' }; };
+function revenir(i) {
+  const s = pas[i]; ici = i; afficher(); if (!s) return;
+  $$('details', page).forEach((d, k) => { d.open = s.ouverts.includes(k); });
+  if (vue === 'visite') { arreter(); allerEtape(s.etape); }
+  if (s.q && $('#q')) { $('#q').value = s.q; resultats(s.q); }
+  scrollTo(0, s.y);
+}
+addEventListener('popstate', e => { if (e.state && 'i' in e.state) { noter(); revenir(e.state.i); } });
+addEventListener('hashchange', () => { if (history.state && 'i' in history.state) return; ici++; delete pas[ici]; history.replaceState({ i: ici }, ''); afficher(); });
+addEventListener('pagehide', () => { noter(); try { sessionStorage.setItem('pas', JSON.stringify(pas)); } catch {} });
+document.addEventListener('click', e => { if (e.target.closest('a[href^="#/"]')) noter(); }, true);
+function retour() { // sans écran précédent (lien direct), on remonte au menu, puis à l'accueil
+  if (ici > 0) return history.back();
+  const [v, id] = location.hash.replace(/^#\/?/, '').split('/');
+  history.replaceState({ i: 0 }, '', id && textes[v] ? '#/' + v : '#/'); delete pas[0]; afficher();
+}
+function basculer(b, pause) { const s = $('svg', b.closest('figure')); const p = pause ?? !s.animationsPaused(); p ? s.pauseAnimations() : s.unpauseAnimations(); b.textContent = p ? 'Reprendre' : 'Pause'; }
+
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const f = b.closest('.film'); if (f) return b.dataset.sens ? (montrer(f, +f.dataset.k + +b.dataset.sens), figer(f, false)) : figer(f, !f.classList.contains('fige'));
+  if (b.id === 'taille') { memoire.ecrire('taille', String((+memoire.lire('taille') + 1) % 3)); taille(); }
+  else if (b.id === 'retour') retour();
+  else if (b.id === 'lecture') minuteur ? arreter() : lancer();
+  else if (b.classList.contains('pause')) basculer(b);
+  else if (b.dataset.etape) choisirEtape(+b.dataset.etape);
+  else if (b.id === 'avant' || b.id === 'apres') choisirEtape(etape + (b.id === 'apres' ? 1 : -1));
+  else if (b.id === 'imprimer') print();
+  else if (b.id === 'poser' && invite) { invite.prompt(); invite = null; b.hidden = true; }
+  else if (b.dataset.ouvre) $('#' + b.dataset.ouvre).click();
+  else if (b.dataset.retire) { URL.revokeObjectURL(photos.splice(+b.dataset.retire, 1)[0].url); apercus(); }
+  else if (b.id === 'copier') { try { await navigator.clipboard.writeText(courrier.dest.join(', ')); b.textContent = 'Adresses copiées'; } catch { b.textContent = 'Copie impossible : appuyez longuement sur les adresses'; } }
+  else if (b.id === 'partager') { try { await navigator.share({ files: courrier.fichiers, title: courrier.sujet, text: courrier.message }); } catch (x) { if (x.name !== 'AbortError') erreur("Le partage n'a pas fonctionné. Ouvrez votre messagerie et ajoutez la photo vous-même."); } }
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'q') resultats(e.target.value);
+  else if (e.target.closest('#mail')) $('#envoi').innerHTML = '';
+});
+function resultats(q) { const r = chercher(q); $('#res').innerHTML = !r ? '' : r.length ? r.map(x => `<li><a href="#/${x.lien}">${ech(x.titre)}<small>${ech(x.ou)}</small></a></li>`).join('') : '<li>Aucun résultat. Essayez un autre mot, ou appelez un coordinateur.</li>'; }
+document.addEventListener('change', async e => {
+  const g = e.target.dataset.groupe; if (g) { $('#' + g).hidden = !e.target.checked; if (!e.target.checked) $$('input', $('#' + g)).forEach(x => x.checked = false); return; }
+  if (e.target.type !== 'file') return;
+  const fs = [...e.target.files]; e.target.value = ''; erreur('');
+  for (const f of fs) { if (photos.length >= 4) { erreur('Vous pouvez joindre 4 photos au maximum.'); break; } try { const blob = await reduire(f); photos.push({ blob, url: URL.createObjectURL(blob) }); } catch { erreur("Cette image n'a pas pu être lue. Essayez une autre photo."); } }
+  if ($('#apercus')) apercus(); else viderPhotos();
+});
+document.addEventListener('submit', e => { e.preventDefault(); preparer(); });
+page.addEventListener('toggle', e => { if (e.target.open) $$('.anim svg', e.target).forEach(s => s.setCurrentTime(0)); }, true);
+history.scrollRestoration = 'manual';
+taille();
+ici = (history.state && history.state.i) || 0;
+const deja = history.state && pas[ici]; history.replaceState({ i: ici }, ''); deja ? revenir(ici) : afficher();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+})();
