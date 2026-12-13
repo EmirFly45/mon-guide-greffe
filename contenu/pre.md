@@ -95,7 +95,7 @@ Vous pouvez à tout moment faire appel à l'association si vous en ressentez le 
 - Vous en ressentez le besoin
 - Vous quittez le territoire belge
 ### Ou si vous remarquez une aggravation des signes et des symptômes d'insuffisance cardiaque, tels que
-- Une prise de poids rapide : 1 kg sur 24 à 48 heures
+- Une prise de poids rapide : 1 kg ou plus en 24 à 48 heures
 - L'apparition ou la majoration du gonflement des jambes, des chevilles ou de l'abdomen
 - Un essoufflement accru lors d'une activité habituelle ou une difficulté subite à respirer durant la nuit
 - Une diminution de la quantité et de la fréquence d'urines en 24 heures
