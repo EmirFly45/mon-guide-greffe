@@ -283,15 +283,30 @@ function dessinerQr() {
 const feuille = () => `<button type="button" class="bouton" id="imprimer">Imprimer cette feuille</button><p>Écrivez sur le papier. L'application n'enregistre rien.</p><h2>Mes points à surveiller</h2><table class="feuille"><tr><th>Date</th><th>Tension</th><th>Poids</th><th>Activité</th><th>Autre</th></tr>${'<tr><td></td><td></td><td></td><td></td><td></td></tr>'.repeat(14)}</table><h2>Mes questions</h2><table class="feuille">${'<tr><td></td></tr>'.repeat(6)}</table>`;
 
 /* ---------- Navigation ---------- */
-const TAILLES = ['', 'grand', 'tres-grand'];
-const taille = () => document.documentElement.className = TAILLES[+memoire.lire('taille')] || '';
+const ZOOM = { min: 80, max: 150, pas: 10 };
+const zoom = () => { // 100 % = taille normale ; « taille » est l'ancien réglage du bouton A+
+  const z = +memoire.lire('zoom') || [100, 120, 130][+memoire.lire('taille')] || 100;
+  return Math.min(ZOOM.max, Math.max(ZOOM.min, z));
+};
+function taille() {
+  const z = zoom(); document.documentElement.style.fontSize = 18 * z / 100 + 'px';
+  if (!$('#zoom')) return;
+  $('#zoom').textContent = z + '\u00a0%'; $('#moins').disabled = z <= ZOOM.min; $('#plus').disabled = z >= ZOOM.max;
+}
+function zoomer(sens) { // le texte lu reste en place à l'écran
+  const haut = () => barre.getBoundingClientRect().bottom, y = haut() + 20;
+  const repere = scrollY > 0 && document.elementFromPoint(innerWidth / 2, y), avant = repere && repere.getBoundingClientRect();
+  memoire.ecrire('zoom', String(Math.min(ZOOM.max, Math.max(ZOOM.min, zoom() + sens * ZOOM.pas)))); memoire.ecrire('taille', ''); taille();
+  if (repere && page.contains(repere) && repere !== page) { const a = repere.getBoundingClientRect(); scrollBy(0, a.top + a.height * (y - avant.top) / (avant.height || 1) - y); }
+}
 let vue;
 function afficher() {
   const [v = '', id] = location.hash.replace(/^#\/?/, '').split('/');
   clearInterval(minuteur); minuteur = 0; viderPhotos(); courrier = null;
   const vues = { '': accueil, contact, visite, feuille };
   const n = vue = v in vues ? v : textes[v] ? v : '', c = id && textes[n] && (textes[n].find(x => x.id === id) || textes[n].find(x => contient(x, id))), f = c && rubrique(c, n);
-  barre.innerHTML = (n ? `<button type="button" id="retour">‹ Retour</button><a href="#/" aria-label="Accueil">${ic('maison')}</a>` : '') + `<b>${n ? NOMS[n] : 'Accueil'}</b><button type="button" id="taille" aria-label="Changer la taille du texte">A+</button>`;
+  barre.innerHTML = (n ? `<button type="button" id="retour">‹ Retour</button><a href="#/" aria-label="Accueil">${ic('maison')}</a>` : '') + `<b>${n ? NOMS[n] : 'Accueil'}</b><div class="zoom" role="group" aria-label="Taille du texte"><button type="button" id="moins" aria-label="Réduire le texte">A−</button><span id="zoom" role="status"></span><button type="button" id="plus" aria-label="Agrandir le texte">A+</button></div>`;
+  barre.classList.toggle('interieur', !!n); taille();
   page.style.setProperty('--c', COULEURS[n] || 'var(--bleu)');
   page.innerHTML = (f ? `<h1 class="titre">${ic(f.icone, 'rond')}<span>${ech(f.titre)}${f.petit ? `<small>${ech(f.petit)}</small>` : ''}</span></h1><div class="ecran-rubrique">${f.html}</div>` : (n ? `<h1>${NOMS[n]}${n === 'lvad' ? ' : LVAD – HeartMate 3' : ''}</h1>` : '') + (vues[n] ? vues[n]() : menu(n))) + `<footer><p>Informations générales, mises à jour le ${ech(R.misAJour)}. Elles ne remplacent pas l'avis de votre équipe.</p><a href="#/aide/installer">Installer</a><a href="#/aide/qr">QR code</a><a href="#/aide/mode-emploi">Mode d'emploi</a><a href="#/aide/vie-privee">Vie privée</a><a href="#/aide/credits">Images</a></footer>`;
   document.title = (f ? f.titre + ' – ' : n ? NOMS[n] + ' – ' : '') + 'Mon Guide Greffe & LVAD';
@@ -329,7 +344,7 @@ function basculer(b, pause) { const s = $('svg', b.closest('figure')); const p =
 document.addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return;
   const f = b.closest('.film'); if (f) return b.dataset.sens ? (montrer(f, +f.dataset.k + +b.dataset.sens), figer(f, false)) : figer(f, !f.classList.contains('fige'));
-  if (b.id === 'taille') { memoire.ecrire('taille', String((+memoire.lire('taille') + 1) % 3)); taille(); }
+  if (b.id === 'moins' || b.id === 'plus') zoomer(b.id === 'plus' ? 1 : -1);
   else if (b.id === 'retour') retour();
   else if (b.id === 'lecture') minuteur ? arreter() : lancer();
   else if (b.classList.contains('pause')) basculer(b);

@@ -1,7 +1,6 @@
 :root{--encre:#14213d;--gris:#45506a;--fond:#f3f5f8;--carte:#fff;--trait:#c9d1dd;--bleu:#123f7a;--vert:#14533c;--prune:#5a2460;--rouge:#8b1010;color-scheme:light}
 *{box-sizing:border-box}
 html{font-size:18px;-webkit-text-size-adjust:100%}
-html.grand{font-size:21px}html.tres-grand{font-size:24px}
 body{margin:0;background:var(--fond);color:var(--encre);font:1rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
 a{color:var(--bleu)}
 :focus-visible{outline:3px solid #e08a00;outline-offset:2px}
@@ -81,3 +80,10 @@ h1,h2,h3,.aspects figcaption,.album figcaption{hyphens:auto}
 .ecran-rubrique{background:var(--carte);border:1px solid var(--trait);border-top:6px solid var(--c,var(--bleu));border-radius:.8rem;padding:.2rem 1rem 1rem}
 .album.logo img{max-width:12rem;margin:auto}.album.logo figcaption{text-align:center;font-weight:700}
 .trio{gap:.4rem}.trio>button,.trio>button.bouton{padding:.3rem;font-size:.92rem}
+/* Barre du haut : en pixels, pour que les boutons restent en place quel que soit le zoom */
+#barre{font-size:18px;gap:8px;padding:6px 10px;min-height:58px}#barre>b{font-size:19px}#barre a,#barre button{min-height:46px;min-width:46px;padding:0 8px;border-radius:9px}#barre .ic{width:24px;height:24px}
+.zoom{display:flex;align-items:center;gap:4px;margin-left:auto}#zoom{min-width:58px;text-align:center;font-weight:700;white-space:nowrap}#barre button:disabled{opacity:.45;cursor:default}
+@media(max-width:560px){#barre.interieur{flex-wrap:wrap;row-gap:2px}#barre.interieur>b{order:1;flex:1 0 100%;font-size:17px;padding:2px 2px 0}}
+@media(max-width:350px){#barre{gap:5px;padding:6px}#zoom{min-width:50px;font-size:16px}#barre>b{font-size:17px}}
+/* Texte agrandi sur petit écran : la place va aux mots, pas aux marges ni aux icônes */
+@media(max-width:560px){main{padding-left:14px;padding-right:14px}.entree{gap:10px;padding-left:12px;padding-right:14px;hyphens:auto}.entree .rond{width:42px;height:42px;padding:8px}.entree::after{width:10px;height:10px}}
