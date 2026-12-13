@@ -16,9 +16,8 @@
 - **Sans internet** : ouvrez l'application une première fois avec internet. Elle fonctionne ensuite sans connexion. L'envoi d'e-mail demande toujours internet.
 # Vie privée {#vie-privee}
 - L'application n'a ni compte, ni mot de passe, ni publicité, ni outil de suivi.
-- Elle n'enregistre ni dossier médical, ni photo, ni message.
-- Si vous le demandez, votre adresse e-mail est gardée **sur votre téléphone uniquement**. Vous pouvez l'effacer à tout moment dans « Envoyer un e-mail ».
-- Quand vous envoyez un e-mail, il part de votre propre messagerie. Votre photo et votre message y restent, comme pour tout autre e-mail.
+- Elle n'enregistre ni nom de patient, ni dossier médical, ni photo, ni message.
+- Quand vous envoyez un e-mail, il part de votre propre messagerie. Le nom du patient, la photo et le message y restent, comme pour tout autre e-mail.
 # Origine des images {#credits}
 {{credits}}
 # Limites de cette application {#limites}

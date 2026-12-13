@@ -194,19 +194,18 @@ function contact() {
 let photos = [];
 const DEST = R.destinataires.flatMap(g => g.choix);
 function formulaire() {
-  const a = memoire.lire('adresse');
   return `<p class="attention">N'utilisez jamais l'e-mail pour une urgence. Il n'est pas lu en continu. En cas d'urgence, téléphonez.</p>
   <form id="mail" novalidate>
   <fieldset><legend>1. À qui écrivez-vous ?</legend><p>Vous pouvez choisir plusieurs personnes, dans plusieurs groupes.</p>${R.destinataires.map((g, n) => {
     const l = `${g.choix.map(d => `<label class="choix"><input type="checkbox" name="dest" value="${DEST.indexOf(d)}" ${d.coche ? 'checked' : ''}><span>${ech(d.nom)}</span></label>`).join('')}${g.choix.some(d => !d.email) ? '<p class="note">Certaines adresses ne sont pas encore connues. Votre message part alors à la coordination, avec le nom du ou des cardiologues choisis.</p>' : ''}`;
     return g.replie ? `<h4>${ech(g.groupe)}</h4><label class="choix"><input type="checkbox" data-groupe="g${n}"><span>Écrire à un ou plusieurs cardiologues</span></label><div class="sous" id="g${n}" hidden>${l}</div>` : `<h4>${ech(g.groupe)}</h4>${l}`;
   }).join('')}</fieldset>
-  <fieldset><legend>2. Votre adresse e-mail</legend><label for="exp">L'équipe vous répondra à cette adresse.</label><input id="exp" type="email" autocomplete="email" inputmode="email" placeholder="prenom@exemple.be" value="${ech(a)}"><label class="choix"><input type="checkbox" id="garder" ${a ? 'checked' : ''}><span>Garder mon adresse sur ce téléphone</span></label></fieldset>
-  <fieldset><legend>3. Votre message</legend><label for="sujet">Sujet</label><select id="sujet"><option>Question sur mon traitement</option><option>Photo d'une plaie ou d'un pansement</option><option>Question sur un rendez-vous</option><option>Autre question</option></select><label for="texte">Message</label><textarea id="texte" rows="6"></textarea></fieldset>
+  <fieldset><legend>2. Le patient</legend><label for="patient">Nom et prénom du patient</label><input id="patient" type="text" autocomplete="name" autocapitalize="words" spellcheck="false" maxlength="80"><p class="legende">Le nom sera mis dans l'objet de l'e-mail. L'application ne l'enregistre pas.</p></fieldset>
+  <fieldset><legend>3. Votre message</legend><label for="sujet">Motif</label><select id="sujet"><option>Question sur mon traitement</option><option>Photo d'une plaie ou d'un pansement</option><option>Question sur un rendez-vous</option><option>Autre question</option></select><label for="texte">Message</label><textarea id="texte" rows="6"></textarea></fieldset>
   <fieldset><legend>4. Photos (facultatif, 4 au maximum)</legend><div class="duo"><button type="button" class="bouton clair" data-ouvre="appareil">Prendre une photo</button><button type="button" class="bouton clair" data-ouvre="galerie">Choisir dans la galerie</button></div><input class="cache" id="appareil" type="file" accept="image/*" capture="environment" tabindex="-1" aria-label="Appareil photo"><input class="cache" id="galerie" type="file" accept="image/*" multiple tabindex="-1" aria-label="Galerie"><div class="apercus" id="apercus"></div>
   <p>Montrez seulement la zone utile. Évitez votre visage et tout document avec votre nom ou votre numéro national.</p></fieldset>
-  <div id="erreur" role="alert"></div><button class="bouton">Préparer mon e-mail</button></form><div id="envoi" aria-live="polite"></div>
-  <p><small>L'e-mail part de la messagerie de votre téléphone. L'application ne garde ni votre message, ni vos photos.</small></p>`;
+  <div id="consigne" aria-live="polite"></div><div id="erreur" role="alert"></div><button class="bouton" id="envoyer">Ouvrir ma messagerie</button></form><div id="envoi" aria-live="polite"></div>
+  <p><small>L'e-mail part de la messagerie de votre téléphone. L'équipe vous répond à l'adresse de cette messagerie. L'application ne garde ni le nom, ni le message, ni les photos.</small></p>`;
 }
 async function reduire(f) { // réduit la taille et supprime les données cachées (lieu, date) de la photo
   const u = URL.createObjectURL(f);
@@ -218,28 +217,65 @@ async function reduire(f) { // réduit la taille et supprime les données caché
     return b;
   } finally { URL.revokeObjectURL(u); }
 }
-const viderPhotos = () => { photos.forEach(p => URL.revokeObjectURL(p.url)); photos = []; };
-function apercus() { $('#apercus').innerHTML = photos.map((p, i) => `<div><img src="${p.url}" alt="Photo ${i + 1}"><button type="button" data-retire="${i}">Retirer</button></div>`).join(''); $('#envoi').innerHTML = ''; }
+const viderPhotos = () => { photos.forEach(p => URL.revokeObjectURL(p.url)); photos = []; collage = null; };
+function apercus() { $('#apercus').innerHTML = photos.map((p, i) => `<div><img src="${p.url}" alt="Photo ${i + 1}"><button type="button" data-retire="${i}">Retirer</button></div>`).join(''); $('#envoi').innerHTML = ''; consigne(); }
 const erreur = t => { $('#erreur').innerHTML = t ? `<p class="erreur">${ech(t)}</p>` : ''; };
-let courrier;
-function preparer() {
-  const choisis = $$('[name=dest]:checked').map(x => DEST[x.value]), sans = choisis.filter(d => !d.email), dest = [...new Set([...(sans.length ? [DEST[0]] : []), ...choisis.filter(d => d.email)].map(d => d.email))], exp = $('#exp'), texte = $('#texte').value.trim();
+/* Quatre façons d'envoyer, choisies sans rien demander au patient :
+   direct  : sans photo, la messagerie s'ouvre avec tout déjà rempli ;
+   coller  : iPhone avec photo. Le partage y perd l'objet et les destinataires : on ouvre donc Mail déjà rempli, photo copiée, prête à coller ;
+   partage : Android avec photo. L'objet suit, les adresses sont copiées ;
+   manuel  : ordinateur ou ancien téléphone, la photo s'ajoute à la main. */
+const IPHONE = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+const enFichiers = () => photos.map((p, i) => new File([p.blob], `photo-${i + 1}.jpg`, { type: 'image/jpeg' }));
+const partageable = () => { const files = enFichiers(); return !!(files.length && navigator.canShare && navigator.canShare({ files })); };
+const facon = () => !photos.length ? 'direct' : IPHONE && window.ClipboardItem && navigator.clipboard && navigator.clipboard.write ? 'coller' : partageable() ? 'partage' : 'manuel';
+let courrier, collage;
+async function assembler(liste) { // une seule image à coller, même avec plusieurs photos
+  const im = await Promise.all(liste.map(async p => { const i = new Image(); i.src = p.url; await i.decode(); return i; }));
+  const l = Math.max(...im.map(i => i.naturalWidth)), hs = im.map(i => i.naturalHeight * l / i.naturalWidth), h = hs.reduce((a, b) => a + b, 0) + 20 * (im.length - 1);
+  const k = Math.min(1, Math.sqrt(4e6 / (l * h))), c = document.createElement('canvas'), x = c.getContext('2d');
+  c.width = Math.round(l * k); c.height = Math.round(h * k); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+  let y = 0; im.forEach((i, n) => { x.drawImage(i, 0, y * k, l * k, hs[n] * k); y += hs[n] + 20; });
+  return new Promise((ok, non) => c.toBlob(b => b ? ok(b) : non(new Error('image')), 'image/png'));
+}
+function consigne() {
+  const f = facon(), n = photos.length, la = n > 1 ? 'les photos' : 'la photo'; collage = null;
+  if (f === 'coller') { collage = assembler([...photos]); collage.catch(() => {}); }
+  $('#envoyer').textContent = { direct: 'Ouvrir ma messagerie', coller: `Copier ${la} et ouvrir Mail`, partage: 'Choisir ma messagerie', manuel: 'Ouvrir ma messagerie' }[f];
+  $('#consigne').innerHTML = {
+    direct: '',
+    coller: `<div class="note"><b>Il reste un seul geste dans Mail :</b> appuyez longuement dans le message, puis touchez « Coller ». ${n > 1 ? 'Vos photos apparaissent' : 'Votre photo apparaît'}. Vérifiez, puis envoyez.</div>`,
+    partage: `<div class="note"><b>Il reste un seul geste dans votre messagerie :</b> appuyez longuement dans le champ « À », puis touchez « Coller ». Les adresses de l'équipe seront copiées pour vous.</div>`,
+    manuel: `<p class="attention">Ici, ${la} ne ${n > 1 ? 'peuvent' : 'peut'} pas être ${n > 1 ? 'jointes' : 'jointe'} automatiquement. Dans votre messagerie, ajoutez ${la} avec le trombone avant d'envoyer.</p>`
+  }[f];
+}
+const ouvrir = lien => { location.href = lien; };
+async function partager() {
+  try { await navigator.clipboard.writeText(courrier.dest.join(', ')); } catch { secours('Les adresses n\'ont pas pu être copiées. Les voici.'); }
+  try { await navigator.share({ files: courrier.fichiers, title: courrier.sujet, text: courrier.message }); } catch (x) { if (x.name !== 'AbortError') erreur("Le partage n'a pas fonctionné. Ouvrez votre messagerie et ajoutez la photo vous-même."); }
+}
+function secours(titre) {
+  const c = courrier;
+  $('#envoi').innerHTML = `<details class="section" open><summary><h3>${ech(titre)}</h3></summary><div class="corps"><a class="bouton clair" href="${ech(c.lien)}">Ouvrir la messagerie${c.fichiers.length ? ' sans la photo' : ''}</a>${partageable() ? '<button type="button" class="bouton clair" id="partager">Joindre la photo par le partage</button><p>Dans ce cas, les adresses sont copiées : collez-les dans le champ « À ». Si l\'objet est vide, écrivez-y le nom du patient.</p>' : ''}<p><b>Adresses :</b><br>${c.dest.map(ech).join('<br>')}</p><button type="button" class="bouton clair" id="copier">Copier les adresses</button><p><b>Objet :</b><br>${ech(c.sujet)}</p></div></details>`;
+}
+async function preparer() {
+  const choisis = $$('[name=dest]:checked').map(x => DEST[x.value]), sans = choisis.filter(d => !d.email), dest = [...new Set([...(sans.length ? [DEST[0]] : []), ...choisis.filter(d => d.email)].map(d => d.email))], patient = $('#patient').value.trim().replace(/\s+/g, ' '), texte = $('#texte').value.trim();
   if (!dest.length) return erreur('Choisissez au moins un destinataire.');
-  if (!exp.value.trim() || !exp.checkValidity()) { erreur('Écrivez votre adresse e-mail complète, par exemple prenom@exemple.be.'); return exp.focus(); }
-  if (!texte && !photos.length) return erreur('Écrivez un message ou ajoutez une photo.');
-  erreur(''); memoire.ecrire('adresse', $('#garder').checked ? exp.value.trim() : '');
-  const sujet = $('#sujet').value, message = `${sans.length ? `À l'attention de : ${sans.map(d => d.nom).join(', ')}\n\n` : ''}${texte}\n\nMon adresse pour la réponse : ${exp.value.trim()}`;
-  const fichiers = photos.map((p, i) => new File([p.blob], `photo-${i + 1}.jpg`, { type: 'image/jpeg' }));
-  courrier = { dest, sujet, message, fichiers };
-  const lien = `mailto:${dest.map(encodeURIComponent).join(',').replace(/%40/g, '@')}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(message.replace(/\n/g, '\r\n'))}`;
-  const partage = fichiers.length && navigator.canShare && navigator.canShare({ files: fichiers });
-  const adresses = `<p class="note" id="adresses">${dest.map(ech).join('<br>')}</p>`;
-  $('#envoi').innerHTML = !fichiers.length
-    ? `<h3>Votre e-mail est prêt</h3><p>Votre messagerie va s'ouvrir avec les destinataires et le texte. Appuyez ensuite sur « Envoyer ».</p><a class="bouton" href="${ech(lien)}">Ouvrir ma messagerie</a>`
-    : partage
-      ? `<h3>Votre e-mail est prêt</h3><ol><li>Copiez les adresses : ${adresses}<button type="button" class="bouton clair" id="copier">Copier les adresses</button></li><li>Touchez le bouton ci-dessous et choisissez votre messagerie (Mail, Gmail, Outlook…). La photo et le texte sont déjà joints.<button type="button" class="bouton" id="partager">Joindre et ouvrir ma messagerie</button></li><li>Collez les adresses dans le champ « À », vérifiez-les, puis envoyez.</li></ol>`
-      : `<h3>Votre e-mail est prêt</h3><p class="attention">Ce navigateur ne peut pas joindre la photo automatiquement. Ajoutez-la vous-même dans votre messagerie avant d'envoyer.</p><a class="bouton" href="${ech(lien)}">Ouvrir ma messagerie</a>`;
-  $('#envoi').scrollIntoView({ block: 'start' });
+  if (!/\p{L}{2}/u.test(patient)) { erreur('Écrivez le nom et le prénom du patient.'); return $('#patient').focus(); }
+  if (!texte && !photos.length) { erreur('Écrivez un message ou ajoutez une photo.'); return $('#texte').focus(); }
+  erreur('');
+  const f = facon(), sujet = `Suivi Greffe / LVAD — ${patient}`;
+  const message = [`Patient : ${patient}`, `Motif : ${$('#sujet').value}`, ...(sans.length ? [`À l'attention de : ${sans.map(d => d.nom).join(', ')}`] : []), '', texte].join('\n').trim();
+  const corps = message + (f === 'coller' ? '\n\nPhoto (appuyez longuement ici, puis « Coller ») :\n\n' : '');
+  const lien = `mailto:${dest.map(encodeURIComponent).join(',').replace(/%40/g, '@')}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps.replace(/\n/g, '\r\n'))}`;
+  courrier = { dest, sujet, message, lien, fichiers: enFichiers() };
+  if (f === 'partage') { secours('Un problème pour envoyer ?'); return partager(); }
+  if (f === 'coller') {
+    try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': collage })]); }
+    catch { return secours('La photo n\'a pas pu être copiée. Choisissez une autre façon.'); }
+  }
+  secours(f === 'coller' ? 'La photo ne se colle pas ?' : 'La messagerie ne s\'ouvre pas ?');
+  ouvrir(lien);
 }
 
 /* ---------- Visite ---------- */
@@ -355,7 +391,7 @@ document.addEventListener('click', async e => {
   else if (b.dataset.ouvre) $('#' + b.dataset.ouvre).click();
   else if (b.dataset.retire) { URL.revokeObjectURL(photos.splice(+b.dataset.retire, 1)[0].url); apercus(); }
   else if (b.id === 'copier') { try { await navigator.clipboard.writeText(courrier.dest.join(', ')); b.textContent = 'Adresses copiées'; } catch { b.textContent = 'Copie impossible : appuyez longuement sur les adresses'; } }
-  else if (b.id === 'partager') { try { await navigator.share({ files: courrier.fichiers, title: courrier.sujet, text: courrier.message }); } catch (x) { if (x.name !== 'AbortError') erreur("Le partage n'a pas fonctionné. Ouvrez votre messagerie et ajoutez la photo vous-même."); } }
+  else if (b.id === 'partager') partager();
 });
 document.addEventListener('input', e => {
   if (e.target.id === 'q') resultats(e.target.value);
@@ -371,6 +407,7 @@ document.addEventListener('change', async e => {
 });
 document.addEventListener('submit', e => { e.preventDefault(); preparer(); });
 page.addEventListener('toggle', e => { if (e.target.open) $$('.anim svg', e.target).forEach(s => s.setCurrentTime(0)); }, true);
+memoire.ecrire('adresse', ''); // ancienne version : l'adresse du patient n'est plus demandée, on l'efface
 history.scrollRestoration = 'manual';
 taille();
 ici = (history.state && history.state.i) || 0;
