@@ -20,7 +20,7 @@ La chirurgie aura duré entre 5 et 8h. Après la salle d'opération, vous serez 
 Vous serez dans une chambre seul et isolé afin de vous protéger contre des infections. C'est-à-dire que toutes les personnes qui entrent dans votre chambre devront se laver les mains très soigneusement et porter une blouse jaune, un masque et des gants.
 Les premiers jours, les visites sont limitées à la famille proche. Elle ne pourra vous retrouver qu'au travers de la vitre de votre chambre la dizaine de jours suivant votre transplantation.
 !! Vos proches ne viennent dans la chambre qu'après cette période, quand l'équipe donne son accord.
-{{visites:soins-intensifs}}
+[[post/visites|Heures de visite et téléphones pour vos proches]]
 ## La convalescence {#convalescence}
 {{pictos:lit=Soins intensifs : surveillance constante;hopital=Unité de chirurgie cardiaque : 2 à 4 semaines en moyenne;marche=Activité progressive, avec un kiné, et du repos;pilule=Vous apprenez à connaître vos médicaments;maison=Retour à domicile ou service de revalidation}}
 Lorsque votre état physique se stabilise, vous quittez les soins intensifs et êtes transféré à l'unité de chirurgie cardiaque. Là-bas, votre séjour dure en moyenne de 2 à 4 semaines.
@@ -29,6 +29,11 @@ Lors de votre passage dans l'unité de soins, les infirmières vont vous familia
 Les coordinateurs de l'équipe de transplantation passeront vous rendre visite tous les jours, pour suivre votre évolution clinique, pour répondre à vos questions, vous transmettre des instructions pour la suite telles que le nom, l'horaire de vos médicaments, les signes et les symptômes à observer, une fois rentré à la maison.
 Vous rencontrerez également la diététicienne qui vous enseignera les principes d'une bonne alimentation.
 En fonction de votre évolution, vous serez dirigé soit vers un retour à domicile, soit vers un service de revalidation.
+[[post/visites|Heures de visite et téléphones pour vos proches]]
+## Visites des proches {#visites}
+Les heures, le nombre de visiteurs et les numéros de téléphone, aux soins intensifs puis dans l'unité.
+!! Les premiers jours aux soins intensifs, seule la famille proche peut venir, et seulement derrière la vitre de la chambre, pendant une dizaine de jours. Elle entre dans la chambre quand l'équipe donne son accord.
+{{visites:soins-intensifs}}
 {{visites:unites}}
 # Suivi médical à vie {#suivi}
 Après une transplantation cardiaque, il est essentiel qu'un suivi médical soit réalisé, à vie, par une équipe spécialisée dans ce domaine. La fréquence de votre suivi et les examens réalisés vont évoluer avec le temps. La plupart des contrôles se font en ambulatoire, c'est-à-dire que vous rentrez le jour même à la maison. Toutefois, une fois tous les 1 à 2 ans, vous serez hospitalisé à l'unité 63 (parfois 64) pendant 2 à 3 jours pour un bilan plus complet visant à vérifier et à maintenir le bon fonctionnement de votre cœur.

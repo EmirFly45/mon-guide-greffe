@@ -105,7 +105,7 @@ const repere = (etage, route) => `<span class="repere">${ic('ascenseur')}<b>${et
 function visitesProches(v) {
   const ligne = (icone, titre, texte) => `<p class="ico">${ic(icone)}<span><strong>${titre}</strong><br>${texte}</span></p>`;
   const tels = v.telephones.map(t => `<tr><th scope="row">${ech(t.nom)}</th><td>${tel(t.telephone)}</td></tr>`).join('') + (v.chambre ? `<tr><th scope="row">Chambre</th><td>${ech(v.chambre.replace(/ /g, ' '))} suivi du numéro de la chambre</td></tr>` : '');
-  return `<div class="acces"><h4>${ic('famille')}<span>Pour les proches : ${ech(v.titre)}</span></h4>
+  return `<div class="acces"><h4>${ic('hopital')}<span>${ech(v.titre)}</span></h4>
   ${v.etage || v.route ? `<p><strong>Présentez-vous à l'accueil :</strong><br>${repere(v.etage, v.route)}</p>` : ''}
   ${ligne('horloge', 'Heures de visite', v.heures.map(ech).join('<br>'))}
   ${ligne('famille', 'Nombre de visiteurs', ech(v.limite))}
