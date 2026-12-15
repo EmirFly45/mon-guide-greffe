@@ -29,6 +29,7 @@ Lors de votre passage dans l'unité de soins, les infirmières vont vous familia
 Les coordinateurs de l'équipe de transplantation passeront vous rendre visite tous les jours, pour suivre votre évolution clinique, pour répondre à vos questions, vous transmettre des instructions pour la suite telles que le nom, l'horaire de vos médicaments, les signes et les symptômes à observer, une fois rentré à la maison.
 Vous rencontrerez également la diététicienne qui vous enseignera les principes d'une bonne alimentation.
 En fonction de votre évolution, vous serez dirigé soit vers un retour à domicile, soit vers un service de revalidation.
+{{visites:unites}}
 # Suivi médical à vie {#suivi}
 Après une transplantation cardiaque, il est essentiel qu'un suivi médical soit réalisé, à vie, par une équipe spécialisée dans ce domaine. La fréquence de votre suivi et les examens réalisés vont évoluer avec le temps. La plupart des contrôles se font en ambulatoire, c'est-à-dire que vous rentrez le jour même à la maison. Toutefois, une fois tous les 1 à 2 ans, vous serez hospitalisé à l'unité 63 (parfois 64) pendant 2 à 3 jours pour un bilan plus complet visant à vérifier et à maintenir le bon fonctionnement de votre cœur.
 Pour une question évidente d'organisation, nous vous demandons de nous prévenir au plus vite au 02/764.61.00 si vous ne savez pas vous rendre à votre rendez-vous.

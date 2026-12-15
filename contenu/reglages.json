@@ -91,9 +91,48 @@
   ],
   "visitesProches": {
     "soins-intensifs": {
+      "titre": "Soins intensifs (CVI 1 et CVI 2)",
+      "etage": "−1",
+      "route": "354",
+      "heures": [
+        "De 14h à 15h",
+        "ou de 18h à 19h30"
+      ],
+      "limite": "2 personnes au maximum, et une seule visite par jour",
+      "telephones": [
+        {
+          "nom": "CVI 1",
+          "telephone": "02 764 27 13"
+        },
+        {
+          "nom": "CVI 2",
+          "telephone": "02 764 27 73"
+        }
+      ],
+      "securite": "Attention aux vols : ne gardez pas d'objets de valeur dans la chambre.",
+      "chemin": []
+    },
+    "unites": {
+      "titre": "Unités U61 et U62",
       "etage": "",
       "route": "",
-      "heures": "",
+      "heures": [
+        "De 14h à 20h30",
+        "Pas de visite le matin"
+      ],
+      "limite": "2 personnes au maximum à la fois",
+      "telephones": [
+        {
+          "nom": "U61",
+          "telephone": "02 764 61 03"
+        },
+        {
+          "nom": "U62",
+          "telephone": "02 764 62 03"
+        }
+      ],
+      "chambre": "02 764 06",
+      "securite": "Attention aux vols : ne gardez pas d'objets de valeur dans la chambre.",
       "chemin": []
     }
   }

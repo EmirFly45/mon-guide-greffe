@@ -103,7 +103,14 @@ function album(n) {
 const chemin = c => c && c.length ? `<ol>${c.map(x => `<li>${ech(x.texte || x)}${x.photo ? `<img loading="lazy" style="width:100%" src="medias/itineraires/${encodeURIComponent(x.photo)}" alt="">` : ''}</li>`).join('')}</ol>` : '<p>Le chemin détaillé sera ajouté ici. En attendant, demandez à l\'accueil.</p>';
 const repere = (etage, route) => `<span class="repere">${ic('ascenseur')}<b>${etage ? `Niveau ${ech(etage)}` : 'Étage à préciser'}</b></span><span class="repere">${ic('lieu')}<b>${route ? `Route ${ech(route)}` : 'Route à préciser'}</b></span>`;
 function visitesProches(v) {
-  return `<div class="acces"><h4>${ic('famille')}<span>Pour les proches : accès et heures de visite</span></h4><p>${repere(v.etage, v.route)}<span class="repere">${ic('horloge')}<b>${v.heures ? ech(v.heures) : 'Heures de visite à préciser'}</b></span></p>${v.etage && v.heures ? '' : '<p>Ces informations seront ajoutées ici. En attendant, demandez-les à l\'équipe.</p>'}${v.chemin.length ? chemin(v.chemin) : ''}</div>`;
+  const ligne = (icone, titre, texte) => `<p class="ico">${ic(icone)}<span><strong>${titre}</strong><br>${texte}</span></p>`;
+  const tels = v.telephones.map(t => `<tr><th scope="row">${ech(t.nom)}</th><td>${tel(t.telephone)}</td></tr>`).join('') + (v.chambre ? `<tr><th scope="row">Chambre</th><td>${ech(v.chambre.replace(/ /g, ' '))} suivi du numéro de la chambre</td></tr>` : '');
+  return `<div class="acces"><h4>${ic('famille')}<span>Pour les proches : ${ech(v.titre)}</span></h4>
+  ${v.etage || v.route ? `<p><strong>Présentez-vous à l'accueil :</strong><br>${repere(v.etage, v.route)}</p>` : ''}
+  ${ligne('horloge', 'Heures de visite', v.heures.map(ech).join('<br>'))}
+  ${ligne('famille', 'Nombre de visiteurs', ech(v.limite))}
+  <table><tr><th scope="col">Pour joindre</th><th scope="col">Téléphone</th></tr>${tels}</table>
+  ${v.securite ? `<p class="attention ico">${ic('alerte')}<span>${ech(v.securite)}</span></p>` : ''}${v.chemin.length ? chemin(v.chemin) : ''}</div>`;
 }
 const fiche = f => `<details class="fiche" data-id="${f.id}"><summary>${ic(f.icone, 'rond')}<span><h3>${ech(f.titre)}</h3><small>${ech(f.petit)}</small></span></summary><div class="corps">${f.html}</div></details>`;
 function examen(e, ctx) {
@@ -150,6 +157,10 @@ for (const n of ['pre', 'post', 'lvad', 'examens', 'medicaments', 'aide']) for (
 }
 index.push({ titre: 'Numéros et horaires', ou: NOMS.contact, lien: 'contact', t: 'numeros horaires contact telephone urgence coordinateur cardiologue', x: 'appeler nuit week-end ferie' },
   { titre: 'Envoyer un e-mail avec photo', ou: NOMS.contact, lien: 'contact/email', t: 'envoyer e-mail email mail photo', x: 'plaie traitement message' });
+for (const [k, v] of Object.entries(R.visitesProches)) { // les heures de visite des proches sont dans les réglages : on les rend trouvables
+  const c = textes.post.find(c => [c, ...c.sections].some(x => x.lignes.includes(`{{visites:${k}}}`))), sec = c && [c, ...c.sections].find(x => x.lignes.includes(`{{visites:${k}}}`));
+  if (sec) index.push({ titre: `Heures de visite : ${v.titre}`, ou: `${NOMS.post} › ${c.titre}`, lien: `post/${sec.id}`, t: plat(`heures visite visites proches ${v.titre}`), x: plat(`${v.heures.join(' ')} ${v.limite} telephone chambre vol valeur ${v.telephones.map(t => t.nom).join(' ')}`) });
+}
 V.etapes.forEach((e, i) => index.push({ titre: e.titre, ou: NOMS.visite, lien: `visite/etape-${i}`, t: plat(e.titre), x: plat(`etage route ${e.route} ${e.texte.join(' ')}`) }));
 function chercher(q) {
   const mots = plat(q).split(/[^a-z0-9]+/).filter(m => m.length > 1).map(m => m.length > 4 ? m.replace(/s$/, '') : m);
