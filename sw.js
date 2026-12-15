@@ -1,6 +1,7 @@
 // Réseau d'abord (contenus à jour), copie locale si la connexion manque ou tarde plus de 3 secondes.
-const CACHE = 'mon-coeur-15';
-const BASE = ['./', 'style.css', 'app.js', 'icones.js', 'animations.js', 'qrcode.js', 'manifest.webmanifest', 'medias/coeur.svg', 'medias/icone-180.png', 'medias/icone-192.png', 'medias/icone-512.png',
+importScripts('version.js'); // le numéro de version se change dans version.js
+const CACHE = 'mon-coeur-' + self.VERSION;
+const BASE = ['./', 'style.css', 'version.js', 'app.js', 'icones.js', 'animations.js', 'qrcode.js', 'manifest.webmanifest', 'medias/coeur.svg', 'medias/icone-180.png', 'medias/icone-192.png', 'medias/icone-512.png',
   ...['reglages.json', 'visite.json', 'images.json', 'aspects.json', 'pre.md', 'post.md', 'lvad.md', 'examens.md', 'medicaments.md', 'aide.md'].map(f => 'contenu/' + f)];
 self.addEventListener('install', e => e.waitUntil((async () => {
   const c = await caches.open(CACHE); await c.addAll(BASE.map(u => new Request(u, { cache: 'reload' })));

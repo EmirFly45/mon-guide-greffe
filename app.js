@@ -16,6 +16,12 @@ const COULEURS = { pre: 'var(--bleu)', post: 'var(--vert)', lvad: 'var(--prune)'
 const textes = {};
 let R, V, P, M;
 const ic = (n, c) => ICONES.svg(n, c);
+const VERSION = self.VERSION || '?';
+const appareil = () => /iPhone|iPad/.test(navigator.userAgent) ? 'iPhone / iPad' : /Android/.test(navigator.userAgent) ? 'Android' : 'ordinateur';
+const avis = page => { if (!self.AVIS_TESTEURS) return '';
+  const texte = `Bonjour, voici ma remarque sur l'application « Mon Guide Greffe & LVAD ».\nVersion : ${VERSION}\nPage : ${page}\nAppareil : ${appareil()}\n\nMa remarque : `;
+  const num = String(self.WHATSAPP_TESTS || '').replace(/\D/g, '');
+  return `<div class="avis"><a class="bouton" href="https://wa.me/${num}?text=${encodeURIComponent(texte)}" target="_blank" rel="noopener">${ic('dialogue')}Donner mon avis sur WhatsApp</a><small>Pour les testeurs. N'écrivez aucun nom ni donnée de patient.</small></div>`; };
 try {
   const lire = async (f, j) => { const r = await fetch('contenu/' + f); if (!r.ok) throw Error(f); return j ? r.json() : r.text(); };
   [R, V, P, M] = await Promise.all(['reglages', 'visite', 'images', 'aspects'].map(f => lire(f + '.json', 1)));
@@ -368,7 +374,7 @@ function afficher() {
   barre.innerHTML = (n ? `<button type="button" id="retour">‹ Retour</button><a href="#/" aria-label="Accueil">${ic('maison')}</a>` : '') + `<b>${n ? NOMS[n] : 'Accueil'}</b><div class="zoom" role="group" aria-label="Taille du texte"><button type="button" id="moins" aria-label="Réduire le texte">A−</button><span id="zoom" role="status"></span><button type="button" id="plus" aria-label="Agrandir le texte">A+</button></div>`;
   barre.classList.toggle('interieur', !!n); taille();
   page.style.setProperty('--c', COULEURS[n] || 'var(--bleu)');
-  page.innerHTML = (f ? `<h1 class="titre">${ic(f.icone, 'rond')}<span>${ech(f.titre)}${f.petit ? `<small>${ech(f.petit)}</small>` : ''}</span></h1><div class="ecran-rubrique">${f.html}</div>` : (n ? `<h1>${NOMS[n]}${n === 'lvad' ? ' : LVAD – HeartMate 3' : ''}</h1>` : '') + (vues[n] ? vues[n]() : menu(n))) + `<footer><p>Informations générales, mises à jour le ${ech(R.misAJour)}. Elles ne remplacent pas l'avis de votre équipe.</p><a href="#/aide/installer">Installer</a><a href="#/aide/qr">QR code</a><a href="#/aide/mode-emploi">Mode d'emploi</a><a href="#/aide/vie-privee">Vie privée</a><a href="#/aide/credits">Images</a></footer>`;
+  page.innerHTML = (f ? `<h1 class="titre">${ic(f.icone, 'rond')}<span>${ech(f.titre)}${f.petit ? `<small>${ech(f.petit)}</small>` : ''}</span></h1><div class="ecran-rubrique">${f.html}</div>` : (n ? `<h1>${NOMS[n]}${n === 'lvad' ? ' : LVAD – HeartMate 3' : ''}</h1>` : '') + (vues[n] ? vues[n]() : menu(n))) + `<footer><p>Informations générales, mises à jour le ${ech(R.misAJour)}. Elles ne remplacent pas l'avis de votre équipe.</p>${avis(f ? f.titre : n ? NOMS[n] : 'Accueil')}<a href="#/aide/installer">Installer</a><a href="#/aide/qr">QR code</a><a href="#/aide/mode-emploi">Mode d'emploi</a><a href="#/aide/vie-privee">Vie privée</a><a href="#/aide/credits">Images</a><p class="version">Version ${ech(VERSION)}</p></footer>`;
   document.title = (f ? f.titre + ' – ' : n ? NOMS[n] + ' – ' : '') + 'Mon Guide Greffe & LVAD';
   if (n === 'aide') dessinerQr();
   if (n === 'visite') { const d = id && id.startsWith('etape-'); allerEtape(d ? +id.slice(6) : 0); d ? arreter() : lancer(); }
