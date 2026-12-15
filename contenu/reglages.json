@@ -94,10 +94,6 @@
       "titre": "Soins intensifs (CVI 1 et CVI 2)",
       "etage": "−1",
       "route": "354",
-      "heures": [
-        "CVI 1 : de 14h à 15h, ou de 18h30 à 19h30",
-        "CVI 2 : de 14h à 15h, ou de 18h30 à 20h"
-      ],
       "limite": "2 personnes au maximum, et une seule visite par jour",
       "telephones": [
         {
@@ -125,7 +121,8 @@
               "18:30",
               "19:30"
             ]
-          ]
+          ],
+          "couleur": "#5a2460"
         },
         {
           "nom": "CVI 2",
@@ -138,7 +135,8 @@
               "18:30",
               "20:00"
             ]
-          ]
+          ],
+          "couleur": "#9a3b8f"
         }
       ]
     },
@@ -146,10 +144,6 @@
       "titre": "Unités U61 et U62",
       "etage": "",
       "route": "",
-      "heures": [
-        "De 14h à 20h30",
-        "Pas de visite le matin"
-      ],
       "limite": "2 personnes au maximum à la fois",
       "telephones": [
         {
@@ -168,7 +162,18 @@
       "icone": "hopital",
       "plages": [
         {
-          "nom": "U61 et U62",
+          "nom": "U61",
+          "couleur": "#14533c",
+          "heures": [
+            [
+              "14:00",
+              "20:30"
+            ]
+          ]
+        },
+        {
+          "nom": "U62",
+          "couleur": "#1f6f8b",
           "heures": [
             [
               "14:00",
@@ -176,7 +181,8 @@
             ]
           ]
         }
-      ]
+      ],
+      "note": "Pas de visite le matin"
     }
   }
 }
