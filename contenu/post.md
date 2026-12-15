@@ -31,10 +31,10 @@ Vous rencontrerez également la diététicienne qui vous enseignera les principe
 En fonction de votre évolution, vous serez dirigé soit vers un retour à domicile, soit vers un service de revalidation.
 [[post/visites|Heures de visite et téléphones pour vos proches]]
 ## Visites des proches {#visites}
-Les heures, le nombre de visiteurs et les numéros de téléphone, aux soins intensifs puis dans l'unité.
+Aux soins intensifs puis à l'étage : où aller, quand venir, combien de personnes et quel numéro appeler.
+{{pictos:famille=2 visiteurs au maximum;horloge=Visites l'après-midi et le soir;interdit=Pas de visite le matin;vitre=Les premiers jours aux soins intensifs : derrière la vitre}}
 !! Les premiers jours aux soins intensifs, seule la famille proche peut venir, et seulement derrière la vitre de la chambre, pendant une dizaine de jours. Elle entre dans la chambre quand l'équipe donne son accord.
-{{visites:soins-intensifs}}
-{{visites:unites}}
+{{visites:tout}}
 # Suivi médical à vie {#suivi}
 Après une transplantation cardiaque, il est essentiel qu'un suivi médical soit réalisé, à vie, par une équipe spécialisée dans ce domaine. La fréquence de votre suivi et les examens réalisés vont évoluer avec le temps. La plupart des contrôles se font en ambulatoire, c'est-à-dire que vous rentrez le jour même à la maison. Toutefois, une fois tous les 1 à 2 ans, vous serez hospitalisé à l'unité 63 (parfois 64) pendant 2 à 3 jours pour un bilan plus complet visant à vérifier et à maintenir le bon fonctionnement de votre cœur.
 Pour une question évidente d'organisation, nous vous demandons de nous prévenir au plus vite au 02/764.61.00 si vous ne savez pas vous rendre à votre rendez-vous.

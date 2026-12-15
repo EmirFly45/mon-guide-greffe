@@ -66,7 +66,7 @@ function inserer(type, v, ctx) {
   if (type === 'pictos') return `<ul class="pictos">${v.split(';').map(x => { const [i, ...s] = x.split('='); return `<li>${ic(i)}<span>${ech(s.join('='))}</span></li>`; }).join('')}</ul>`;
   if (type === 'photo') return album(v);
   if (type === 'credits') return `<ul>${P.credits.map(x => `<li>${ech(x)}</li>`).join('')}</ul>`;
-  if (type === 'visites') return visitesProches(R.visitesProches[v]);
+  if (type === 'visites') return visitesProches();
   if (type === 'examen') return fiche(examen(trouver('examens', v), ctx));
   if (type === 'medicament') return fiche(medicament(trouver('medicaments', v)));
   if (type === 'avalider') return `<p class="note">${ech(v)}</p>`;
@@ -102,15 +102,22 @@ function album(n) {
 }
 const chemin = c => c && c.length ? `<ol>${c.map(x => `<li>${ech(x.texte || x)}${x.photo ? `<img loading="lazy" style="width:100%" src="medias/itineraires/${encodeURIComponent(x.photo)}" alt="">` : ''}</li>`).join('')}</ol>` : '<p>Le chemin détaillé sera ajouté ici. En attendant, demandez à l\'accueil.</p>';
 const repere = (etage, route) => `<span class="repere">${ic('ascenseur')}<b>${etage ? `Niveau ${ech(etage)}` : 'Étage à préciser'}</b></span><span class="repere">${ic('lieu')}<b>${route ? `Route ${ech(route)}` : 'Route à préciser'}</b></span>`;
-function visitesProches(v) {
+/* Visites des proches : les deux lieux dans un seul encadré, avec une frise des heures */
+function visitesProches() {
+  const L = Object.values(R.visitesProches), D = 12, F = 21, pos = h => { const [a, b] = h.split(':'); return +((+a + b / 60 - D) / (F - D) * 100).toFixed(2); };
+  const lisible = h => h.replace(/^0/, '').replace(':00', 'h').replace(':', 'h');
+  const frise = `<div class="horaires" role="img" aria-label="Heures de visite. ${L.flatMap(v => v.plages.map(p => `${p.nom} : ${p.heures.map(([x, y]) => `de ${lisible(x)} à ${lisible(y)}`).join(' ou ')}`)).join('. ')}.">
+    <div class="h-axe">${[12, 14, 16, 18, 20].map(h => `<i style="left:${pos(h + ':00')}%">${h}h</i>`).join('')}</div>
+    ${L.map((v, k) => v.plages.map(p => `<div class="h-ligne l${k}"><span>${ech(p.nom)}</span><div class="h-barre">${p.heures.map(([x, y]) => `<b style="left:${pos(x)}%;width:${(pos(y) - pos(x)).toFixed(2)}%"></b>`).join('')}</div><div class="h-txt">${p.heures.map(([x, y]) => `<i style="left:${((pos(x) + pos(y)) / 2).toFixed(2)}%">${lisible(x)}–${lisible(y)}</i>`).join('')}</div></div>`).join('')).join('')}</div>`;
   const ligne = (icone, titre, texte) => `<p class="ico">${ic(icone)}<span><strong>${titre}</strong><br>${texte}</span></p>`;
-  const tels = v.telephones.map(t => `<tr><th scope="row">${ech(t.nom)}</th><td>${tel(t.telephone)}</td></tr>`).join('') + (v.chambre ? `<tr><th scope="row">Chambre</th><td>${ech(v.chambre.replace(/ /g, ' '))} suivi du numéro de la chambre</td></tr>` : '');
-  return `<div class="acces"><h4>${ic('hopital')}<span>${ech(v.titre)}</span></h4>
-  ${v.etage || v.route ? `<p><strong>Présentez-vous à l'accueil :</strong><br>${repere(v.etage, v.route)}</p>` : ''}
-  ${ligne('horloge', 'Heures de visite', v.heures.map(ech).join('<br>'))}
-  ${ligne('famille', 'Nombre de visiteurs', ech(v.limite))}
-  <table><tr><th scope="col">Pour joindre</th><th scope="col">Téléphone</th></tr>${tels}</table>
-  ${v.securite ? `<p class="attention ico">${ic('alerte')}<span>${ech(v.securite)}</span></p>` : ''}${v.chemin.length ? chemin(v.chemin) : ''}</div>`;
+  const carte = (v, k) => `<section class="lieu l${k}"><h4>${ic(v.icone)}<span>${ech(v.court)}<small>${ech(v.titre.replace(/^.*?\(|\)$/g, '').replace(/^Unités /, 'Unités '))}</small></span></h4>
+    ${v.etage || v.route ? ligne('lieu', "Présentez-vous à l'accueil", repere(v.etage, v.route)) : ''}
+    ${ligne('horloge', 'Heures', v.heures.map(ech).join('<br>'))}
+    ${ligne('famille', 'Visiteurs', ech(v.limite))}
+    ${ligne('telephone', 'Téléphone', v.telephones.map(t => `${ech(t.nom)} : ${tel(t.telephone)}`).join('<br>') + (v.chambre ? `<br>Chambre : ${ech(v.chambre.replace(/ /g, ' '))} + numéro de la chambre` : ''))}
+    ${v.chemin.length ? chemin(v.chemin) : ''}</section>`;
+  const vols = [...new Set(L.map(v => v.securite).filter(Boolean))];
+  return `<div class="visites">${frise}<div class="lieux">${L.map(carte).join('')}</div>${vols.map(t => `<p class="attention ico">${ic('alerte')}<span>${ech(t)}</span></p>`).join('')}</div>`;
 }
 const fiche = f => `<details class="fiche" data-id="${f.id}"><summary>${ic(f.icone, 'rond')}<span><h3>${ech(f.titre)}</h3><small>${ech(f.petit)}</small></span></summary><div class="corps">${f.html}</div></details>`;
 function examen(e, ctx) {
@@ -157,9 +164,9 @@ for (const n of ['pre', 'post', 'lvad', 'examens', 'medicaments', 'aide']) for (
 }
 index.push({ titre: 'Numéros et horaires', ou: NOMS.contact, lien: 'contact', t: 'numeros horaires contact telephone urgence coordinateur cardiologue', x: 'appeler nuit week-end ferie' },
   { titre: 'Envoyer un e-mail avec photo', ou: NOMS.contact, lien: 'contact/email', t: 'envoyer e-mail email mail photo', x: 'plaie traitement message' });
-for (const [k, v] of Object.entries(R.visitesProches)) { // les heures de visite des proches sont dans les réglages : on les rend trouvables
-  const c = textes.post.find(c => [c, ...c.sections].some(x => x.lignes.includes(`{{visites:${k}}}`))), sec = c && [c, ...c.sections].find(x => x.lignes.includes(`{{visites:${k}}}`));
-  if (sec) index.push({ titre: `Heures de visite : ${v.titre}`, ou: `${NOMS.post} › ${c.titre}`, lien: `post/${sec.id}`, t: plat(`heures visite visites proches ${v.titre}`), x: plat(`${v.heures.join(' ')} ${v.limite} telephone chambre vol valeur ${v.telephones.map(t => t.nom).join(' ')}`) });
+{ // les heures de visite des proches sont dans les réglages : on les rend trouvables
+  const c = textes.post.find(c => [c, ...c.sections].some(x => x.lignes.includes('{{visites:tout}}'))), sec = c && [c, ...c.sections].find(x => x.lignes.includes('{{visites:tout}}'));
+  if (sec) for (const v of Object.values(R.visitesProches)) index.push({ titre: `Heures de visite : ${v.court.toLowerCase()}`, ou: `${NOMS.post} › ${c.titre}`, lien: `post/${sec.id}`, t: plat(`heures visite visites proches ${v.titre} ${v.court}`), x: plat(`${v.heures.join(' ')} ${v.limite} telephone chambre vol valeur ${v.telephones.map(t => t.nom).join(' ')}`) });
 }
 V.etapes.forEach((e, i) => index.push({ titre: e.titre, ou: NOMS.visite, lien: `visite/etape-${i}`, t: plat(e.titre), x: plat(`etage route ${e.route} ${e.texte.join(' ')}`) }));
 function chercher(q) {

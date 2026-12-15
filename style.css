@@ -87,3 +87,17 @@ h1,h2,h3,.aspects figcaption,.album figcaption{hyphens:auto}
 @media(max-width:350px){#barre{gap:5px;padding:6px}#zoom{min-width:50px;font-size:16px}#barre>b{font-size:17px}}
 /* Texte agrandi sur petit écran : la place va aux mots, pas aux marges ni aux icônes */
 @media(max-width:560px){main{padding-left:14px;padding-right:14px}.entree{gap:10px;padding-left:12px;padding-right:14px;hyphens:auto}.entree .rond{width:42px;height:42px;padding:8px}.entree::after{width:10px;height:10px}}
+/* Visites des proches */
+.visites{border:2px solid var(--bleu);border-radius:.8rem;background:#f5f8fd;padding:.7rem;margin:.8rem 0}
+.horaires{background:#fff;border:1px solid var(--trait);border-radius:.6rem;padding:.6rem .6rem .2rem}
+.h-axe{position:relative;height:1.2rem;margin:0 1.4rem;font-size:.78rem;color:var(--gris)}.h-axe i,.h-txt i{position:absolute;transform:translateX(-50%);font-style:normal;white-space:nowrap}
+.h-ligne{margin:.2rem 0 .5rem}.h-ligne>span{display:block;font-weight:700;font-size:.9rem;color:var(--c)}
+.h-barre,.h-txt{position:relative;margin:0 1.4rem}.h-barre{height:1.5rem;border-radius:.3rem;background:repeating-linear-gradient(90deg,#eef1f6 0 calc(100%/9 - 1px),#d5dbe6 calc(100%/9 - 1px) calc(100%/9))}.h-barre b{position:absolute;top:0;bottom:0;border-radius:.3rem;background:var(--c)}
+.h-txt{height:1.3rem;font-size:.8rem;font-weight:700;color:var(--c)}
+.l0{--c:var(--prune)}.l1{--c:var(--vert)}
+.lieux{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.6rem;margin-top:.7rem}
+.lieu{background:#fff;border:1px solid var(--trait);border-top:6px solid var(--c);border-radius:.7rem;padding:.2rem .7rem .4rem}.lieu h4{color:var(--c);font-size:1.1rem;margin-top:.5rem}.lieu h4 .ic{color:var(--c);width:1.8rem;height:1.8rem}.lieu h4 small{display:block;font-size:.85rem;color:var(--gris);font-weight:600}
+.lieu p.ico>.ic{color:var(--c)}.lieu .repere{background:var(--c)}
+/* Frise des visites : marges fixes, pour garder de la place aux barres quand le texte est agrandi */
+.visites{padding:8px}.horaires{padding:8px 4px 2px}.h-axe,.h-barre,.h-txt{margin:0 24px}.h-axe,.h-txt{font-size:13px}
+@media(max-width:560px){.visites .lieu{padding:2px 10px 6px}.ecran-rubrique{padding-left:10px;padding-right:10px}details .visites{margin-left:-6px;margin-right:-6px}}

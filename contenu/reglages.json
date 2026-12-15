@@ -110,7 +110,37 @@
         }
       ],
       "securite": "Attention aux vols : ne gardez pas d'objets de valeur dans la chambre.",
-      "chemin": []
+      "chemin": [],
+      "court": "Aux soins intensifs",
+      "icone": "lit",
+      "plages": [
+        {
+          "nom": "CVI 1",
+          "heures": [
+            [
+              "14:00",
+              "15:00"
+            ],
+            [
+              "18:30",
+              "19:30"
+            ]
+          ]
+        },
+        {
+          "nom": "CVI 2",
+          "heures": [
+            [
+              "14:00",
+              "15:00"
+            ],
+            [
+              "18:30",
+              "20:00"
+            ]
+          ]
+        }
+      ]
     },
     "unites": {
       "titre": "Unités U61 et U62",
@@ -133,7 +163,20 @@
       ],
       "chambre": "02 764 06",
       "securite": "Attention aux vols : ne gardez pas d'objets de valeur dans la chambre.",
-      "chemin": []
+      "chemin": [],
+      "court": "À l'étage",
+      "icone": "hopital",
+      "plages": [
+        {
+          "nom": "U61 et U62",
+          "heures": [
+            [
+              "14:00",
+              "20:30"
+            ]
+          ]
+        }
+      ]
     }
   }
 }
