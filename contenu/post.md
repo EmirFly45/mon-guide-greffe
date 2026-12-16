@@ -161,7 +161,7 @@ Les médecins de l'équipe de transplantation cardiaque détermineront le type d
 - Des autres médicaments que vous prenez.
 ### Et si le traitement est mal pris ?
 {{anim:oubli}}
-Un oubli, des prises irrégulières ou une dose changée sans avis médical font baisser la quantité de médicament dans votre sang. Vos défenses ne sont plus freinées : elles peuvent attaquer le nouveau cœur. C'est le rejet.
+Un oubli, des prises irrégulières ou un mauvais dosage (par exemple une dose changée sans avis médical) font baisser la quantité de médicament dans votre sang. Vos défenses ne sont plus freinées : elles peuvent atteindre le nouveau cœur et l'abîmer. C'est le rejet.
 Le rejet peut commencer sans aucun signe. C'est pour cela que la régularité compte chaque jour, même quand vous vous sentez bien.
 !! Prenez vos médicaments chaque jour, aux heures prévues et à la dose prescrite. Ne changez jamais une dose vous-même, et ne doublez jamais la dose suivante.
 Un oubli peut arriver. Le plus important est de ne pas rester seul avec le doute : prévenez-nous.
