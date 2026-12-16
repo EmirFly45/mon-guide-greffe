@@ -88,19 +88,19 @@ Vous pouvez à tout moment faire appel à l'association si vous en ressentez le 
 [[https://www.espoirsaintluc.be|Site internet de l'association]]
 [[mailto:espoirsaintluc.1200@gmail.com|Écrire à l'association]]
 ## Quand nous contacter {#quand-contacter}
-### Pendant la période d'attente, nous vous demandons de nous contacter si
+:::alerte Pendant l'attente, contactez-nous si
 - Vous faites de la fièvre
 - Vous faites une infection nécessitant la prise d'antibiotiques
 - Vous êtes hospitalisé(e) (pour quelque raison que ce soit)
 - Vous en ressentez le besoin
 - Vous quittez le territoire belge
-### Ou si vous remarquez une aggravation des signes et des symptômes d'insuffisance cardiaque, tels que
+### Ou si les signes d'insuffisance cardiaque s'aggravent :
 - Une prise de poids rapide : 1 kg ou plus en 24 à 48 heures
 - L'apparition ou la majoration du gonflement des jambes, des chevilles ou de l'abdomen
 - Un essoufflement accru lors d'une activité habituelle ou une difficulté subite à respirer durant la nuit
 - Une diminution de la quantité et de la fréquence d'urines en 24 heures
 - L'apparition ou l'augmentation d'étourdissements
-[[contact|Nous contacter]]
+:::
 ## Des actions qui vous aideront {#actions}
 Nos contrôles de suivi sont importants. Cependant, votre participation active dans la surveillance de votre état de santé est primordiale pour un bon suivi.
 ### Voici quelques points à surveiller
@@ -138,7 +138,9 @@ Alors... à votre rythme et selon vos capacités. Mais à faire tous les jours !
 Que cela soit le tour du pâté de maisons ou chez les kinés en revalidation, il est recommandé de faire minimum 20 minutes d'activité physique par jour et ce, 5 jours par semaine.
 Pour connaître l'intensité de votre exercice, il faut que, tout au long de l'entraînement, vous soyez capable de continuer à parler tout en bougeant. Si c'est le cas, c'est que vous êtes dans un bon palier d'effort.
 Des études confirment que la pratique régulière d'activité physique augmente largement votre qualité de vie et votre santé.
-!! Toute péjoration brutale de votre capacité physique est un signal d'alerte. Il faut alors nous contacter.
+:::alerte Signal d'alerte : contactez-nous
+- Votre capacité physique diminue brutalement.
+:::
 ## Équilibrez votre diabète {#diabete}
 Le diabète est un taux de sucre trop élevé dans le sang. Cette maladie augmente considérablement le risque cardiovasculaire.
 Un bon contrôle de votre diabète aura un impact positif sur votre état de santé.

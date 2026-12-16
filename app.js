@@ -43,15 +43,20 @@ function analyser(t) {
   return chapitres;
 }
 const enLigne = s => ech(s).replace(/ ([;:?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\b0\d{1,2}[ \/]\d{3}[ .]\d{2}[ .]\d{2}\b/g, m => tel(m.replace(/[\/.]/g, ' ')));
+const signesFin = () => `<div class="signes-actions">${boutonTel(R.coordination.telephone, 'Appeler l\'équipe au')}<a class="bouton clair" href="#/contact/email">${ic('photo')}Envoyer une photo à l'équipe</a></div>`
+  + `<p class="signes-note">Une photo ou un e-mail ne remplace jamais un appel. <a href="#/contact">Horaires et autres numéros</a>.<br><strong>Urgence vitale : ${tel('112')}</strong></p></section>`;
 function corps(lignes, ctx) {
-  let h = '', dernier = '', liste = false, table = false, pour = 'tous'; // %%post, %%autres, %%tous : texte réservé à un parcours
+  let h = '', dernier = '', liste = false, table = false, pour = 'tous', sig = false; // sig : dans un encadré « :::alerte » // %%post, %%autres, %%tous : texte réservé à un parcours
   const post = ctx === 'post' || ctx === 'examens';
   const fin = () => { if (liste) h += '</ul>'; if (table) h += '</table>'; liste = table = false; };
   for (const l of lignes) {
     let m;
     if (l.startsWith('%%')) { fin(); pour = l.slice(2); if (ctx === 'examens' && pour === 'post') h += '<p><strong>Après la greffe :</strong></p>'; if (ctx === 'examens' && pour === 'autres') h += '<p><strong>Avant la greffe ou avec une assistance cardiaque :</strong></p>'; continue; }
     if (pour === 'post' && !post || pour === 'autres' && ctx === 'post') continue;
-    if (l.startsWith('- ')) { if (!liste) { fin(); h += '<ul>'; liste = true; } const i = ICONES.texte(plat(l.slice(2))); h += `<li class="${i ? 'ico' : ''}">${ic(i)}<span>${enLigne(l.slice(2))}</span></li>`; continue; }
+    if (l.startsWith(':::alerte')) { fin(); sig = true; h += `<section class="signes" aria-label="Signes d'alerte"><p class="signes-titre">${ic('alerte')}<span>${enLigne(l.slice(9).trim() || 'Contactez l\'équipe si vous remarquez')}</span></p>`; continue; }
+    if (l === ':::' && sig) { fin(); sig = false; h += signesFin(); continue; }
+    if (sig && l.startsWith('### ')) { fin(); h += `<p class="signes-sous">${enLigne(l.slice(4))}</p>`; continue; }
+    if (l.startsWith('- ')) { if (!liste) { fin(); h += '<ul>'; liste = true; } const i = sig ? 'alerte' : ICONES.texte(plat(l.slice(2))); h += `<li class="${i ? 'ico' : ''}">${ic(i)}<span>${enLigne(l.slice(2))}</span></li>`; continue; }
     if (l[0] === '|') {
       const tete = l[1] === '=', cel = l.slice(tete ? 2 : 1).split('|').map(x => enLigne(x.trim()));
       if (!table) { fin(); h += '<table>'; table = true; }
@@ -169,7 +174,7 @@ const menu = n => (n === 'examens' ? '<p>Les mêmes fiches servent avant et apr�
 
 /* ---------- Recherche ---------- */
 const index = [];
-const nettoyer = l => l.join(' ').replace(/\{\{photo:([\w-]+)\}\}/g, (m, n) => P[n].images.map(x => `${x.t} ${x.d || ''}`).join(' ')).replace(/\{\{pictos:(.+?)\}\}/g, '$1').replace(/%%\w+|\{\{.*?\}\}|\[\[.*?\]\]|[#|=*]|!!/g, ' ');
+const nettoyer = l => l.join(' ').replace(/\{\{photo:([\w-]+)\}\}/g, (m, n) => P[n].images.map(x => `${x.t} ${x.d || ''}`).join(' ')).replace(/\{\{pictos:(.+?)\}\}/g, '$1').replace(/:::(alerte)?|%%\w+|\{\{.*?\}\}|\[\[.*?\]\]|[#|=*]|!!/g, ' ');
 for (const n of ['pre', 'post', 'lvad', 'examens', 'medicaments', 'aide']) for (const c of textes[n]) {
   index.push({ titre: c.titre, ou: NOMS[n], lien: `${n}/${c.id}`, t: plat(c.titre), x: plat(nettoyer(c.lignes) + ' ' + Object.values(c.meta).join(' ')) });
   for (const s of c.sections) index.push({ titre: s.titre, ou: `${NOMS[n]} › ${c.titre}`, lien: `${n}/${s.id}`, t: plat(s.titre), x: plat(nettoyer(s.lignes)) });

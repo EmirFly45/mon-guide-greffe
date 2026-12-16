@@ -38,12 +38,12 @@ La peau autour du câble doit rester propre et sèche pour éviter une infection
 - Lavez-vous les mains avant de toucher au pansement.
 - Suivez exactement la technique de pansement apprise à l'hôpital.
 - Gardez le câble bien fixé : il ne doit être ni tiré, ni plié, ni tordu.
-### Contactez l'équipe si vous remarquez
+:::alerte Contactez l'équipe si vous remarquez
 - une rougeur, un gonflement ou une douleur autour du câble ;
 - un écoulement ou une mauvaise odeur ;
 - de la fièvre ;
 - que le câble a été tiré ou abîmé.
-[[contact/email|Envoyer une photo à l'équipe]]
+:::
 ## Se laver {#douche}
 - Ne prenez une douche que si votre médecin l'a autorisée. La peau autour du câble doit d'abord être guérie.
 - Utilisez toujours le sac de douche prévu pour protéger le contrôleur et les batteries.

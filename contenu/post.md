@@ -39,7 +39,13 @@ Aux soins intensifs puis à l'étage : où aller, quand venir, combien de person
 Après une transplantation cardiaque, il est essentiel qu'un suivi médical soit réalisé, à vie, par une équipe spécialisée dans ce domaine. La fréquence de votre suivi et les examens réalisés vont évoluer avec le temps. La plupart des contrôles se font en ambulatoire, c'est-à-dire que vous rentrez le jour même à la maison. Toutefois, une fois tous les 1 à 2 ans, vous serez hospitalisé à l'unité 63 (parfois 64) pendant 2 à 3 jours pour un bilan plus complet visant à vérifier et à maintenir le bon fonctionnement de votre cœur.
 Pour une question évidente d'organisation, nous vous demandons de nous prévenir au plus vite au 02/764.61.00 si vous ne savez pas vous rendre à votre rendez-vous.
 Durant ces visites, nous procédons à une série d'examens tels que des prélèvements sanguins, un ECG, une écho cœur, une radio de thorax et le cas échéant une biopsie cardiaque. Au besoin, les différents intervenants demeurent disponibles pour vous rencontrer lors de vos visites à la clinique. Il suffit d'en parler avec l'un des coordinateurs de transplantation.
-Nous restons également disponibles au même numéro si vous avez des questions entre vos consultations. Il est important que vous preniez contact avec nous si vous notez des variations importantes dans votre tension cardiaque, votre pouls, votre poids ou votre température.
+Nous restons également disponibles au même numéro si vous avez des questions entre vos consultations.
+:::alerte Contactez-nous si vous notez une variation importante de
+- votre tension ;
+- votre pouls ;
+- votre poids ;
+- votre température (fièvre).
+:::
 [[visite|Voir le déroulement d'une visite, les étages et les chemins]]
 ## Jours de consultation {#jours-consultation}
 |= Jour | Médecin
@@ -122,10 +128,11 @@ Vos médicaments font partie de votre quotidien. Il est essentiel que vous preni
 - L'automédication (prise de médicaments non prescrits) est dangereuse et donc fortement déconseillée. Même pour des produits phytothérapeutiques, homéopathiques, vitaminiques…
 - Contactez-nous avant tout ajout d'un médicament à votre traitement (afin d'éviter les interactions médicamenteuses ou d'en tenir compte).
 - Vous devriez connaître le nom de tous vos médicaments, savoir à quoi ils servent et quand et comment vous devez les prendre.
-### Contactez-nous dans les cas suivants
+:::alerte Contactez-nous dans les cas suivants
 - Vous avez de la diarrhée ou des vomissements intenses ou persistants.
 - Vous développez des effets indésirables ou de nouveaux symptômes qui pourraient être liés à la prise de vos médicaments.
 - Vous avez reçu une ordonnance pour un nouveau traitement d'un médecin ne faisant pas partie de l'équipe de transplantation cardiaque.
+:::
 Soyez attentif à avoir toujours suffisamment de médicaments à votre disposition, car vous ne pouvez pas vous en passer. Evitez toutefois d'avoir des réserves trop importantes, car vos médicaments peuvent évoluer avec le temps.
 !! Le jus de pamplemousse interagit avec de nombreux médicaments. Il vous est interdit !
 !! Les anti-inflammatoires non stéroïdiens sont interdits (ex : Ibuprofen®, Cataflam®, Voltaren®, Brufen®, Nurofen®, Perdophen®, Spidifen®, Taradyl®, Apranax®, Mobic®, Feldene®, Brexine®, Tilcotil®, etc.).
