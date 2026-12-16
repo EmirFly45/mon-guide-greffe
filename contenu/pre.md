@@ -19,11 +19,11 @@ Toute une équipe pour vous soutenir et vous informer.
 - Catherine Van De Wyer
 - Thierry Timmermans
 - Amir Soltani
-### Psychologues : 02 764 82 74 ou 02 764 17 55
+### Psychologues : 02 764 86 18
 - Emmanuelle Weber
 - Fanny Bruyns
 ### Assistante sociale
-02 764 98 47
+Chloé Rossignon : 02 764 98 58
 ### Infirmière d'insuffisance cardiaque
 Esther Tshilanda : 02 764 28 85
 # Liste d'attente {#liste-attente}

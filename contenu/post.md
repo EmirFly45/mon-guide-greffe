@@ -8,8 +8,8 @@ Bonne lecture !
 |= Fonction | Membres de l'équipe
 | Médecins | Maria Badii, Anne-Catherine Pouleur, Olivier Gurné, Camille Laivier, Stefano Mastrobuoni
 | Infirmiers coordinateurs | Véronique Place, Catherine Van De Wyer, Thierry Timmermans, Amir Soltani
-| Psychologues | Emmanuelle Weber, Fanny Bruyns
-| Service social | Assistante sociale : 02 764 98 47
+| Psychologues | Emmanuelle Weber, Fanny Bruyns : 02 764 86 18
+| Service social | Assistante sociale, Chloé Rossignon : 02 764 98 58
 Coordinateurs : 02 764 61 00.
 [[contact|Voir les contacts et les horaires]]
 # Votre séjour après l'opération {#sejour}
