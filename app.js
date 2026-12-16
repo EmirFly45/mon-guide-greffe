@@ -219,13 +219,13 @@ function carteService(s) {
   const tels = s.tel && (s.tel.filter(Boolean).length ? s.tel.map(t => Array.isArray(t) ? `<span>${ech(t[0])} : ${tel(t[1])}</span>` : `<span>${tel(t)}</span>`).join('') : AFAIRE);
   const x = plat([s.nom, s.detail, s.mots, s.etage && `niveau ${s.etage} etage ${s.etage}`, s.route && `route ${s.route}`, ...(s.tel || []).flat()].filter(Boolean).join(' '));
   return `<article class="service" data-id="${s.id}" tabindex="-1" data-x="${ech(x)}"><h3>${ech(s.nom)}</h3>${s.detail ? `<p class="detail">${ech(s.detail)}</p>` : ''}
-    ${s.tel ? champ('telephone', 'Téléphone', tels) : ''}${'etage' in s ? champ('ascenseur', 'Étage', s.etage ? `Niveau ${ech(s.etage)}` : AFAIRE) : ''}${'route' in s ? champ('lieu', 'Route', s.route ? `Route ${ech(s.route)}` : AFAIRE) : ''}
+    ${s.viaContact ? champ('telephone', 'Téléphone', '<a href="#/contact">Pour nous appeler : voir « Nous contacter » et ses heures d\'appel</a>') : ''}${s.tel ? champ('telephone', 'Téléphone', tels) : ''}${'etage' in s ? champ('ascenseur', 'Étage', s.etage ? `Niveau ${ech(s.etage)}` : AFAIRE) : ''}${'route' in s ? champ('lieu', 'Route', s.route ? `Route ${ech(s.route)}` : AFAIRE) : ''}
     ${s.email ? champ('lettre', 'E-mail', `<a href="mailto:${ech(s.email)}">${ech(s.email)}</a>`) : ''}${s.note ? `<p class="note-s">${ech(s.note)}</p>` : ''}${s.lien ? `<a class="suite" href="#/${s.lien[0]}">${ech(s.lien[1])} ›</a>` : ''}</article>`;
 }
 function services() {
   return `<p>Les numéros, étages et routes des services que vous rencontrerez. Touchez un numéro pour appeler.</p>
   <div class="recherche"><label for="qs">Chercher un service</label><input id="qs" type="search" autocomplete="off" placeholder="Exemple : dermatologie, allergie, route 555"></div>
-  <p id="rien" class="note" hidden>Aucun service trouvé. Essayez un autre mot, ou appelez un coordinateur au ${tel(R.coordination.telephone)}.</p>
+  <p id="rien" class="note" hidden>Aucun service trouvé. Essayez un autre mot, ou voyez <a href="#/contact">Nous contacter</a>.</p>
   ${annuaire().map(g => `<section class="s-groupe"><h2>${ic(g.icone)}<span>${ech(g.titre)}</span></h2>${g.services.map(carteService).join('')}</section>`).join('')}
   <p class="legende">« À compléter » : cette information n'est pas encore confirmée. Demandez à l'accueil ou à l'équipe.</p>`;
 }

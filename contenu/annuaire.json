@@ -1,11 +1,11 @@
 {
- "_mode_emploi": "Champ vide \"\" = à compléter (affiché « À compléter »). Champ absent = sans objet. N'inscrire que des données confirmées. visites / examen : reprend le téléphone, l'étage et la route déjà validés ailleurs dans le guide.",
+ "_mode_emploi": "viaContact : pas de numéro ici, renvoi vers « Nous contacter » (heures d'appel). Champ vide \"\" = à compléter (affiché « À compléter »). Champ absent = sans objet. N'inscrire que des données confirmées. visites / examen : reprend le téléphone, l'étage et la route déjà validés ailleurs dans le guide.",
  "groupes": [
   {
    "titre": "Votre équipe de transplantation",
    "icone": "medecin",
    "services": [
-    { "id": "coordinateurs", "nom": "Infirmiers coordinateurs de transplantation cardiaque", "detail": "Véronique Place, Catherine Van De Wyer, Thierry Timmermans, Amir Soltani", "mots": "coordinateur coordinatrice transplantation greffe bureau", "tel": ["02 764 61 00"], "etage": "+6", "route": "65", "note": "Bureau de la transplantation. Horaires des appels : voir « Nous contacter ».", "lien": ["contact", "Horaires et urgences"] },
+    { "id": "coordinateurs", "nom": "Infirmiers coordinateurs de transplantation cardiaque", "detail": "Véronique Place, Catherine Van De Wyer, Thierry Timmermans, Amir Soltani", "mots": "coordinateur coordinatrice transplantation greffe bureau", "viaContact": true, "etage": "+6", "route": "65", "note": "Bureau de la transplantation." },
     { "id": "psychologues", "nom": "Psychologues", "detail": "Emmanuelle Weber, Fanny Bruyns", "mots": "psychologue soutien stress angoisse", "tel": ["02 764 82 74", "02 764 17 55"], "etage": "", "route": "" },
     { "id": "assistante-sociale", "nom": "Assistante sociale", "mots": "service social aide administrative", "tel": ["02 764 98 47"], "etage": "", "route": "" },
     { "id": "insuffisance-cardiaque", "nom": "Infirmière d'insuffisance cardiaque", "detail": "Esther Tshilanda", "mots": "insuffisance cardiaque infirmiere", "tel": ["02 764 28 85"], "etage": "", "route": "" }
