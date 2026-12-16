@@ -5,9 +5,8 @@
    "titre": "Votre équipe de transplantation",
    "icone": "medecin",
    "services": [
-    { "id": "coordinateurs", "nom": "Infirmiers coordinateurs de transplantation cardiaque", "detail": "Véronique Place, Catherine Van De Wyer, Thierry Timmermans, Amir Soltani", "mots": "coordinateur coordinatrice transplantation greffe bureau", "viaContact": true, "etage": "+6", "route": "65", "note": "Bureau de la transplantation." },
-    { "id": "psychologues", "nom": "Psychologues", "detail": "Emmanuelle Weber, Fanny Bruyns", "mots": "psychologue soutien stress angoisse", "tel": ["02 764 82 74", "02 764 17 55"], "etage": "", "route": "" },
-    { "id": "assistante-sociale", "nom": "Assistante sociale", "mots": "service social aide administrative", "tel": ["02 764 98 47"], "etage": "", "route": "" },
+    { "id": "psychologues", "nom": "Psychologues", "detail": "Emmanuelle Weber, Fanny Bruyns", "mots": "psychologue soutien stress angoisse", "tel": ["02 764 82 74", "02 764 17 55"] },
+    { "id": "assistante-sociale", "nom": "Assistante sociale", "mots": "service social aide administrative", "tel": ["02 764 98 47"] },
     { "id": "insuffisance-cardiaque", "nom": "Infirmière d'insuffisance cardiaque", "detail": "Esther Tshilanda", "mots": "insuffisance cardiaque infirmiere", "tel": ["02 764 28 85"], "etage": "", "route": "" }
    ]
   },
@@ -18,14 +17,18 @@
     { "id": "cardiologie", "nom": "Cardiologie : consultation de suivi", "mots": "cardiologue cardiologie consultation medecin", "tel": [""], "etage": "−2", "route": "555", "note": "Lieu de la consultation médicale lors d'une visite de suivi." },
     { "id": "chirurgie-cardiaque", "nom": "Chirurgie cardiaque", "mots": "chirurgien chirurgie operation", "tel": [""], "etage": "", "route": "" },
     { "id": "soins-intensifs", "nom": "Soins intensifs (CVI 1 et CVI 2)", "mots": "soins intensifs cvi reanimation", "visites": "soins-intensifs", "lien": ["post/visites", "Heures de visite"] },
-    { "id": "unites", "nom": "Unités d'hospitalisation U61 et U62", "mots": "unite hospitalisation chambre u61 u62 61 62", "visites": "unites", "lien": ["post/visites", "Heures de visite"] }
+    { "id": "unite-61", "nom": "Unité 61", "mots": "unite hospitalisation chambre u61 infirmieres", "tel": ["02 764 61 03"], "etage": "+6", "route": "", "note": "Chambre : 02 764 06 + numéro de la chambre.", "lien": ["post/visites", "Heures de visite"] },
+    { "id": "unite-62", "nom": "Unité 62", "mots": "unite hospitalisation chambre u62 infirmieres", "tel": ["02 764 62 03"], "etage": "+6", "route": "", "note": "Chambre : 02 764 06 + numéro de la chambre.", "lien": ["post/visites", "Heures de visite"] },
+    { "id": "unite-63", "nom": "Unité 63", "mots": "unite hospitalisation u63 bilan infirmieres", "tel": ["02 764 63 03"], "etage": "+6", "route": "" },
+    { "id": "unite-64", "nom": "Unité 64", "mots": "unite hospitalisation u64 bilan infirmieres", "tel": ["02 764 64 03"], "etage": "+6", "route": "" }
    ]
   },
   {
    "titre": "Examens",
    "icone": "ecg",
    "services": [
-    { "id": "prise-de-sang", "nom": "Prise de sang (visite de suivi)", "mots": "prise de sang analyse", "examen": "prise-de-sang" },
+    { "id": "prelevements", "nom": "Centre de prélèvements (prise de sang)", "mots": "prise de sang prelevement analyse laboratoire", "etage": "0", "route": "205", "note": "On peut aussi vous orienter vers la route 406." },
+    { "id": "prise-de-sang", "nom": "Prise de sang lors d'une visite de suivi après la greffe", "mots": "prise de sang analyse suivi", "examen": "prise-de-sang" },
     { "id": "electrocardiogramme", "nom": "Électrocardiogramme (ECG)", "mots": "ecg electrocardiogramme", "examen": "electrocardiogramme" },
     { "id": "holter", "nom": "Holter ECG", "mots": "holter ecg 24 heures rythme", "tel": ["02 764 28 62"], "etage": "", "route": "" },
     { "id": "radiographie", "nom": "Radiographie du thorax", "mots": "radio radiographie thorax poumons", "examen": "radiographie" },
