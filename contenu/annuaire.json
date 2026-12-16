@@ -1,0 +1,65 @@
+{
+ "_mode_emploi": "Champ vide \"\" = à compléter (affiché « À compléter »). Champ absent = sans objet. N'inscrire que des données confirmées. visites / examen : reprend le téléphone, l'étage et la route déjà validés ailleurs dans le guide.",
+ "groupes": [
+  {
+   "titre": "Votre équipe de transplantation",
+   "icone": "medecin",
+   "services": [
+    { "id": "coordinateurs", "nom": "Infirmiers coordinateurs de transplantation cardiaque", "detail": "Véronique Place, Catherine Van De Wyer, Thierry Timmermans, Amir Soltani", "mots": "coordinateur coordinatrice transplantation greffe bureau", "tel": ["02 764 61 00"], "etage": "+6", "route": "65", "note": "Bureau de la transplantation. Horaires des appels : voir « Nous contacter ».", "lien": ["contact", "Horaires et urgences"] },
+    { "id": "psychologues", "nom": "Psychologues", "detail": "Emmanuelle Weber, Fanny Bruyns", "mots": "psychologue soutien stress angoisse", "tel": ["02 764 82 74", "02 764 17 55"], "etage": "", "route": "" },
+    { "id": "assistante-sociale", "nom": "Assistante sociale", "mots": "service social aide administrative", "tel": ["02 764 98 47"], "etage": "", "route": "" },
+    { "id": "insuffisance-cardiaque", "nom": "Infirmière d'insuffisance cardiaque", "detail": "Esther Tshilanda", "mots": "insuffisance cardiaque infirmiere", "tel": ["02 764 28 85"], "etage": "", "route": "" }
+   ]
+  },
+  {
+   "titre": "Cardiologie, chirurgie et hospitalisation",
+   "icone": "coeur",
+   "services": [
+    { "id": "cardiologie", "nom": "Cardiologie : consultation de suivi", "mots": "cardiologue cardiologie consultation medecin", "tel": [""], "etage": "−2", "route": "555", "note": "Lieu de la consultation médicale lors d'une visite de suivi." },
+    { "id": "chirurgie-cardiaque", "nom": "Chirurgie cardiaque", "mots": "chirurgien chirurgie operation", "tel": [""], "etage": "", "route": "" },
+    { "id": "soins-intensifs", "nom": "Soins intensifs (CVI 1 et CVI 2)", "mots": "soins intensifs cvi reanimation", "visites": "soins-intensifs", "lien": ["post/visites", "Heures de visite"] },
+    { "id": "unites", "nom": "Unités d'hospitalisation U61 et U62", "mots": "unite hospitalisation chambre u61 u62 61 62", "visites": "unites", "lien": ["post/visites", "Heures de visite"] }
+   ]
+  },
+  {
+   "titre": "Examens",
+   "icone": "ecg",
+   "services": [
+    { "id": "prise-de-sang", "nom": "Prise de sang (visite de suivi)", "mots": "prise de sang analyse", "examen": "prise-de-sang" },
+    { "id": "electrocardiogramme", "nom": "Électrocardiogramme (ECG)", "mots": "ecg electrocardiogramme", "examen": "electrocardiogramme" },
+    { "id": "holter", "nom": "Holter ECG", "mots": "holter ecg 24 heures rythme", "tel": ["02 764 28 62"], "etage": "", "route": "" },
+    { "id": "radiographie", "nom": "Radiographie du thorax", "mots": "radio radiographie thorax poumons", "examen": "radiographie" },
+    { "id": "echographie", "nom": "Échographie cardiaque", "mots": "echo echographie", "examen": "echographie" },
+    { "id": "epreuve-effort", "nom": "Épreuves d'efforts cardiaques", "mots": "effort velo vo2", "tel": ["02 764 28 09"], "examen": "epreuve-effort" },
+    { "id": "efr", "nom": "Épreuves fonctionnelles respiratoires", "mots": "efr respiration souffle poumons spirometrie", "tel": ["02 764 28 19"], "etage": "", "route": "" },
+    { "id": "angiographie", "nom": "Angiographie", "mots": "angiographie vaisseaux", "tel": ["02 764 28 88"], "etage": "−2", "route": "586" },
+    { "id": "biopsie", "nom": "Biopsie cardiaque", "mots": "biopsie", "examen": "biopsie" },
+    { "id": "catheterisme", "nom": "Cathétérisme cardiaque", "mots": "catheterisme", "examen": "catheterisme" },
+    { "id": "coronarographie", "nom": "Coronarographie", "mots": "coronarographie coronaires", "examen": "coronarographie" },
+    { "id": "epi", "nom": "Examens préopératoires (EPI)", "mots": "epi preoperatoire operation", "tel": ["02 764 17 82"], "etage": "", "route": "" }
+   ]
+  },
+  {
+   "titre": "Autres consultations",
+   "icone": "hopital",
+   "services": [
+    { "id": "alcoologie", "nom": "Alcoologie", "mots": "alcool", "tel": ["02 764 21 60"], "etage": "−1", "route": "361" },
+    { "id": "allergologie", "nom": "Allergologie", "mots": "allergie allergique", "tel": ["02 764 28 19", "02 764 67 16"], "etage": "−1", "route": "606" },
+    { "id": "dentisterie", "nom": "Dentisterie et stomatologie", "mots": "dentiste dents bouche gencives", "tel": ["02 764 57 02"], "etage": "", "route": "" },
+    { "id": "dermatologie", "nom": "Dermatologie", "mots": "peau soleil grain de beaute dermatologue", "tel": ["02 764 14 72", "02 764 21 22"], "etage": "", "route": "" },
+    { "id": "endocrinologie", "nom": "Endocrinologie", "mots": "diabete thyroide hormones endocrinologue", "tel": ["02 764 67 47"], "etage": "", "route": "" },
+    { "id": "voyageur", "nom": "Médecine du voyageur", "mots": "voyage vaccins etranger", "tel": ["02 764 21 22"], "etage": "", "route": "" }
+   ]
+  },
+  {
+   "titre": "Infos pratiques",
+   "icone": "lieu",
+   "services": [
+    { "id": "adresse", "nom": "Adresse de l'hôpital", "detail": "Avenue Hippocrate 10, 1200 Bruxelles", "mots": "adresse venir acces hopital" },
+    { "id": "assistance", "nom": "Assistance consultation", "mots": "rendez-vous rdv assistance consultation aide", "tel": ["02 764 13 65"], "email": "assistance@saintluc.uclouvain.be", "note": "Aide pour vos rendez-vous de consultation." },
+    { "id": "bornes", "nom": "Inscription aux bornes de consultation", "mots": "bornes inscription accueil entree", "etage": "0", "note": "À l'entrée de l'hôpital. À faire en arrivant pour une consultation." },
+    { "id": "urgence", "nom": "Urgence vitale", "mots": "urgence ambulance 112", "tel": ["112"], "note": "Jour et nuit. Dites que vous êtes greffé ou que vous portez une assistance cardiaque." }
+   ]
+  }
+ ]
+}

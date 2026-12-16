@@ -11,10 +11,10 @@ const boutonTel = (n, texte = 'Appeler le') => `<a class="bouton" href="tel:${n.
 const plat = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/œ/gi, 'oe').replace(/’/g, "'").toLowerCase();
 
 /* ---------- Chargement ---------- */
-const NOMS = { pre: 'Pré-greffe', post: 'Post-greffe', lvad: 'Assistance cardiaque', examens: 'Examens', medicaments: 'Médicaments', aide: 'Aide et vie privée', contact: 'Nous contacter et horaires', visite: 'Ma visite', feuille: 'Feuille à imprimer' };
+const NOMS = { pre: 'Pré-greffe', post: 'Post-greffe', lvad: 'Assistance cardiaque', examens: 'Examens', medicaments: 'Médicaments', aide: 'Aide et vie privée', contact: 'Nous contacter et horaires', services: 'Services et numéros utiles', visite: 'Ma visite', feuille: 'Feuille à imprimer' };
 const COULEURS = { pre: 'var(--bleu)', post: 'var(--vert)', lvad: 'var(--prune)' };
 const textes = {};
-let R, V, P, M;
+let R, V, P, M, A;
 const ic = (n, c) => ICONES.svg(n, c);
 const VERSION = self.VERSION || '?';
 const appareil = () => /iPhone|iPad/.test(navigator.userAgent) ? 'iPhone / iPad' : /Android/.test(navigator.userAgent) ? 'Android' : 'ordinateur';
@@ -24,7 +24,7 @@ const avis = (page, accueil) => { if (!self.AVIS_TESTEURS) return '';
   return `<div class="avis"><p class="avis-titre">${accueil ? 'Vous testez l\'application ?' : 'Une remarque sur cette page ?'}</p><a class="bouton" href="https://wa.me/${num}?text=${encodeURIComponent(texte)}" target="_blank" rel="noopener">${ic('dialogue')}${accueil ? 'Donner mon avis sur WhatsApp' : 'Le dire sur WhatsApp'}</a><small>Pour les testeurs. N'écrivez aucun nom ni donnée de patient.</small></div>`; };
 try {
   const lire = async (f, j) => { const r = await fetch('contenu/' + f); if (!r.ok) throw Error(f); return j ? r.json() : r.text(); };
-  [R, V, P, M] = await Promise.all(['reglages', 'visite', 'images', 'aspects'].map(f => lire(f + '.json', 1)));
+  [R, V, P, M, A] = await Promise.all(['reglages', 'visite', 'images', 'aspects', 'annuaire'].map(f => lire(f + '.json', 1)));
   await Promise.all(['pre', 'post', 'lvad', 'examens', 'medicaments', 'aide'].map(async n => textes[n] = analyser(await lire(n + '.md'))));
 } catch (e) {
   page.innerHTML = `<h1>Contenu indisponible</h1><p>Vérifiez votre connexion internet, puis rechargez la page.</p>${boutonTel('02 764 61 00', 'Coordinateurs :')}`; return;
@@ -141,7 +141,7 @@ function examen(e, ctx) {
   const notes = ctx === 'pre' || ctx === 'post' ? [ctx] : ctx === 'lvad' ? [] : ['pre', 'post'], visiteur = ctx === 'post' || ctx === 'examens';
   const note = notes.filter(n => e.meta[n]).map(n => `<p class="note"><strong>${NOMS[n]} :</strong> ${enLigne(e.meta[n])}</p>`).join('');
   const [, etage, route] = (e.meta.lieu || '').match(/Niveau (\S+), route (\d+)/) || [], k = V.etapes.findIndex(x => x.examen === e.id), s = V.etapes[k];
-  const lieu = `<div class="acces"><h4>${ic('lieu')}<span>Où aller ?</span></h4><p>${repere(etage, route)}</p>${etage ? '' : '<p>L\'équipe vous indique l\'étage et la route de cet examen.</p>'}${s && visiteur ? `<p><strong>Moment, lors d'une visite après la greffe :</strong> ${ech(s.heure)}</p>` : ''}<h4>${ic('marche')}<span>Le chemin</span></h4>${chemin(s && s.chemin)}${s && visiteur ? `<a class="bouton clair" href="#/visite/etape-${k}">Voir cet examen dans la journée</a>` : ''}</div>`;
+  const lieu = `<div class="acces"><h4>${ic('marche')}<span>Où aller ?</span></h4><p>${repere(etage, route)}</p>${etage ? '' : '<p>L\'équipe vous indique l\'étage et la route de cet examen.</p>'}${s && visiteur ? `<p><strong>Moment, lors d'une visite après la greffe :</strong> ${ech(s.heure)}</p>` : ''}${s && s.chemin.length ? `<h4>${ic('lieu')}<span>Le chemin</span></h4>${chemin(s.chemin)}` : ''}${s && visiteur ? `<a class="bouton clair" href="#/visite/etape-${k}">Voir cet examen dans la journée</a>` : ''}</div>`;
   return { titre: e.titre, id: e.id, icone: ICONES.titre(plat(e.titre)), petit: etage ? `Niveau ${etage} – route ${route}` : 'Étage et route : à préciser', html: `${animation(e.meta.anim)}${e.meta.photo ? album(e.meta.photo) : ''}${note}${lieu}${corps(e.lignes, ctx)}` };
 }
 function dessin(x) { // schéma d'un médicament d'après la description de sa notice
@@ -185,6 +185,7 @@ index.push({ titre: 'Numéros et horaires', ou: NOMS.contact, lien: 'contact', t
   const c = textes.post.find(c => [c, ...c.sections].some(x => x.lignes.includes('{{visites:tout}}'))), sec = c && [c, ...c.sections].find(x => x.lignes.includes('{{visites:tout}}'));
   if (sec) for (const v of Object.values(R.visitesProches)) index.push({ titre: `Heures de visite : ${v.court.toLowerCase()}`, ou: `${NOMS.post} › ${c.titre}`, lien: `post/${sec.id}`, t: plat(`heures visite visites proches ${v.titre} ${v.court}`), x: plat(`${v.plages.map(p => p.nom + ' ' + enClair(p.heures)).join(' ')} ${v.note || ''} ${v.limite} telephone chambre vol valeur ${v.telephones.map(t => t.nom).join(' ')}`) });
 }
+for (const g of annuaire()) for (const s of g.services) index.push({ titre: s.nom, ou: NOMS.services, lien: `services/${s.id}`, t: plat(`${s.nom} ${s.mots || ''} service telephone numero`), x: plat(`${s.detail || ''} ${s.etage ? 'niveau ' + s.etage : ''} ${s.route ? 'route ' + s.route : ''}`) });
 V.etapes.forEach((e, i) => index.push({ titre: e.titre, ou: NOMS.visite, lien: `visite/etape-${i}`, t: plat(e.titre), x: plat(`etage route ${e.route} ${e.texte.join(' ')}`) }));
 function chercher(q) {
   const mots = plat(q).split(/[^a-z0-9]+/).filter(m => m.length > 1).map(m => m.length > 4 ? m.replace(/s$/, '') : m);
@@ -199,8 +200,40 @@ function accueil() {
   <a class="case" style="--c:var(--bleu)" href="#/pre">${ic('horloge')}<b>Pré-greffe</b><span>La période d'attente et le jour de la greffe</span></a>
   <a class="case" style="--c:var(--vert)" href="#/post">${ic('coeur')}<b>Post-greffe</b><span>Le suivi, les médicaments et la vie après la greffe</span></a>
   <a class="case" style="--c:var(--prune)" href="#/lvad">${ic('pompe')}<b>Assistance cardiaque</b><span>LVAD – HeartMate 3</span></a>
-  <nav class="petites" aria-label="Accès directs"><a href="#/medicaments">${ic('pilule')}Médicaments</a><a href="#/examens">${ic('ecg')}Examens</a><a href="#/visite">${ic('ascenseur')}Ma visite : étapes et étages</a><a href="#/aide">${ic('question')}Aide et installation</a></nav>
+  <nav class="petites" aria-label="Accès directs"><a href="#/medicaments">${ic('pilule')}Médicaments</a><a href="#/examens">${ic('ecg')}Examens</a><a href="#/visite">${ic('ascenseur')}Ma visite : étapes et étages</a><a href="#/services">${ic('hopital')}Services et numéros utiles</a><a href="#/aide">${ic('question')}Aide et installation</a></nav>
   <a class="case contact" href="#/contact">${ic('telephone')}<b>Nous contacter et horaires</b><span>Téléphones, urgences, e-mail avec photo</span></a>`;
+}
+
+/* ---------- Services et numéros utiles ----------
+   Données : contenu/annuaire.json. Champ vide = « À compléter » ; on n'invente aucun numéro, étage ni route. */
+const AFAIRE = '<span class="afaire">À compléter</span>';
+function annuaire() { // complète chaque service avec ce qui est déjà validé ailleurs dans le guide
+  return A.groupes.map(g => ({ ...g, services: g.services.map(s => {
+    const x = { ...s };
+    if (s.visites) { const v = R.visitesProches[s.visites]; Object.assign(x, { tel: v.telephones.map(t => [t.nom, t.telephone]), etage: v.etage, route: v.route, note: [v.etage ? "Présentez-vous à l'accueil." : '', v.chambre ? `Chambre : ${v.chambre} + numéro de la chambre.` : ''].filter(Boolean).join(' ') }); }
+    if (s.examen) { const e = textes.examens.find(e => e.id === s.examen), [, et, ro] = (e && e.meta.lieu || '').match(/Niveau (\S+), route (\d+)/) || []; if (!('etage' in x)) x.etage = et || ''; if (!('route' in x)) x.route = ro || ''; if (e && !x.lien) x.lien = [`examens/${e.id}`, 'Voir la fiche de l\'examen']; }
+    return x; }) }));
+}
+const champ = (icone, titre, val) => `<p class="champ">${ic(icone)}<small>${titre}</small><span>${val}</span></p>`;
+function carteService(s) {
+  const tels = s.tel && (s.tel.filter(Boolean).length ? s.tel.map(t => Array.isArray(t) ? `<span>${ech(t[0])} : ${tel(t[1])}</span>` : `<span>${tel(t)}</span>`).join('') : AFAIRE);
+  const x = plat([s.nom, s.detail, s.mots, s.etage && `niveau ${s.etage} etage ${s.etage}`, s.route && `route ${s.route}`, ...(s.tel || []).flat()].filter(Boolean).join(' '));
+  return `<article class="service" data-id="${s.id}" tabindex="-1" data-x="${ech(x)}"><h3>${ech(s.nom)}</h3>${s.detail ? `<p class="detail">${ech(s.detail)}</p>` : ''}
+    ${s.tel ? champ('telephone', 'Téléphone', tels) : ''}${'etage' in s ? champ('ascenseur', 'Étage', s.etage ? `Niveau ${ech(s.etage)}` : AFAIRE) : ''}${'route' in s ? champ('lieu', 'Route', s.route ? `Route ${ech(s.route)}` : AFAIRE) : ''}
+    ${s.email ? champ('lettre', 'E-mail', `<a href="mailto:${ech(s.email)}">${ech(s.email)}</a>`) : ''}${s.note ? `<p class="note-s">${ech(s.note)}</p>` : ''}${s.lien ? `<a class="suite" href="#/${s.lien[0]}">${ech(s.lien[1])} ›</a>` : ''}</article>`;
+}
+function services() {
+  return `<p>Les numéros, étages et routes des services que vous rencontrerez. Touchez un numéro pour appeler.</p>
+  <div class="recherche"><label for="qs">Chercher un service</label><input id="qs" type="search" autocomplete="off" placeholder="Exemple : dermatologie, allergie, route 555"></div>
+  <p id="rien" class="note" hidden>Aucun service trouvé. Essayez un autre mot, ou appelez un coordinateur au ${tel(R.coordination.telephone)}.</p>
+  ${annuaire().map(g => `<section class="s-groupe"><h2>${ic(g.icone)}<span>${ech(g.titre)}</span></h2>${g.services.map(carteService).join('')}</section>`).join('')}
+  <p class="legende">« À compléter » : cette information n'est pas encore confirmée. Demandez à l'accueil ou à l'équipe.</p>`;
+}
+function filtrer(q) {
+  const m = plat(q).split(/\s+/).filter(Boolean); let n = 0;
+  $$('.service').forEach(s => { const ok = m.every(x => s.dataset.x.includes(x)); s.hidden = !ok; n += ok; });
+  $$('.s-groupe').forEach(g => { g.hidden = !$$('.service:not([hidden])', g).length; });
+  $('#rien').hidden = !!n;
 }
 
 /* ---------- Contact ---------- */
@@ -223,7 +256,7 @@ function contact() {
   ${ligne(['tout'], 'var(--vert)', 'Question non urgente', `Du lundi au vendredi, de ${H.nonUrgentDebut} à ${H.nonUrgentFin}`, `<p>Pour une question sur vos rendez-vous, vos médicaments ou votre suivi, appelez un coordinateur.</p>${boutonTel(c)}`)}
   ${ligne(['urgent', 'tout'], '#a86a00', "Besoin urgent d'un coordinateur", `Du lundi au vendredi, de ${H.urgenceDebut} à ${H.urgenceFin}`, `<p>Si vous estimez que vous avez besoin en urgence d'un coordinateur, nous sommes disponibles pendant ces heures.</p>${boutonTel(c)}`)}
   ${ligne(['hors'], 'var(--prune)', 'Appel urgent en dehors de ces heures', `Avant ${H.urgenceDebut}, après ${H.urgenceFin}, le week-end et les jours fériés`, `<p>${ech(w.note)} Les questions non urgentes attendent le prochain jour ouvrable.</p>${w.telephone ? boutonTel(w.telephone) : '<p class="note">Le numéro sera ajouté ici. En cas d\'urgence vitale, appelez le 112.</p>'}`)}
-  <h2>Autres numéros</h2><table><tr><th scope="col">Service</th><th scope="col">Téléphone</th></tr>${R.medecins.telephone ? `<tr><th scope="row">Médecins</th><td>${tel(R.medecins.telephone)}</td></tr>` : ''}${R.autresContacts.map(x => `<tr><th scope="row">${ech(x.nom)}</th><td>${tel(x.telephone)}</td></tr>`).join('')}</table>
+  <h2>Autres numéros</h2><table><tr><th scope="col">Service</th><th scope="col">Téléphone</th></tr>${R.medecins.telephone ? `<tr><th scope="row">Médecins</th><td>${tel(R.medecins.telephone)}</td></tr>` : ''}${R.autresContacts.map(x => `<tr><th scope="row">${ech(x.nom)}</th><td>${tel(x.telephone)}</td></tr>`).join('')}</table><a class="bouton clair" href="#/services">${ic('hopital')}Tous les services, étages et routes</a>
   <details class="chapitre" data-id="email"><summary>${ic('lettre', 'rond')}<h2>Envoyer un e-mail, avec ou sans photo</h2></summary><div class="corps">${formulaire()}</div></details>`;
 }
 let photos = [];
@@ -374,17 +407,17 @@ let vue;
 function afficher() {
   const [v = '', id] = location.hash.replace(/^#\/?/, '').split('/');
   clearInterval(minuteur); minuteur = 0; viderPhotos(); courrier = null;
-  const vues = { '': accueil, contact, visite, feuille };
+  const vues = { '': accueil, contact, visite, feuille, services };
   const n = vue = v in vues ? v : textes[v] ? v : '', c = id && textes[n] && (textes[n].find(x => x.id === id) || textes[n].find(x => contient(x, id))), f = c && rubrique(c, n);
   barre.innerHTML = (n ? `<button type="button" id="retour">‹ Retour</button><a href="#/" aria-label="Accueil">${ic('maison')}</a>` : '') + `<b>${n ? NOMS[n] : 'Accueil'}</b><div class="zoom" role="group" aria-label="Taille du texte"><button type="button" id="moins" aria-label="Réduire le texte">A−</button><span id="zoom" role="status"></span><button type="button" id="plus" aria-label="Agrandir le texte">A+</button></div>`;
   barre.classList.toggle('interieur', !!n); taille();
   page.style.setProperty('--c', COULEURS[n] || 'var(--bleu)');
-  page.innerHTML = (f ? `<h1 class="titre">${ic(f.icone, 'rond')}<span>${ech(f.titre)}${f.petit ? `<small>${ech(f.petit)}</small>` : ''}</span></h1><div class="ecran-rubrique">${f.html}</div>` : (n ? `<h1>${NOMS[n]}${n === 'lvad' ? ' : LVAD – HeartMate 3' : ''}</h1>` : '') + (vues[n] ? vues[n]() : menu(n))) + (!n ? avis('Accueil', true) : n === 'contact' ? '' : avis(f ? f.titre : NOMS[n])) + `<footer><p>Informations générales, mises à jour le ${ech(R.misAJour)}. Elles ne remplacent pas l'avis de votre équipe.</p><a href="#/aide/installer">Installer</a><a href="#/aide/qr">QR code</a><a href="#/aide/mode-emploi">Mode d'emploi</a><a href="#/aide/vie-privee">Vie privée</a><a href="#/aide/credits">Images</a><p class="version">Version ${ech(VERSION)}</p></footer>`;
+  page.innerHTML = (f ? `<h1 class="titre">${ic(f.icone, 'rond')}<span>${ech(f.titre)}${f.petit ? `<small>${ech(f.petit)}</small>` : ''}</span></h1><div class="ecran-rubrique">${f.html}</div>` : (n ? `<h1>${NOMS[n]}${n === 'lvad' ? ' : LVAD – HeartMate 3' : ''}</h1>` : '') + (vues[n] ? vues[n]() : menu(n))) + (!n ? avis('Accueil', true) : n === 'contact' ? '' : avis(f ? f.titre : NOMS[n])) + `<footer><a href="#/aide/installer">Installer</a><a href="#/aide/qr">QR code</a><a href="#/aide/mode-emploi">Mode d'emploi</a><a href="#/aide/vie-privee">Vie privée</a><a href="#/aide/credits">Images</a><p class="version">Version ${ech(VERSION)}</p></footer>`;
   document.title = (f ? f.titre + ' – ' : n ? NOMS[n] + ' – ' : '') + 'Mon Guide Greffe & LVAD';
   if (n === 'aide') dessinerQr();
   if (n === 'visite') { const d = id && id.startsWith('etape-'); allerEtape(d ? +id.slice(6) : 0); d ? arreter() : lancer(); }
   const cible = id && $$('[data-id]', page).find(e => e.dataset.id === id);
-  if (cible) { for (let e = cible; e && e !== page; e = e.parentElement) if (e.tagName === 'DETAILS') e.open = true; scrollTo(0, cible.getBoundingClientRect().top + scrollY - barre.offsetHeight - 10); $('summary', cible).focus({ preventScroll: true }); }
+  if (cible) { for (let e = cible; e && e !== page; e = e.parentElement) if (e.tagName === 'DETAILS') e.open = true; scrollTo(0, cible.getBoundingClientRect().top + scrollY - barre.offsetHeight - 10); ($('summary', cible) || cible).focus({ preventScroll: true }); }
   else { scrollTo(0, 0); page.focus({ preventScroll: true }); }
 }
 
@@ -430,6 +463,7 @@ document.addEventListener('click', async e => {
 });
 document.addEventListener('input', e => {
   if (e.target.id === 'q') resultats(e.target.value);
+  else if (e.target.id === 'qs') filtrer(e.target.value);
   else if (e.target.closest('#mail')) $('#envoi').innerHTML = '';
 });
 function resultats(q) { const r = chercher(q); $('#res').innerHTML = !r ? '' : r.length ? r.map(x => `<li><a href="#/${x.lien}">${ech(x.titre)}<small>${ech(x.ou)}</small></a></li>`).join('') : '<li>Aucun résultat. Essayez un autre mot, ou appelez un coordinateur.</li>'; }
