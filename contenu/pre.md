@@ -44,11 +44,11 @@ C'est essentiellement le nombre de jours passés en liste d'attente qui conditio
 - Le degré d'urgence de la transplantation
 Demandez à votre équipe le temps d'attente moyen actuel et les valeurs qui vous concernent.
 ### Même en liste d'attente, VOUS restez acteur de votre santé
-!! En cas de prise de poids excessive ou de reprise du tabagisme, vous serez retiré de la liste d'attente. En effet, ces deux éléments sont de mauvais pronostic pour la réussite du processus de transplantation.
-- L'indice de masse corporelle maximal toléré est de 32. Pour rappel, un indice normal se situe entre 20 et 25.
-- La tolérance concernant le tabac est de zéro.
-Notre équipe a la chance de compter un tabacologue dans ses rangs. Thierry peut à tout moment mettre sa casquette de tabacologue afin de vous aider à arrêter de fumer ou à ne pas reprendre.
-En ce qui concerne votre poids, une diététicienne rattachée au centre de revalidation cardiaque pourra également vous donner de bons conseils.
+!! En cas de **prise de poids excessive** ou de **reprise du tabagisme**, vous serez **retiré de la liste d'attente**. En effet, ces deux éléments sont de mauvais pronostic pour la réussite du processus de transplantation.
+- **Indice de masse corporelle (IMC) maximal toléré : 32.** Pour rappel, un indice normal se situe **entre 20 et 25**.
+- **Tolérance concernant le tabac : zéro.**
+Notre équipe a la chance de compter un **tabacologue** dans ses rangs. **Thierry** peut à tout moment mettre sa casquette de tabacologue afin de vous aider à arrêter de fumer ou à ne pas reprendre.
+En ce qui concerne votre poids, une **diététicienne** rattachée au centre de revalidation cardiaque pourra également vous donner de bons conseils.
 N'hésitez pas à faire appel à ces aides qui sont là pour vous !
 # Pendant la période d'attente {#periode-attente}
 Nous n'allons pas vous perdre de vue pendant la période d'attente. Elle va sans doute durer plusieurs mois. L'équipe de transplantation va continuer de surveiller étroitement l'évolution de votre état de santé en ajustant vos médicaments, en prescrivant des examens ou des prises de sang, en vous aidant à trouver des stratégies d'adaptation qui conviennent à votre situation afin de réduire au maximum vos facteurs de risques cardiaques. Il est important que votre cœur et votre état général restent aussi bons que possible en vue de l'intervention.
@@ -112,7 +112,7 @@ Nos contrôles de suivi sont importants. Cependant, votre participation active d
 - Réduisez le sel et mangez une alimentation équilibrée.
 - Faites de l'activité physique tous les jours selon vos capacités (de 15 à 60 minutes par jour).
 - Prenez le temps de vous reposer et de vous détendre (30 minutes par jour).
-- Arrêtez de fumer ! Appelez Thierry si nécessaire.
+- **Arrêtez de fumer !** Appelez Thierry si nécessaire.
 - Gérez votre stress et préservez votre énergie : en sélectionnant vos priorités, en apprenant à dire non et en déléguant, en dormant suffisamment, en exprimant vos émotions et vos besoins, en investissant du temps de qualité auprès de votre famille et de vos amis.
 # La prévention des risques cardiovasculaires {#prevention}
 À ce stade de la maladie, il est PRIMORDIAL de mettre en place de votre côté tout ce qui peut ralentir la progression de l'insuffisance cardiaque.
@@ -154,7 +154,7 @@ Le mauvais cholestérol augmente fortement le risque de problème cardiaque. Il 
 Réduisez au maximum les mauvaises graisses (friture, viennoiseries, beurre... = graisses saturées et trans) et faites de l'exercice physique pour diminuer votre mauvais cholestérol.
 ## Arrêtez le tabac {#tabac}
 Les effets négatifs du tabagisme sur la santé sont actuellement bien connus.
-!! Une transplantation cardiaque ne peut être envisagée que chez un non-fumeur ou un ancien fumeur (avec au moins 6 mois d'abstinence).
+!! Une transplantation cardiaque ne peut être envisagée que chez un **non-fumeur** ou un **ancien fumeur (avec au moins 6 mois d'abstinence)**.
 ### Avant la transplantation cardiaque
 En étant fumeur, vous compliquez le travail de votre cœur déjà peu performant (nicotine, monoxyde de carbone).
 ### Pendant la transplantation cardiaque
@@ -169,7 +169,7 @@ La perte de poids améliore le diabète, la tension artérielle et le taux de ch
 - Diminuez vos portions.
 - Choisissez les meilleurs aliments pour votre santé : pas de sel, pas de sucres, fruits et légumes frais ou surgelés (éviter les conserves et les plats préparés).
 - Évitez les mauvaises graisses.
-- Vous pouvez être aidé par une diététicienne afin d'ajuster vos habitudes alimentaires à vos besoins.
+- Vous pouvez être aidé par une **diététicienne** afin d'ajuster vos habitudes alimentaires à vos besoins.
 - Buvez de l'eau plutôt que des jus ou des sodas, selon les quantités prescrites par votre cardiologue.
 ## Évitez le stress {#stress}
 Le stress répétitif ou prolongé peut avoir un effet négatif sur votre santé. Il existe des stratégies pour le gérer plus facilement : un sommeil adéquat, une activité sportive régulière. Pouvoir exprimer son stress, établir ses priorités et identifier les sources et signes de stress peut également aider.
