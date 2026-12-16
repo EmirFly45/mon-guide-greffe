@@ -119,12 +119,6 @@
     "a": "Pompe HeartMate 3 en métal, photographiée seule"
    },
    {
-    "f": "lvad-cable.jpg",
-    "t": "Le câble",
-    "d": "Il sort par la peau du ventre et relie la pompe au contrôleur. La photo montre son embout en métal et sa prise.",
-    "a": "Embout métallique du câble devant sa prise sur le contrôleur"
-   },
-   {
     "f": "lvad-controleur.jpg",
     "t": "Le contrôleur (la console)",
     "d": "C'est le petit ordinateur qui fait fonctionner la pompe et vous prévient en cas de problème. Il montre la charge des batteries et les messages.",
@@ -162,7 +156,7 @@
  "credits": [
   "Logo de l'association Espoir des greffés cardiaques : © Association Espoir, repris de son site internet.",
   "Radiographies de face et de profil : Mikael Häggström, domaine public (CC0), Wikimedia Commons.",
-  "Pompe, câble, contrôleur, batterie, chargeur, alimentation, gilet et sacoche : © Abbott, guides officiels du HeartMate 3 pour les patients. Images recadrées et assemblées.",
+  "Pompe, contrôleur, batterie, chargeur, alimentation, gilet et sacoche : © Abbott, guides officiels du HeartMate 3 pour les patients. Images recadrées et assemblées.",
   "Ensemble du matériel sur une table : étude comparative CorWave et HeartMate 3, 2026, article PMC13021134, licence CC BY 4.0. Image recadrée.",
   "Boîtes et comprimés : © Medipim, photothèque des pharmacies belges. Images recadrées.",
   "Dessin de l'échographie : National Heart, Lung, and Blood Institute (États-Unis), domaine public. Textes remplacés par des numéros.",
