@@ -46,6 +46,14 @@
    ]
   },
   {
+   "titre": "Soutien psychologique et social",
+   "icone": "esprit",
+   "services": [
+    { "id": "psychologues", "nom": "Psychologues", "detail": "Emmanuelle Weber, Fanny Bruyns", "mots": "psychologue psychologie soutien stress angoisse moral emmanuelle weber fanny bruyns", "tel": ["02 764 86 18"] },
+    { "id": "assistante-sociale", "nom": "Assistante sociale", "detail": "Chloé Rossignon", "mots": "assistante sociale service social aide administrative mutuelle chloe rossignon", "tel": ["02 764 98 58"] }
+   ]
+  },
+  {
    "titre": "Infos pratiques",
    "icone": "lieu",
    "services": [
