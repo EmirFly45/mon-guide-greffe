@@ -159,6 +159,17 @@ Les médecins de l'équipe de transplantation cardiaque détermineront le type d
 - Des résultats de vos biopsies cardiaques (et d'autres examens) ;
 - Des éventuels effets secondaires que vous développez ;
 - Des autres médicaments que vous prenez.
+### Et si le traitement est mal pris ?
+{{anim:oubli}}
+Un oubli, des prises irrégulières ou une dose changée sans avis médical font baisser la quantité de médicament dans votre sang. Vos défenses ne sont plus freinées : elles peuvent attaquer le nouveau cœur. C'est le rejet.
+Le rejet peut commencer sans aucun signe. C'est pour cela que la régularité compte chaque jour, même quand vous vous sentez bien.
+!! Prenez vos médicaments chaque jour, aux heures prévues et à la dose prescrite. Ne changez jamais une dose vous-même, et ne doublez jamais la dose suivante.
+Un oubli peut arriver. Le plus important est de ne pas rester seul avec le doute : prévenez-nous.
+:::alerte Contactez l'équipe si
+- vous avez oublié une prise et vous ne savez pas quoi faire ;
+- vous avez vomi après avoir pris vos médicaments ;
+- vous avez un doute sur une dose ou un horaire.
+:::
 {{anim:heures}}
 ### Vos traitements
 {{medicament:tacrolimus}}

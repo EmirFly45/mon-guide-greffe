@@ -68,6 +68,13 @@
       ${bat(104, 48, 112)}
       ${[[30, 50], [26, 150], [290, 46], [296, 154]].map(([x, y], i) => `<g><animateTransform attributeName="transform" type="translate" values="0 0;${x < 160 ? 28 : -28} ${y < 100 ? 10 : -10};0 0" dur="2.4s" begin="${i * .3}s" repeatCount="indefinite"/><circle cx="${x}" cy="${y}" r="17" fill="#fff" stroke="#6b3fa0" stroke-width="5"/><circle cx="${x}" cy="${y}" r="6" fill="#6b3fa0"/></g>`).join('')}
       ${t(160, 220, 'Défenses freinées, cœur protégé')}`],
+    oubli: ["Si le traitement est oublié, pris de façon irrégulière ou changé sans avis, le bouclier s'ouvre : vos défenses peuvent attaquer le nouveau cœur.", `
+      <circle cx="160" cy="106" r="86" fill="#e9f3ff" stroke="${B}" stroke-width="7"><animate attributeName="stroke-dasharray" values="540 0;540 0;24 66;24 66;540 0" keyTimes="0;.2;.36;.96;1" dur="10s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;.12;.12;1" keyTimes="0;.24;.4;.96;1" dur="10s" repeatCount="indefinite"/></circle>
+      ${bat(104, 48, 112)}
+      <circle cx="160" cy="112" r="44" fill="#5b4a66" opacity="0"><animate attributeName="opacity" values="0;0;.42;.42;0" keyTimes="0;.66;.8;.96;1" dur="10s" repeatCount="indefinite"/></circle>
+      ${[[30, 50, 90, 40], [26, 150, 92, -32], [290, 46, -90, 43], [296, 154, -95, -35]].map(([x, y, dx, dy], i) => `<g><animateTransform attributeName="transform" type="translate" values="0 0;${x < 160 ? 14 : -14} 0;0 0;${dx} ${dy};${dx} ${dy};0 0" keyTimes="0;.12;.3;.66;.96;1" dur="10s" repeatCount="indefinite"/><circle cx="${x}" cy="${y}" r="17" fill="#fff" stroke="#6b3fa0" stroke-width="5"/><circle cx="${x}" cy="${y}" r="6" fill="#6b3fa0"/></g>`).join('')}
+      <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.7;.76;.96;1" dur="10s" repeatCount="indefinite"/><path d="M226 30L248 68H204Z" fill="#fff3cd" stroke="${R}" stroke-width="4" stroke-linejoin="round"/><path d="M226 42V56M226 61V63" stroke="${R}" stroke-width="4" stroke-linecap="round"/></g>
+      ${[['Traitement bien pris : bouclier fermé', 0, .3], ['Oubli ou dose changée : il s\'ouvre', .3, .66], ['Les défenses attaquent le cœur', .66, 1]].map(([s, a, b]) => `<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;${a};${a + .02};${b - .02};${b};1" dur="10s" repeatCount="indefinite"/>${t(160, 222, s)}</g>`).join('')}`, '0 0 320 236'],
     heures: ["Des heures fixes gardent une quantité stable de médicament dans le sang. Schéma simplifié.", `
       <rect x="20" y="62" width="284" height="62" fill="#d5ecdf"/>${t(162, 52, 'Zone souhaitée')}
       <path d="M20 14V190H304" fill="none" stroke="${N}" stroke-width="3"/>
@@ -85,7 +92,7 @@
       <path d="M96 304H62M158 304H194" stroke="${N}" stroke-width="4"/>
       <rect x="32" y="288" width="32" height="46" rx="6" fill="#3b6b57"/><rect x="192" y="288" width="32" height="46" rx="6" fill="#3b6b57"/>
       <g stroke="${N}" stroke-width="1.5"><path d="M196 208L262 232M140 112L60 136"/></g>
-      <g font-weight="700">${t(266, 250, '1. Pompe')}${t(178, 268, '2. Câble', 'start')}${t(52, 152, 'Aorte')}${t(262, 316, '4. Batteries')}${t(127, 344, '3. Contrôleur')}</g>`, '0 0 320 358']
+      <g font-weight="700">${t(266, 250, '1. Pompe')}${t(52, 152, 'Aorte')}${t(262, 316, '3. Batteries')}${t(127, 344, '2. Contrôleur')}</g>`, '0 0 320 358']
   };
 })();
 
