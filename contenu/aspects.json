@@ -1,16 +1,16 @@
 {
  "tacrolimus": [
-  {"nom": "Prograft® 0,5 mg", "photo": "prograft-0-5.jpg", "forme": "gelule", "c": "#f7edb5", "b": "#f7edb5", "encre": "#a3161c", "t1": "0,5 mg", "t2": "ƒ 607", "desc": "Gélule jaune clair, inscriptions rouges"},
-  {"nom": "Prograft® 1 mg", "photo": "prograft-1.jpg", "forme": "gelule", "c": "#ffffff", "b": "#ffffff", "encre": "#a3161c", "t1": "1 mg", "t2": "ƒ 617", "desc": "Gélule blanche, inscriptions rouges"},
-  {"nom": "Prograft® 5 mg", "photo": "prograft-5.jpg", "forme": "gelule", "c": "#93605b", "b": "#93605b", "encre": "#ffffff", "t1": "5 mg", "t2": "ƒ 657", "desc": "Gélule gris-rouge, inscriptions blanches"},
+  {"nom": "Prograft® 0,5 mg", "photo": "prograft-0-5.jpg", "forme": "gelule", "c": "#f7edb5", "b": "#f7edb5", "encre": "#a3161c", "t1": "0,5 mg", "desc": "Gélule jaune clair, inscriptions rouges"},
+  {"nom": "Prograft® 1 mg", "photo": "prograft-1.jpg", "forme": "gelule", "c": "#ffffff", "b": "#ffffff", "encre": "#a3161c", "t1": "1 mg", "desc": "Gélule blanche, inscriptions rouges"},
+  {"nom": "Prograft® 5 mg", "photo": "prograft-5.jpg", "forme": "gelule", "c": "#93605b", "b": "#93605b", "encre": "#ffffff", "t1": "5 mg", "desc": "Gélule gris-rouge, inscriptions blanches"},
   {"nom": "Adoport® 0,5 mg", "photo": "adoport-0-5.jpg", "forme": "gelule", "c": "#f3e6bd", "b": "#ffffff", "encre": "#14213d", "t1": "", "t2": "", "desc": "Corps blanc, coiffe ivoire"},
   {"nom": "Adoport® 1 mg", "photo": "adoport-1.jpg", "forme": "gelule", "c": "#c79f74", "b": "#ffffff", "encre": "#14213d", "t1": "", "t2": "", "desc": "Corps blanc, coiffe brun clair"},
   {"nom": "Adoport® 2 mg", "photo": "adoport-2.jpg", "forme": "gelule", "c": "#4d9a6c", "b": "#4d9a6c", "encre": "#000000", "t1": "2 mg", "t2": "", "desc": "Gélule vert foncé, inscription noire"},
   {"nom": "Adoport® 5 mg", "photo": "adoport-5.jpg", "forme": "gelule", "c": "#ee8a2c", "b": "#ffffff", "encre": "#14213d", "t1": "", "t2": "", "desc": "Corps blanc, coiffe orange"},
-  {"nom": "Advagraf® 0,5 mg", "photo": "advagraf-0-5.jpg", "forme": "gelule", "c": "#f7edb5", "b": "#f3a75f", "encre": "#a3161c", "t1": "0.5 mg", "t2": "ƒ 647", "desc": "Coiffe jaune clair, corps orange, inscriptions rouges"},
-  {"nom": "Advagraf® 1 mg", "photo": "advagraf-1.jpg", "forme": "gelule", "c": "#ffffff", "b": "#f3a75f", "encre": "#a3161c", "t1": "1 mg", "t2": "ƒ 677", "desc": "Coiffe blanche, corps orange, inscriptions rouges"},
-  {"nom": "Advagraf® 3 mg", "photo": "advagraf-3.jpg", "forme": "gelule", "c": "#f3a75f", "b": "#f3a75f", "encre": "#a3161c", "t1": "3 mg", "t2": "ƒ 637", "desc": "Gélule orange, inscriptions rouges"},
-  {"nom": "Advagraf® 5 mg", "photo": "advagraf-5.jpg", "forme": "gelule", "c": "#c9a6a0", "b": "#f3a75f", "encre": "#a3161c", "t1": "5 mg", "t2": "ƒ 687", "desc": "Coiffe gris-rouge, corps orange, inscriptions rouges"}
+  {"nom": "Advagraf® 0,5 mg", "photo": "advagraf-0-5.jpg", "forme": "gelule", "c": "#f7edb5", "b": "#f3a75f", "encre": "#a3161c", "t1": "0.5 mg", "desc": "Coiffe jaune clair, corps orange, inscriptions rouges"},
+  {"nom": "Advagraf® 1 mg", "photo": "advagraf-1.jpg", "forme": "gelule", "c": "#ffffff", "b": "#f3a75f", "encre": "#a3161c", "t1": "1 mg", "desc": "Coiffe blanche, corps orange, inscriptions rouges"},
+  {"nom": "Advagraf® 3 mg", "photo": "advagraf-3.jpg", "forme": "gelule", "c": "#f3a75f", "b": "#f3a75f", "encre": "#a3161c", "t1": "3 mg", "desc": "Gélule orange, inscriptions rouges"},
+  {"nom": "Advagraf® 5 mg", "photo": "advagraf-5.jpg", "forme": "gelule", "c": "#c9a6a0", "b": "#f3a75f", "encre": "#a3161c", "t1": "5 mg", "desc": "Coiffe gris-rouge, corps orange, inscriptions rouges"}
  ],
  "ciclosporine": [
   {"nom": "Néoral® 10 mg", "photo": "neoral-10.jpg", "forme": "ovale", "c": "#f8f0cf", "t1": "NVR 10", "verso": "", "desc": "Capsule ovale, jaune à blanche, inscription rouge", "encre": "#a3161c"},
