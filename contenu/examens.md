@@ -35,7 +35,7 @@ Il permet de détecter principalement des arythmies (troubles du rythme), mais a
 ### Pendant
 Cet examen consiste à mesurer et enregistrer le courant électrique de votre cœur, à l'aide d'électrodes, pour analyser son fonctionnement.
 # Radiographie du thorax {#radiographie}
-@lieu Niveau −2, route 610
+@lieu Niveau −2, route 614
 @photo radiographie
 @pre Le jour de l'appel pour la greffe, elle est réalisée aux urgences si le temps disponible le permet.
 @post Une radiographie du thorax est réalisée à chaque fois que vous venez en consultation.

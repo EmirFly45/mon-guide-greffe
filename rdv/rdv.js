@@ -12,7 +12,7 @@ const QUESTIONS = '02 764 61 00', BUREAU = 'Ou repassez par le bureau de la tran
 const RACCOURCIS = [
   { code: 'p', nom: 'Prise de sang', court: 'Prise de sang', detail: 'Bureau de la transplantation', etage: '+6', route: '65' },
   { code: 'b', nom: 'Biopsie cardiaque', court: 'Biopsie', etage: '−2', route: '584' },
-  { code: 'r', nom: 'Radiographie du thorax', court: 'RX thorax', etage: '−2', route: '610' },
+  { code: 'r', nom: 'Radiographie du thorax', court: 'RX thorax', etage: '−2', route: '614' },
   { code: 'e', nom: 'Électrocardiogramme', court: 'ECG', etage: '−2', route: '555' },
   { code: 'h', nom: 'Échographie du cœur', court: 'Écho cœur', etage: '−2', route: '588' },
   { code: 'c', nom: 'Consultation cardiologue', court: 'Cardiologue', etage: '−2', route: '555', heure: '13:00' }
