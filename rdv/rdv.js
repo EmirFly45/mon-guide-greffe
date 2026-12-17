@@ -8,6 +8,8 @@
 (() => {
 'use strict';
 const QUESTIONS = '02 764 61 00', BUREAU = 'Ou repassez par le bureau de la transplantation : niveau +6, route 65.';
+// « Nous contacter » : mêmes numéros, heures et repères que la rubrique « Nous contacter » du guide.
+const H = { nonUrgent: 'de 10h à 12h', urgent: 'de 8h à 15h', debut: '8h', fin: '15h' }, HORS = { telephone: '', note: 'Uniquement pour les appels urgents.' };
 const RACCOURCIS = [
   { code: 'p', nom: 'Prise de sang', court: 'Prise de sang', detail: 'Bureau de la transplantation', etage: '+6', route: '65' },
   { code: 'b', nom: 'Biopsie cardiaque', court: 'Biopsie', etage: '−2', route: '584' },
@@ -47,24 +49,37 @@ function decoder(s) {
   return items.length ? { date: d, items: items.map((x, i) => ({ ...x, i })).sort((a, b) => cle(a) < cle(b) ? -1 : cle(a) > cle(b) ? 1 : a.i - b.i) } : null;
 }
 
+/* ---------- Nous contacter ---------- */
+const versContact = () => `<button type="button" class="bouton clair vers-contact" data-contact>☎ Nous contacter : numéros et horaires</button>`;
+const carte = (coul, titre, quand, texte, action) => `<section class="ligne" style="--c:${coul}"><h3>${titre}</h3><p><strong>${quand}</strong></p><p>${texte}</p>${action}</section>`;
+const nousContacter = () => `<section class="contact" id="contact" tabindex="-1"><h2>Nous contacter</h2>
+  ${carte('var(--rouge)', 'Urgence vitale', 'À tout moment, jour et nuit', 'Douleur forte dans la poitrine, grande difficulté à respirer, perte de connaissance : n\'attendez pas.', '<a class="bouton" style="background:var(--rouge)" href="tel:112">Appeler le 112</a>')}
+  ${carte('#1d5c8f', 'Pendant votre journée de rendez-vous', 'Une question, un retard, vous êtes perdu ?', `Appelez la coordination, ou repassez par le bureau de la transplantation : <b>niveau +6, route 65</b>.`, telLien(QUESTIONS, 'Appeler le'))}
+  ${carte('#14533c', 'Question non urgente', `Du lundi au vendredi, ${H.nonUrgent}`, 'Pour une question sur vos rendez-vous, vos médicaments ou votre suivi, appelez un coordinateur.', telLien(QUESTIONS, 'Appeler le'))}
+  ${carte('#a86a00', 'Besoin urgent d\'un coordinateur', `Du lundi au vendredi, ${H.urgent}`, 'Si vous estimez que vous avez besoin en urgence d\'un coordinateur, nous sommes disponibles pendant ces heures.', telLien(QUESTIONS, 'Appeler le'))}
+  ${carte('#5a2460', 'Appel urgent en dehors de ces heures', `Avant ${H.debut}, après ${H.fin}, le week-end et les jours fériés`, `${HORS.note} Les questions non urgentes attendent le prochain jour ouvrable.`, HORS.telephone ? telLien(HORS.telephone, 'Appeler le') : '<p class="note">Le numéro sera ajouté ici. En cas d\'urgence vitale, appelez le 112.</p>')}
+  </section>`;
+
 /* ---------- Ce que voit le patient ---------- */
 const pastille = (txt, val, vide) => val ? `<span class="repere">${txt} ${ech(val)}</span>` : `<span class="repere a-verifier">${vide} à vérifier</span>`;
 function patient(s) {
   const p = decoder(s);
-  if (!p) return `<p class="attention">Ce QR code ne contient pas de rendez-vous lisibles. Demandez un nouveau QR code à l'équipe.</p>${telLien(QUESTIONS, 'Une question :')}`;
+  if (!p) return `<p class="attention">Ce QR code ne contient pas de rendez-vous lisibles. Demandez un nouveau QR code à l'équipe.</p>${nousContacter()}`;
   const t = ajd();
   return `<h1>Votre parcours du ${ech(jourLong(p.date))}</h1>
+  ${versContact()}
   ${p.date < t ? '<p class="note">Ce parcours est passé.</p>' : p.date > t ? '<p class="note">Ce parcours est prévu pour un autre jour.</p>' : ''}
   <p class="note">Suivez les étapes dans l'ordre. L'ordre peut changer : écoutez toujours les consignes de l'équipe.</p>
   <ol class="parcours">${p.items.map(x => `<li><span class="p-heure">${x.heure ? heureLisible(x.heure) : '–'}</span><div class="p-carte${x.etage && x.route ? '' : ' incomplet'}"><b>${ech(x.nom)}</b>${x.detail ? `<small>${ech(x.detail)}</small>` : ''}<p>${pastille('Niveau', x.etage, 'Étage')}${pastille('Route', x.route, 'Route')}</p>${x.etage && x.route ? '' : '<p class="p-aide">Demandez votre chemin à l\'accueil.</p>'}</div></li>`).join('')}</ol>
   <p class="note">Gardez la feuille avec le QR code : vous pouvez le scanner à nouveau à tout moment. Rien n'est enregistré sur ce téléphone.</p>
-  ${telLien(QUESTIONS, 'Une question pendant la journée :')}<p class="p-heures">${BUREAU}</p>`;
+  ${nousContacter()}`;
 }
 
 /* ---------- Écran de l'équipe ---------- */
 let brouillon = { date: isoDe(ajd()), lignes: [] };
 const ligneRdv = (l, k) => `<div class="p-ligne" data-k="${k}"><label class="p-n"><small>Rendez-vous</small><input maxlength="60" placeholder="Écrivez le rendez-vous" value="${ech(l.nom)}"></label><label class="p-h"><small>Heure</small><input type="time" value="${ech(l.heure)}"></label><label class="p-e"><small>Étage</small><input maxlength="8" placeholder="à vérifier" value="${ech(l.etage)}"></label><label class="p-r"><small>Route</small><input maxlength="8" placeholder="à vérifier" value="${ech(l.route)}"></label><button type="button" data-enleve="${k}" aria-label="Retirer ce rendez-vous">✕</button></div>`;
 const equipe = () => `<div class="creer"><h1>Créer un parcours avec QR code</h1>
+  ${versContact()}
   <p class="attention">Ne mettez ni nom, ni date de naissance, ni numéro de patient. Rien n'est enregistré.</p>
   <div class="formulaire"><label class="p-lbl" for="p-date">Date du rendez-vous</label><input type="date" id="p-date" value="${ech(brouillon.date)}">
   <p class="p-lbl">Ajouter un rendez-vous fréquent (étage et route remplis tout seuls)</p>
@@ -72,7 +87,7 @@ const equipe = () => `<div class="creer"><h1>Créer un parcours avec QR code</h1
   <p class="p-lbl">Les rendez-vous de la journée</p>
   <div id="p-lignes">${brouillon.lignes.map(ligneRdv).join('')}</div>
   <button type="button" class="bouton clair" data-ajoute="x">+ Autre rendez-vous (texte libre)</button></div>
-  <div class="p-qr" id="p-qr" aria-live="polite"></div></div>`;
+  <div class="p-qr" id="p-qr" aria-live="polite"></div></div>${nousContacter()}`;
 function lire() {
   const d = $('#p-date'); if (!d) return;
   brouillon.date = d.value || isoDe(ajd());
@@ -107,6 +122,7 @@ function afficher() {
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
+  if ('contact' in b.dataset) { const c = $('#contact'); c.scrollIntoView({ behavior: 'smooth', block: 'start' }); c.focus({ preventScroll: true }); return; }
   if (b.dataset.ajoute) {
     lire(); const p = RACCOURCIS.find(x => x.code === b.dataset.ajoute);
     brouillon.lignes.push(p ? { heure: p.heure || '', code: p.code, nom: p.nom, etage: p.etage, route: p.route } : { heure: '', nom: '', etage: '', route: '' });
