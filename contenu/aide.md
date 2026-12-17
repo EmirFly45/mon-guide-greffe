@@ -17,6 +17,7 @@
 # Vie privée {#vie-privee}
 - L'application n'a ni compte, ni mot de passe, ni publicité, ni outil de suivi.
 - Elle n'enregistre ni nom de patient, ni dossier médical, ni photo, ni message.
+- Une seule chose peut rester sur votre téléphone : les parcours « Mon parcours » que vous scannez (date, heures, examens, étages et routes), sans votre nom. Ils ne sont envoyés nulle part. Vous pouvez les effacer à tout moment dans « Mon parcours ».
 - Quand vous envoyez un e-mail, il part de votre propre messagerie. Le nom du patient, la photo et le message y restent, comme pour tout autre e-mail.
 # Origine des images {#credits}
 {{credits}}

@@ -1,4 +1,4 @@
-// Application d'information. Aucune donnée de santé n'est enregistrée ni envoyée par ce code.
+// Application d'information. Aucune donnée de santé n'est envoyée par ce code. Seule exception gardée sur l'appareil : les parcours « Mon parcours » scannés par le patient, sans nom, effaçables.
 (async () => {
 'use strict';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -11,7 +11,7 @@ const boutonTel = (n, texte = 'Appeler le') => `<a class="bouton" href="tel:${n.
 const plat = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/œ/gi, 'oe').replace(/’/g, "'").toLowerCase();
 
 /* ---------- Chargement ---------- */
-const NOMS = { pre: 'Pré-greffe', post: 'Post-greffe', lvad: 'Assistance cardiaque', examens: 'Examens', medicaments: 'Médicaments', aide: 'Aide et vie privée', contact: 'Nous contacter et horaires', services: 'Services et numéros utiles', visite: 'Ma visite', feuille: 'Feuille à imprimer' };
+const NOMS = { pre: 'Pré-greffe', post: 'Post-greffe', lvad: 'Assistance cardiaque', examens: 'Examens', medicaments: 'Médicaments', aide: 'Aide et vie privée', contact: 'Nous contacter et horaires', services: 'Services et numéros utiles', visite: 'Ma visite', feuille: 'Feuille à imprimer', parcours: 'Mon parcours' };
 const COULEURS = { pre: 'var(--bleu)', post: 'var(--vert)', lvad: 'var(--prune)' };
 const textes = {};
 let R, V, P, M, A;
@@ -180,7 +180,8 @@ for (const n of ['pre', 'post', 'lvad', 'examens', 'medicaments', 'aide']) for (
   for (const s of c.sections) index.push({ titre: s.titre, ou: `${NOMS[n]} › ${c.titre}`, lien: `${n}/${s.id}`, t: plat(s.titre), x: plat(nettoyer(s.lignes)) });
 }
 index.push({ titre: 'Numéros et horaires', ou: NOMS.contact, lien: 'contact', t: 'numeros horaires contact telephone urgence coordinateur cardiologue', x: 'appeler nuit week-end ferie' },
-  { titre: 'Envoyer un e-mail avec photo', ou: NOMS.contact, lien: 'contact/email', t: 'envoyer e-mail email mail photo', x: 'plaie traitement message' });
+  { titre: 'Envoyer un e-mail avec photo', ou: NOMS.contact, lien: 'contact/email', t: 'envoyer e-mail email mail photo', x: 'plaie traitement message' },
+  { titre: 'Mon parcours du jour (QR code)', ou: NOMS.parcours, lien: 'parcours', t: 'mon parcours qr code scanner rendez-vous rdv journee', x: 'historique anciens rendez-vous etage route heure equipe creer' });
 { // les heures de visite des proches sont dans les réglages : on les rend trouvables
   const c = textes.post.find(c => [c, ...c.sections].some(x => x.lignes.includes('{{visites:tout}}'))), sec = c && [c, ...c.sections].find(x => x.lignes.includes('{{visites:tout}}'));
   if (sec) for (const v of Object.values(R.visitesProches)) index.push({ titre: `Heures de visite : ${v.court.toLowerCase()}`, ou: `${NOMS.post} › ${c.titre}`, lien: `post/${sec.id}`, t: plat(`heures visite visites proches ${v.titre} ${v.court}`), x: plat(`${v.plages.map(p => p.nom + ' ' + enClair(p.heures)).join(' ')} ${v.note || ''} ${v.limite} telephone chambre vol valeur ${v.telephones.map(t => t.nom).join(' ')}`) });
@@ -197,10 +198,11 @@ function chercher(q) {
 function accueil() {
   return `<div class="entete"><img src="medias/coeur.svg" alt=""><div><h1>Mon Guide Greffe &amp; LVAD</h1><p>Le guide de la greffe du cœur et de l'assistance cardiaque, pour vous et vos proches</p></div></div>
   <div class="recherche"><label for="q">Que cherchez-vous ?</label><input id="q" type="search" autocomplete="off" placeholder="Exemple : fièvre, biopsie"><ul class="resultats" id="res" aria-live="polite"></ul></div>
+  ${(j => j ? `<a class="case" style="--c:#1d5c8f" href="#/parcours/voir-${j}">${ic('ascenseur')}<b>Mon parcours d'aujourd'hui</b><span>${ech(resume(decoder(j)))}</span></a>` : '')(parcoursDuJour())}
   <a class="case" style="--c:var(--bleu)" href="#/pre">${ic('horloge')}<b>Pré-greffe</b><span>La période d'attente et le jour de la greffe</span></a>
   <a class="case" style="--c:var(--vert)" href="#/post">${ic('coeur')}<b>Post-greffe</b><span>Le suivi, les médicaments et la vie après la greffe</span></a>
   <a class="case" style="--c:var(--prune)" href="#/lvad">${ic('pompe')}<b>Assistance cardiaque</b><span>LVAD – HeartMate 3</span></a>
-  <nav class="petites" aria-label="Accès directs"><a href="#/medicaments">${ic('pilule')}Médicaments</a><a href="#/examens">${ic('ecg')}Examens</a><a href="#/visite">${ic('ascenseur')}Ma visite : étapes et étages</a><a href="#/services">${ic('hopital')}Services et numéros utiles</a><a href="#/aide">${ic('question')}Aide et installation</a></nav>
+  <nav class="petites" aria-label="Accès directs"><a href="#/medicaments">${ic('pilule')}Médicaments</a><a href="#/examens">${ic('ecg')}Examens</a><a href="#/visite">${ic('ascenseur')}Ma visite : étapes et étages</a><a href="#/parcours">${ic('liste')}Mon parcours (QR code)</a><a href="#/services">${ic('hopital')}Services et numéros utiles</a><a href="#/aide">${ic('question')}Aide et installation</a></nav>
   <a class="case contact" href="#/contact">${ic('telephone')}<b>Nous contacter et horaires</b><span>Téléphones, urgences, e-mail avec photo</span></a>`;
 }
 
@@ -369,6 +371,148 @@ function arreter() { clearInterval(minuteur); minuteur = 0; const b = $('#lectur
 function lancer() { clearInterval(minuteur); minuteur = setInterval(() => allerEtape((etape + 1) % V.etapes.length), 2800); $('#lecture').textContent = 'Pause'; }
 function choisirEtape(n) { arreter(); n = Math.max(0, Math.min(V.etapes.length - 1, n)); if (n === etape) return; allerEtape(n); history.replaceState({ i: ici }, '', `#/visite/etape-${n}`); }
 
+/* ---------- Mon parcours du jour (QR code) ----------
+   Le parcours est écrit dans le lien du QR code : #/parcours/AAAAMMJJ.p0800.x1400~Rendez-vous~Étage~Route
+   Une lettre = un bouton rapide (réglages : parcours.raccourcis). « x » = rendez-vous écrit librement.
+   Aucun nom ni numéro de patient. Le site ne reçoit jamais ce qui suit « # ».
+   Sur le téléphone du patient, ses parcours sont gardés dans ce navigateur seulement (clé « parcours »), et il peut les effacer. */
+let RAC;
+const raccourcis = () => RAC || (RAC = R.parcours.raccourcis.map(p => { const s = annuaire().flatMap(g => g.services).find(x => x.id === p.service) || {}; return { ...p, etage: s.etage || '', route: s.route || '', lien: s.lien ? s.lien[0] : '' }; }));
+const jourDe = d => new Date(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6, 8));
+const ajd = () => { const t = new Date(); return '' + t.getFullYear() + String(t.getMonth() + 1).padStart(2, '0') + String(t.getDate()).padStart(2, '0'); };
+const jourLong = d => jourDe(d).toLocaleDateString('fr-BE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+const heureLisible = h => h ? h.replace(/^0(\d)/, '$1').replace(':', 'h') : '';
+const coder1 = t => encodeURIComponent(t).replace(/[.~!*'()]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase());
+const decoder1 = t => { try { return decodeURIComponent(t); } catch { return t; } };
+function coder(date, lignes) {
+  return [date.replace(/-/g, ''), ...lignes.filter(l => l.nom.trim() || l.code).map(l => {
+    const h = (l.heure || '').replace(':', ''), p = raccourcis().find(x => x.code === l.code);
+    return p && l.nom === p.nom && l.etage === p.etage && l.route === p.route ? p.code + h : 'x' + h + '~' + [l.nom.trim(), l.etage.trim(), l.route.trim()].map(coder1).join('~');
+  })].join('.');
+}
+function decoder(s) {
+  const [d, ...l] = String(s || '').split('.');
+  if (!/^\d{8}$/.test(d) || isNaN(jourDe(d))) return null;
+  const items = l.map(x => {
+    const m = x.match(/^([a-z])(\d{4})?(?:~(.*))?$/); if (!m) return null;
+    const heure = m[2] && +m[2].slice(0, 2) < 24 && +m[2].slice(2) < 60 ? m[2].slice(0, 2) + ':' + m[2].slice(2) : '';
+    if (m[1] === 'x') { const [nom = '', etage = '', route = ''] = (m[3] || '').split('~').map(decoder1); return nom.trim() ? { heure, nom: nom.slice(0, 80), etage: etage.slice(0, 12), route: route.slice(0, 12) } : null; }
+    const p = raccourcis().find(r => r.code === m[1]); return p ? { heure, code: p.code, nom: p.nom, detail: p.detail, etage: p.etage, route: p.route, lien: p.lien } : null;
+  }).filter(Boolean);
+  return items.length ? { date: d, items: items.map((x, i) => ({ ...x, i })).sort((a, b) => (a.heure || '99') < (b.heure || '99') ? -1 : (a.heure || '99') > (b.heure || '99') ? 1 : a.i - b.i) } : null;
+}
+const gardes = () => { try { const l = JSON.parse(memoire.lire('parcours') || '[]'); return Array.isArray(l) ? l.filter(decoder) : []; } catch { return []; } };
+const garder = l => memoire.ecrire('parcours', l.length ? JSON.stringify(l) : '');
+const ajouterParcours = s => garder([s, ...gardes().filter(x => x.slice(0, 8) !== s.slice(0, 8))].sort().reverse().slice(0, 40)); // un seul parcours par jour : le plus récent remplace l'ancien
+const parcoursDuJour = () => gardes().find(x => x.slice(0, 8) === ajd());
+const resume = p => `${p.items.length} rendez-vous${p.items[0].heure ? `, le premier à ${heureLisible(p.items[0].heure)}` : ''}`;
+const ios = () => /iPhone|iPad/.test(navigator.userAgent), autonome = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const pastilleLieu = (icone, txt, val) => val ? `<span class="repere">${ic(icone)}<b>${txt} ${ech(val)}</b></span>` : `<span class="repere a-verifier">${ic(icone)}<b>${txt === 'Niveau' ? 'Étage' : 'Route'} à vérifier</b></span>`;
+function vueParcours(s, garde) {
+  const p = decoder(s); if (!p) return `<p class="attention">Ce QR code ne contient pas de parcours lisible. Demandez un nouveau QR code à l'équipe.</p><a class="bouton clair" href="#/parcours">Mes parcours</a>`;
+  const d = p.date, t = ajd();
+  return `<h2 class="p-titre">Votre parcours du ${jourLong(d)}</h2>
+  ${d < t ? '<p class="note">Ce parcours est passé. Il reste dans vos anciens parcours.</p>' : d > t ? '<p class="note">Ce parcours est prévu pour un autre jour. Gardez-le pour ce jour-là.</p>' : ''}
+  <p class="note">Suivez les étapes dans l'ordre. L'ordre peut changer : écoutez toujours les consignes de l'équipe.</p>
+  <ol class="parcours">${p.items.map(x => `<li><span class="p-heure">${x.heure ? heureLisible(x.heure) : '–'}</span><div class="p-carte${x.etage && x.route ? '' : ' incomplet'}"><b>${ech(x.nom)}</b>${x.detail ? `<small>${ech(x.detail)}</small>` : ''}<p>${pastilleLieu('ascenseur', 'Niveau', x.etage)}${pastilleLieu('lieu', 'Route', x.route)}</p>${x.etage && x.route ? '' : '<p class="p-aide">Demandez votre chemin à l\'accueil.</p>'}${x.lien ? `<a href="#/${x.lien}">Voir la fiche de l'examen ›</a>` : ''}</div></li>`).join('')}</ol>
+  ${garde ? `<p class="note">Ce parcours est gardé sur ce téléphone seulement, sans votre nom. Vous le retrouvez dans « Mon parcours ».</p>${ios() && !autonome() ? '<p class="note">Vous avez installé le guide sur l\'écran d\'accueil ? Ouvrez-le et touchez « Scanner mon QR code » : ce parcours y sera aussi gardé.</p>' : ''}` : ''}
+  <a class="bouton clair" href="#/parcours">Tous mes parcours</a>
+  ${boutonTel(R.coordination.telephone, 'Une question ? Coordinateurs :')}<p class="p-heures">Appels urgents : ${R.horaires.urgenceDebut}–${R.horaires.urgenceFin}. Non urgents : ${R.horaires.nonUrgentDebut}–${R.horaires.nonUrgentFin}.</p>`;
+}
+function mesParcours() {
+  const l = gardes(), j = parcoursDuJour(), autres = l.filter(x => x !== j);
+  const ligne = s => { const p = decoder(s); return `<li><a href="#/parcours/voir-${s}">${ech(jourLong(p.date))}<small>${ech(resume(p))} : ${ech(p.items.map(x => x.nom).join(', '))}</small></a><button type="button" class="bouton clair" data-oublie="${s}" aria-label="Effacer le parcours du ${ech(jourLong(p.date))}">Effacer</button></li>`; };
+  return `${j ? `<a class="case" style="--c:var(--bleu)" href="#/parcours/voir-${j}">${ic('ascenseur')}<b>Mon parcours d'aujourd'hui</b><span>${ech(resume(decoder(j)))}</span></a>` : '<p>Vous n\'avez pas de parcours pour aujourd\'hui. Le jour de votre visite, scannez le QR code donné par l\'équipe.</p>'}
+  <button type="button" class="bouton" id="scanner">${ic('photo')}Scanner mon QR code</button>
+  <div id="lecteur" class="lecteur" hidden></div>
+  <h2 class="p-titre">Mes parcours</h2>
+  ${autres.length ? `<ul class="p-liste">${autres.map(ligne).join('')}</ul><button type="button" class="bouton clair" id="tout-oublier">Effacer tous mes parcours</button>` : '<p>Aucun autre parcours gardé.</p>'}
+  <p class="note">Vos parcours sont gardés sur ce téléphone seulement, sans votre nom. Rien n'est envoyé.</p>
+  <p class="p-equipe"><a href="#/parcours/creer">Pour l'équipe : créer un parcours avec QR code ›</a></p>`;
+}
+function parcours(id) {
+  if (id === 'creer') return creer();
+  if (id && id.startsWith('voir-')) { const s = id.slice(5); return vueParcours(s, gardes().includes(s)); }
+  if (id) { const ok = decoder(id); if (ok) ajouterParcours(id); return vueParcours(id, !!ok); }
+  return mesParcours();
+}
+/* Écran de l'équipe : rien n'est enregistré, le brouillon reste en mémoire jusqu'à la fermeture de la page */
+const isoDe = d => d.slice(0, 4) + '-' + d.slice(4, 6) + '-' + d.slice(6, 8);
+let brouillon = { date: isoDe(ajd()), lignes: [] };
+const ligneRdv = (l, k) => `<div class="p-ligne" data-k="${k}"><label class="p-n"><small>Rendez-vous</small><input maxlength="60" placeholder="Écrivez le rendez-vous" value="${ech(l.nom)}"></label><label class="p-h"><small>Heure</small><input type="time" value="${ech(l.heure)}"></label><label class="p-e"><small>Étage</small><input maxlength="8" placeholder="à vérifier" value="${ech(l.etage)}"></label><label class="p-r"><small>Route</small><input maxlength="8" placeholder="à vérifier" value="${ech(l.route)}"></label><button type="button" data-enleve="${k}" aria-label="Retirer ce rendez-vous">✕</button></div>`;
+function creer() {
+  return `<div class="creer"><p class="attention">Ne mettez ni nom, ni date de naissance, ni numéro de patient. Rien n'est enregistré.</p>
+  <div class="formulaire"><label for="p-date">Date du rendez-vous</label><input type="date" id="p-date" value="${ech(brouillon.date)}">
+  <p class="p-lbl">Ajouter un rendez-vous fréquent (étage et route remplis tout seuls)</p>
+  <div class="p-raccourcis">${raccourcis().map(p => `<button type="button" class="bouton clair" data-ajoute="${p.code}">+ ${ech(p.court || p.nom)}</button>`).join('')}</div>
+  <p class="p-lbl">Les rendez-vous de la journée</p>
+  <div id="p-lignes">${brouillon.lignes.map(ligneRdv).join('')}</div>
+  <button type="button" class="bouton clair" data-ajoute="x">+ Autre rendez-vous (texte libre)</button></div>
+  <div class="p-qr" id="p-qr" aria-live="polite"></div></div>`;
+}
+function lireBrouillon() {
+  const d = $('#p-date'); if (!d) return;
+  brouillon.date = d.value || isoDe(ajd());
+  brouillon.lignes = $$('.p-ligne').map(r => { const [n, h, e, ro] = $$('input', r).map(i => i.value); return { ...brouillon.lignes[+r.dataset.k], heure: h, nom: n, etage: e, route: ro }; });
+}
+function dessinerParcours() {
+  const z = $('#p-qr'); if (!z) return;
+  const lignes = brouillon.lignes.filter(l => l.nom.trim());
+  if (!lignes.length) { z.innerHTML = '<p class="note">Ajoutez au moins un rendez-vous : le QR code apparaîtra ici.</p>'; return; }
+  const s = coder(brouillon.date, lignes), u = location.origin + location.pathname + '#/parcours/' + s, q = qrcode(0, 'M'); q.addData(u); q.make();
+  const svg = q.createSvgTag({ cellSize: 4, margin: 12, scalable: true }), p = decoder(s);
+  z.innerHTML = `<h2 class="p-titre">QR code à scanner par le patient</h2><div class="qr">${svg}</div><p>Le patient scanne ce code avec l'appareil photo de son téléphone.</p>
+  ${u.length > 300 ? '<p class="attention">Ce QR code devient très chargé et peut être difficile à scanner. Raccourcissez les textes libres.</p>' : ''}
+  ${/^(localhost|127\.)/.test(location.hostname) ? '<p class="note">Version d\'essai : ce code ne fonctionnera sur un téléphone qu\'après la mise en ligne.</p>' : ''}
+  <div class="deux"><button type="button" class="bouton" id="imprimer">Imprimer</button><a class="bouton clair" href="#/parcours/voir-${s}">Voir comme le patient</a></div>
+  <button type="button" class="bouton clair" id="p-vider">Nouveau parcours</button>
+  <div class="p-imprime"><h2>Votre parcours du ${ech(jourLong(p.date))}</h2><div class="qr">${svg}</div><p>Scannez ce code avec l'appareil photo de votre téléphone.</p>
+  <table><tr><th>Heure</th><th>Rendez-vous</th><th>Étage</th><th>Route</th></tr>${p.items.map(x => `<tr><td>${x.heure ? heureLisible(x.heure) : ''}</td><td>${ech(x.nom)}</td><td>${x.etage ? ech(x.etage) : 'à vérifier'}</td><td>${x.route ? ech(x.route) : 'à vérifier'}</td></tr>`).join('')}</table>
+  <p>L'ordre peut changer : écoutez toujours les consignes de l'équipe. Coordinateurs : ${ech(R.coordination.telephone)}.</p></div>`;
+}
+function ajouterRdv(code) {
+  lireBrouillon();
+  const p = raccourcis().find(x => x.code === code);
+  brouillon.lignes.push(p ? { heure: '', code: p.code, nom: p.nom, etage: p.etage, route: p.route } : { heure: '', nom: '', etage: '', route: '' });
+  $('#p-lignes').innerHTML = brouillon.lignes.map(ligneRdv).join(''); dessinerParcours();
+  const r = $$('.p-ligne').pop(); $(p ? '.p-h input' : '.p-n input', r).focus();
+}
+/* Lecteur de QR code dans l'application (utile quand le guide est installé sur l'écran d'accueil) */
+let flux = null, lecture = 0;
+const arreterLecteur = () => { cancelAnimationFrame(lecture); lecture = 0; if (flux) flux.getTracks().forEach(t => t.stop()); flux = null; };
+const chargerLecteur = () => self.jsQR ? Promise.resolve() : new Promise((ok, non) => { const s = document.createElement('script'); s.src = 'jsqr.js'; s.onload = ok; s.onerror = non; document.head.append(s); });
+const messageLecteur = t => { const m = $('#lecteur-msg'); if (m) m.textContent = t; };
+function lu(texte) {
+  const m = String(texte).match(/#\/parcours\/(?:voir-)?([^/?#\s]+)/);
+  if (!m || !decoder(m[1])) { messageLecteur('Ce QR code n\'est pas un parcours du guide. Visez le QR code donné par l\'équipe.'); return false; }
+  arreterLecteur(); location.hash = '#/parcours/' + m[1]; return true;
+}
+async function ouvrirLecteur() {
+  const z = $('#lecteur'); if (!z) return;
+  z.hidden = false; $('#scanner').hidden = true;
+  z.innerHTML = `<video playsinline muted aria-label="Image de l'appareil photo"></video><p id="lecteur-msg" role="status">Préparation de l'appareil photo…</p><button type="button" class="bouton clair" data-ouvre="fichier-qr">${ic('photo')}Prendre une photo du QR code</button><input type="file" id="fichier-qr" accept="image/*" capture="environment" hidden><button type="button" class="bouton clair" id="fermer-lecteur">Fermer</button>`;
+  try { await chargerLecteur(); } catch { messageLecteur('Le lecteur n\'a pas pu se charger. Vérifiez votre connexion, ou scannez avec l\'appareil photo du téléphone.'); return; }
+  const v = $('video', z);
+  try { flux = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false }); v.srcObject = flux; await v.play(); }
+  catch { v.hidden = true; messageLecteur('L\'appareil photo n\'est pas accessible. Touchez « Prendre une photo du QR code ».'); return; }
+  messageLecteur('Visez le QR code avec l\'appareil photo.');
+  const c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true }); let dernier = 0;
+  const boucle = t => {
+    if (!flux || !v.isConnected) return arreterLecteur();
+    if (t - dernier > 200 && v.videoWidth) { dernier = t; const k = Math.min(1, 800 / Math.max(v.videoWidth, v.videoHeight)); c.width = v.videoWidth * k; c.height = v.videoHeight * k; x.drawImage(v, 0, 0, c.width, c.height); const r = jsQR(x.getImageData(0, 0, c.width, c.height).data, c.width, c.height, { inversionAttempts: 'dontInvert' }); if (r && lu(r.data)) return; }
+    lecture = requestAnimationFrame(boucle);
+  };
+  lecture = requestAnimationFrame(boucle);
+}
+async function photoQr(input) {
+  const f = input.files[0]; input.value = ''; if (!f) return;
+  try {
+    await chargerLecteur(); const b = await createImageBitmap(f), k = Math.min(1, 1400 / Math.max(b.width, b.height)), c = document.createElement('canvas'); c.width = b.width * k; c.height = b.height * k;
+    const x = c.getContext('2d'); x.drawImage(b, 0, 0, c.width, c.height); const r = jsQR(x.getImageData(0, 0, c.width, c.height).data, c.width, c.height, { inversionAttempts: 'attemptBoth' });
+    r ? lu(r.data) : messageLecteur('Aucun QR code trouvé sur la photo. Recommencez de plus près, bien droit et avec assez de lumière.');
+  } catch { messageLecteur('Cette photo n\'a pas pu être lue. Essayez encore.'); }
+}
+
 /* ---------- Aide ---------- */
 let invite;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); invite = e; const b = $('#poser'); if (b) b.hidden = false; });
@@ -406,15 +550,16 @@ function zoomer(sens) { // le texte lu reste en place à l'écran
 let vue;
 function afficher() {
   const [v = '', id] = location.hash.replace(/^#\/?/, '').split('/');
-  clearInterval(minuteur); minuteur = 0; viderPhotos(); courrier = null;
-  const vues = { '': accueil, contact, visite, feuille, services };
+  clearInterval(minuteur); minuteur = 0; viderPhotos(); courrier = null; arreterLecteur();
+  const vues = { '': accueil, contact, visite, feuille, services, parcours };
   const n = vue = v in vues ? v : textes[v] ? v : '', c = id && textes[n] && (textes[n].find(x => x.id === id) || textes[n].find(x => contient(x, id))), f = c && rubrique(c, n);
   barre.innerHTML = (n ? `<button type="button" id="retour">‹ Retour</button><a href="#/" aria-label="Accueil">${ic('maison')}</a>` : '') + `<b>${n ? NOMS[n] : 'Accueil'}</b><div class="zoom" role="group" aria-label="Taille du texte"><button type="button" id="moins" aria-label="Réduire le texte">A−</button><span id="zoom" role="status"></span><button type="button" id="plus" aria-label="Agrandir le texte">A+</button></div>`;
   barre.classList.toggle('interieur', !!n); taille();
   page.style.setProperty('--c', COULEURS[n] || 'var(--bleu)');
-  page.innerHTML = (f ? `<h1 class="titre">${ic(f.icone, 'rond')}<span>${ech(f.titre)}${f.petit ? `<small>${ech(f.petit)}</small>` : ''}</span></h1><div class="ecran-rubrique">${f.html}</div>` : (n ? `<h1>${NOMS[n]}${n === 'lvad' ? ' : LVAD – HeartMate 3' : ''}</h1>` : '') + (vues[n] ? vues[n]() : menu(n))) + (!n ? avis('Accueil', true) : n === 'contact' ? '' : avis(f ? f.titre : NOMS[n])) + `<footer><a href="#/aide/installer">Installer</a><a href="#/aide/qr">QR code</a><a href="#/aide/mode-emploi">Mode d'emploi</a><a href="#/aide/vie-privee">Vie privée</a><a href="#/aide/credits">Images</a><p class="version">Version ${ech(VERSION)}</p></footer>`;
+  page.innerHTML = (f ? `<h1 class="titre">${ic(f.icone, 'rond')}<span>${ech(f.titre)}${f.petit ? `<small>${ech(f.petit)}</small>` : ''}</span></h1><div class="ecran-rubrique">${f.html}</div>` : (n ? `<h1>${NOMS[n]}${n === 'lvad' ? ' : LVAD – HeartMate 3' : ''}</h1>` : '') + (vues[n] ? vues[n](id) : menu(n))) + (!n ? avis('Accueil', true) : n === 'contact' ? '' : avis(f ? f.titre : NOMS[n])) + `<footer><a href="#/aide/installer">Installer</a><a href="#/aide/qr">QR code</a><a href="#/aide/mode-emploi">Mode d'emploi</a><a href="#/aide/vie-privee">Vie privée</a><a href="#/aide/credits">Images</a><p class="version">Version ${ech(VERSION)}</p></footer>`;
   document.title = (f ? f.titre + ' – ' : n ? NOMS[n] + ' – ' : '') + 'Mon Guide Greffe & LVAD';
   if (n === 'aide') dessinerQr();
+  if (n === 'parcours' && id === 'creer') dessinerParcours();
   if (n === 'visite') { const d = id && id.startsWith('etape-'); allerEtape(d ? +id.slice(6) : 0); d ? arreter() : lancer(); }
   const cible = id && $$('[data-id]', page).find(e => e.dataset.id === id);
   if (cible) { for (let e = cible; e && e !== page; e = e.parentElement) if (e.tagName === 'DETAILS') e.open = true; scrollTo(0, cible.getBoundingClientRect().top + scrollY - barre.offsetHeight - 10); ($('summary', cible) || cible).focus({ preventScroll: true }); }
@@ -454,6 +599,13 @@ document.addEventListener('click', async e => {
   else if (b.classList.contains('pause')) basculer(b);
   else if (b.dataset.etape) choisirEtape(+b.dataset.etape);
   else if (b.id === 'avant' || b.id === 'apres') choisirEtape(etape + (b.id === 'apres' ? 1 : -1));
+  else if (b.id === 'scanner') ouvrirLecteur();
+  else if (b.id === 'fermer-lecteur') { arreterLecteur(); $('#lecteur').hidden = true; $('#lecteur').innerHTML = ''; $('#scanner').hidden = false; }
+  else if (b.dataset.ajoute) ajouterRdv(b.dataset.ajoute);
+  else if (b.dataset.enleve) { lireBrouillon(); brouillon.lignes.splice(+b.dataset.enleve, 1); $('#p-lignes').innerHTML = brouillon.lignes.map(ligneRdv).join(''); dessinerParcours(); }
+  else if (b.id === 'p-vider') { brouillon = { date: isoDe(ajd()), lignes: [] }; afficher(); }
+  else if (b.dataset.oublie) { if (confirm('Effacer ce parcours de ce téléphone ?')) { garder(gardes().filter(x => x !== b.dataset.oublie)); afficher(); } }
+  else if (b.id === 'tout-oublier') { if (confirm('Effacer tous vos parcours gardés sur ce téléphone ? Ils ne pourront pas être récupérés, sauf en scannant à nouveau le QR code.')) { garder([]); afficher(); } }
   else if (b.id === 'imprimer') print();
   else if (b.id === 'poser' && invite) { invite.prompt(); invite = null; b.hidden = true; }
   else if (b.dataset.ouvre) $('#' + b.dataset.ouvre).click();
@@ -465,10 +617,12 @@ document.addEventListener('input', e => {
   if (e.target.id === 'q') resultats(e.target.value);
   else if (e.target.id === 'qs') filtrer(e.target.value);
   else if (e.target.closest('#mail')) $('#envoi').innerHTML = '';
+  else if (e.target.closest('.creer')) { lireBrouillon(); dessinerParcours(); }
 });
 function resultats(q) { const r = chercher(q); $('#res').innerHTML = !r ? '' : r.length ? r.map(x => `<li><a href="#/${x.lien}">${ech(x.titre)}<small>${ech(x.ou)}</small></a></li>`).join('') : '<li>Aucun résultat. Essayez un autre mot, ou appelez un coordinateur.</li>'; }
 document.addEventListener('change', async e => {
   const g = e.target.dataset.groupe; if (g) { $('#' + g).hidden = !e.target.checked; if (!e.target.checked) $$('input', $('#' + g)).forEach(x => x.checked = false); return; }
+  if (e.target.id === 'fichier-qr') return photoQr(e.target);
   if (e.target.type !== 'file') return;
   const fs = [...e.target.files]; e.target.value = ''; erreur('');
   for (const f of fs) { if (photos.length >= 4) { erreur('Vous pouvez joindre 4 photos au maximum.'); break; } try { const blob = await reduire(f); photos.push({ blob, url: URL.createObjectURL(blob) }); } catch { erreur("Cette image n'a pas pu être lue. Essayez une autre photo."); } }

@@ -112,3 +112,28 @@ h1,h2,h3,.aspects figcaption,.album figcaption{hyphens:auto}
 .par-unite{list-style:none;padding:0;margin:.3rem 0 0}.par-unite li{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .6rem;padding:.4rem 0;margin:0}.par-unite li+li{border-top:1px solid var(--trait)}.par-unite li>span:first-child{display:flex;flex-wrap:wrap;gap:.45rem}
 @media(max-width:560px){.signes{padding:0 10px 12px;border-width:3px}details .signes{margin-left:-8px;margin-right:-8px}.signes-titre{margin:0 -10px 8px;padding:8px 10px;gap:8px}.signes-titre .ic{width:26px;height:26px}.signes ul{padding-left:0}.signes li.ico{margin-left:0;gap:8px}.signes li.ico>.ic{width:20px;height:20px}.signes-actions .bouton{padding-left:8px;padding-right:8px}}
 .acces h4{align-items:center}.acces h4 .ic{width:2rem;height:2rem;flex:none}
+/* Mon parcours (QR code) */
+.p-titre{font-size:1.2rem;margin:1.2rem 0 .6rem}
+.parcours{list-style:none;padding:0;margin:.8rem 0}.parcours li{display:flex;gap:.6rem;margin:0;position:relative}
+.parcours li:not(:last-child)::before{content:"";position:absolute;left:1.75rem;top:2rem;bottom:0;width:3px;background:#9fb0cc}
+.p-heure{flex:none;width:3.5rem;text-align:center;background:var(--encre);color:#fff;font-weight:800;border-radius:.5rem;padding:.2rem 0;align-self:flex-start;position:relative}
+.p-carte{flex:1;min-width:0;background:#fff;border:1px solid var(--trait);border-left:6px solid var(--bleu);border-radius:.7rem;padding:.55rem .75rem;margin-bottom:.7rem}
+.p-carte>b{display:block;font-size:1.08rem;line-height:1.3}.p-carte small{display:block;color:var(--gris)}.p-carte p{margin:.4rem 0 .2rem}
+.p-carte.incomplet{border-left-color:#a86a00}.p-aide{font-size:.92rem;color:var(--gris)}
+.repere.a-verifier{background:#fff8e6;color:#5c3b00;border:2px dashed #a86a00}
+.p-heures{text-align:center;color:var(--gris);font-size:.92rem;margin-top:-.2rem}
+.p-liste{list-style:none;padding:0}.p-liste li{display:flex;gap:.5rem;align-items:stretch;margin:.4rem 0}.p-liste a{flex:1;min-width:0;background:#fff;border:1px solid var(--trait);border-radius:.6rem;padding:.55rem .8rem;text-decoration:none;color:var(--encre);font-weight:700}.p-liste small{display:block;font-weight:400;color:var(--gris)}.p-liste .bouton{width:auto;margin:0;padding:.4rem .7rem;font-size:.9rem}
+.p-equipe{margin-top:1.4rem;font-size:.92rem}
+.lecteur{background:#fff;border:2px solid var(--bleu);border-radius:.8rem;padding:.6rem;margin:.6rem 0}.lecteur video{width:100%;max-height:60vh;border-radius:.5rem;background:#000;display:block}.lecteur p{font-weight:700}
+.p-lbl{font-weight:700;margin:1rem 0 .4rem}
+.p-raccourcis{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.4rem}.p-raccourcis .bouton{margin:0;min-height:2.7rem;padding:.4rem}
+.p-ligne{display:grid;grid-template-columns:6.2rem 1fr 4.6rem 4.6rem 2.4rem;grid-template-areas:"h n e r x";gap:.35rem;align-items:end;background:#fff;border:1px solid var(--trait);border-radius:.6rem;padding:.35rem .4rem .45rem;margin:.35rem 0}
+.p-ligne label{display:block;min-width:0}.p-ligne small{display:block;font-size:.75rem;color:var(--gris);font-weight:700;line-height:1.3}.p-ligne input{padding:.45rem .4rem;border-width:1.5px;min-width:0}
+.p-n{grid-area:n}.p-h{grid-area:h}.p-e{grid-area:e}.p-r{grid-area:r}.p-ligne button{grid-area:x}
+.p-ligne input::placeholder{font-size:.8rem;color:#6b4a00}.p-e input:placeholder-shown,.p-r input:placeholder-shown{background:#fff8e6;border-color:#c08a20}
+.p-ligne button{min-height:2.5rem;border:0;background:none;color:var(--rouge);font-size:1.2rem;font-weight:800;cursor:pointer}
+.p-qr{background:#fff;border:2px solid var(--bleu);border-radius:.8rem;padding:.2rem .9rem .5rem;margin:1rem 0;text-align:center}.p-qr .qr svg{width:15rem;height:15rem;max-width:100%}
+.p-qr .deux{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.p-qr .deux .bouton{margin:0}
+.p-imprime{display:none}
+@media(max-width:560px){.p-ligne{grid-template-columns:minmax(7rem,1.4fr) 1fr 1fr 2.4rem;grid-template-areas:"n n n x" "h e r ."}}
+@media print{#page:has(.creer)>h1,#page:has(.creer) .avis,.creer>.attention,.creer>.formulaire,.p-qr>:not(.p-imprime){display:none}.p-qr{border:0}.p-imprime{display:block;text-align:left}.p-imprime .qr svg{width:6cm;height:6cm}}
