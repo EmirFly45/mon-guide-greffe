@@ -7,7 +7,7 @@
 // NE JAMAIS changer la lettre d'un rendez-vous fréquent : elle est écrite dans les QR codes déjà donnés.
 (() => {
 'use strict';
-const QUESTIONS = '02 764 61 09', BUREAU = 'Ou repassez par le bureau de la transplantation : niveau +6, route 65.';
+const QUESTIONS = '02 764 61 00', BUREAU = 'Ou repassez par le bureau de la transplantation : niveau +6, route 65.';
 const RACCOURCIS = [
   { code: 'p', nom: 'Prise de sang', court: 'Prise de sang', detail: 'Bureau de la transplantation', etage: '+6', route: '65' },
   { code: 'b', nom: 'Biopsie cardiaque', court: 'Biopsie', etage: '−2', route: '584' },

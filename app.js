@@ -418,7 +418,7 @@ function vueParcours(s, garde) {
   ${garde ? `<p class="note">Ce parcours est gardé sur ce téléphone seulement, sans votre nom. Vous le retrouvez dans « Mon parcours ».</p>${ios() && !autonome() ? '<p class="note">Vous avez installé le guide sur l\'écran d\'accueil ? Ouvrez-le et touchez « Scanner mon QR code » : ce parcours y sera aussi gardé.</p>' : ''}` : ''}
   ${garde ? `<a class="bouton clair" href="#/parcours/modifier-${s}">Modifier ou ajouter un rendez-vous</a>` : ''}
   <a class="bouton clair" href="#/parcours">Tous mes parcours</a>
-  ${boutonTel(R.parcours.questionsJournee, 'Une question pendant la journée :')}<p class="p-heures">Ou repassez par le bureau de la transplantation : niveau +6, route 65.</p>`;
+  ${boutonTel(R.coordination.telephone, 'Une question pendant la journée :')}<p class="p-heures">Ou repassez par le bureau de la transplantation : niveau +6, route 65.</p>`;
 }
 function mesParcours() {
   const l = gardes(), j = parcoursDuJour(), autres = l.filter(x => x !== j);
@@ -485,7 +485,7 @@ function dessinerParcours() {
   <button type="button" class="bouton clair" id="p-vider">Nouveau parcours</button>
   <div class="p-imprime"><h2>Votre parcours du ${ech(jourLong(p.date))}</h2><div class="qr">${svg}</div><p>Scannez ce code avec l'appareil photo de votre téléphone.</p>
   <table><tr><th>Heure</th><th>Rendez-vous</th><th>Étage</th><th>Route</th></tr>${p.items.map(x => `<tr><td>${x.heure ? heureLisible(x.heure) : ''}</td><td>${ech(x.nom)}</td><td>${x.etage ? ech(x.etage) : 'à vérifier'}</td><td>${x.route ? ech(x.route) : 'à vérifier'}</td></tr>`).join('')}</table>
-  <p>L'ordre peut changer : écoutez toujours les consignes de l'équipe. Une question pendant la journée : ${ech(R.parcours.questionsJournee)}, ou repassez par le bureau du 6e étage (route 65).</p></div>`;
+  <p>L'ordre peut changer : écoutez toujours les consignes de l'équipe. Une question pendant la journée : ${ech(R.coordination.telephone)}, ou repassez par le bureau du 6e étage (route 65).</p></div>`;
 }
 function ajouterRdv(code) {
   lireBrouillon();

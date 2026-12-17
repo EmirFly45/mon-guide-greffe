@@ -15,7 +15,6 @@
   },
   "parcours": {
     "_note": "Boutons rapides de « Créer un parcours ». La lettre « code » est écrite dans les QR codes : ne jamais la changer ni la réutiliser. Étage et route viennent du service (annuaire.json, ou la fiche de l'examen) : rien n'est recopié ici.",
-    "questionsJournee": "02 764 61 09",
     "raccourcis": [
       { "code": "p", "nom": "Prise de sang", "court": "Prise de sang", "detail": "Bureau de la transplantation", "service": "prise-de-sang" },
       { "code": "b", "nom": "Biopsie cardiaque", "court": "Biopsie", "service": "biopsie" },
