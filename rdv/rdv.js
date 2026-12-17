@@ -42,7 +42,7 @@ function decoder(s) {
     const m = x.match(/^([a-z])(\d{4})?(?:~(.*))?$/); if (!m) return null;
     const heure = m[2] && +m[2].slice(0, 2) < 24 && +m[2].slice(2) < 60 ? m[2].slice(0, 2) + ':' + m[2].slice(2) : '';
     if (m[1] === 'x' || m[1] === 'y') { const [nom = '', etage = '', route = ''] = (m[3] || '').split('~').map(decoder1); return nom.trim() ? { heure, nom: nom.slice(0, 80), etage: etage.slice(0, 12), route: route.slice(0, 12), moi: m[1] === 'y' } : null; }
-    const p = RACCOURCIS.find(r => r.code === m[1]); return p ? { heure, ...p } : null;
+    const p = RACCOURCIS.find(r => r.code === m[1]); return p ? { ...p, heure } : null;
   }).filter(Boolean);
   const cle = x => x.heure || '99';
   return items.length ? { date: d, items: items.map((x, i) => ({ ...x, i })).sort((a, b) => cle(a) < cle(b) ? -1 : cle(a) > cle(b) ? 1 : a.i - b.i) } : null;
