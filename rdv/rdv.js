@@ -58,7 +58,6 @@ function patient(s) {
   if (!p) return `<p class="attention">Ce QR code ne contient pas de rendez-vous lisibles. Demandez un nouveau QR code à l'équipe.</p>${appeler()}`;
   const t = ajd();
   return `<h1>Votre parcours du ${ech(jourLong(p.date))}</h1>
-  ${appeler()}
   ${p.date < t ? '<p class="note">Ce parcours est passé.</p>' : p.date > t ? '<p class="note">Ce parcours est prévu pour un autre jour.</p>' : ''}
   <p class="note">Suivez les étapes dans l'ordre. L'ordre peut changer : écoutez toujours les consignes de l'équipe.</p>
   <ol class="parcours">${p.items.map(x => `<li><span class="p-heure">${x.heure ? heureLisible(x.heure) : '–'}</span><div class="p-carte${x.etage && x.route ? '' : ' incomplet'}"><b>${ech(x.nom)}</b>${x.detail ? `<small>${ech(x.detail)}</small>` : ''}<p>${pastille('Niveau', x.etage, 'Étage')}${pastille('Route', x.route, 'Route')}</p>${x.etage && x.route ? '' : '<p class="p-aide">Demandez votre chemin à l\'accueil.</p>'}</div></li>`).join('')}</ol>
@@ -70,7 +69,6 @@ function patient(s) {
 let brouillon = { date: isoDe(ajd()), lignes: [] };
 const ligneRdv = (l, k) => `<div class="p-ligne" data-k="${k}"><label class="p-n"><small>Rendez-vous</small><input maxlength="60" placeholder="Écrivez le rendez-vous" value="${ech(l.nom)}"></label><label class="p-h"><small>Heure</small><input type="time" value="${ech(l.heure)}"></label><label class="p-e"><small>Étage</small><input maxlength="8" placeholder="à vérifier" value="${ech(l.etage)}"></label><label class="p-r"><small>Route</small><input maxlength="8" placeholder="à vérifier" value="${ech(l.route)}"></label><button type="button" data-enleve="${k}" aria-label="Retirer ce rendez-vous">✕</button></div>`;
 const equipe = () => `<div class="creer"><h1>Créer un parcours avec QR code</h1>
-  ${appeler()}
   <p class="attention">Ne mettez ni nom, ni date de naissance, ni numéro de patient. Rien n'est enregistré.</p>
   <div class="formulaire"><label class="p-lbl" for="p-date">Date du rendez-vous</label><input type="date" id="p-date" value="${ech(brouillon.date)}">
   <p class="p-lbl">Ajouter un rendez-vous fréquent (étage et route remplis tout seuls)</p>
@@ -78,7 +76,7 @@ const equipe = () => `<div class="creer"><h1>Créer un parcours avec QR code</h1
   <p class="p-lbl">Les rendez-vous de la journée</p>
   <div id="p-lignes">${brouillon.lignes.map(ligneRdv).join('')}</div>
   <button type="button" class="bouton clair" data-ajoute="x">+ Autre rendez-vous (texte libre)</button></div>
-  <div class="p-qr" id="p-qr" aria-live="polite"></div></div>`;
+  <div class="p-qr" id="p-qr" aria-live="polite"></div></div>${appeler()}`;
 function lire() {
   const d = $('#p-date'); if (!d) return;
   brouillon.date = d.value || isoDe(ajd());
