@@ -32,7 +32,7 @@ const decoder1 = t => { try { return decodeURIComponent(t); } catch { return t; 
 function coder(date, lignes) {
   return [date.replace(/-/g, ''), ...lignes.map(l => {
     const h = (l.heure || '').replace(':', ''), p = RACCOURCIS.find(x => x.code === l.code);
-    return p && l.nom === p.nom && l.etage === p.etage && l.route === p.route ? p.code + h : 'x' + h + '~' + [l.nom.trim(), l.etage.trim(), l.route.trim()].map(coder1).join('~');
+    return !l.moi && p && l.nom === p.nom && l.etage === p.etage && l.route === p.route ? p.code + h : (l.moi ? 'y' : 'x') + h + '~' + [l.nom.trim(), l.etage.trim(), l.route.trim()].map(coder1).join('~');
   })].join('.');
 }
 function decoder(s) {
@@ -41,7 +41,7 @@ function decoder(s) {
   const items = l.map(x => {
     const m = x.match(/^([a-z])(\d{4})?(?:~(.*))?$/); if (!m) return null;
     const heure = m[2] && +m[2].slice(0, 2) < 24 && +m[2].slice(2) < 60 ? m[2].slice(0, 2) + ':' + m[2].slice(2) : '';
-    if (m[1] === 'x') { const [nom = '', etage = '', route = ''] = (m[3] || '').split('~').map(decoder1); return nom.trim() ? { heure, nom: nom.slice(0, 80), etage: etage.slice(0, 12), route: route.slice(0, 12) } : null; }
+    if (m[1] === 'x' || m[1] === 'y') { const [nom = '', etage = '', route = ''] = (m[3] || '').split('~').map(decoder1); return nom.trim() ? { heure, nom: nom.slice(0, 80), etage: etage.slice(0, 12), route: route.slice(0, 12), moi: m[1] === 'y' } : null; }
     const p = RACCOURCIS.find(r => r.code === m[1]); return p ? { heure, ...p } : null;
   }).filter(Boolean);
   const cle = x => x.heure || '99';
@@ -53,15 +53,20 @@ const appeler = () => `<a class="bouton appel" href="tel:${QUESTIONS.replace(/\D
 
 /* ---------- Ce que voit le patient ---------- */
 const pastille = (txt, val, vide) => val ? `<span class="repere">${txt} ${ech(val)}</span>` : `<span class="repere a-verifier">${vide} à vérifier</span>`;
+let actuel = '', garderPos = 0;
 function patient(s) {
-  const p = decoder(s);
+  const p = decoder(s); actuel = s;
   if (!p) return `<p class="attention">Ce QR code ne contient pas de rendez-vous lisibles. Demandez un nouveau QR code à l'équipe.</p>${appeler()}`;
   const t = ajd();
   return `<h1>Votre parcours du ${ech(jourLong(p.date))}</h1>
   ${p.date < t ? '<p class="note">Ce parcours est passé.</p>' : p.date > t ? '<p class="note">Ce parcours est prévu pour un autre jour.</p>' : ''}
   <p class="note">Suivez les étapes dans l'ordre. L'ordre peut changer : écoutez toujours les consignes de l'équipe.</p>
-  <ol class="parcours">${p.items.map(x => `<li><span class="p-heure">${x.heure ? heureLisible(x.heure) : '–'}</span><div class="p-carte${x.etage && x.route ? '' : ' incomplet'}"><b>${ech(x.nom)}</b>${x.detail ? `<small>${ech(x.detail)}</small>` : ''}<p>${pastille('Niveau', x.etage, 'Étage')}${pastille('Route', x.route, 'Route')}</p>${x.etage && x.route ? '' : '<p class="p-aide">Demandez votre chemin à l\'accueil.</p>'}</div></li>`).join('')}</ol>
-  <p class="note">Gardez la feuille avec le QR code : vous pouvez le scanner à nouveau à tout moment. Rien n'est enregistré sur ce téléphone.</p>
+  <ol class="parcours">${p.items.map((x, k) => `<li><span class="p-heure">${x.heure ? heureLisible(x.heure) : '–'}</span><div class="p-carte${x.etage && x.route ? '' : ' incomplet'}"><b>${ech(x.nom)}</b>${x.detail ? `<small>${ech(x.detail)}</small>` : ''}<p>${pastille('Niveau', x.etage, 'Étage')}${pastille('Route', x.route, 'Route')}</p>${x.etage && x.route ? '' : '<p class="p-aide">Demandez votre chemin à l\'accueil.</p>'}${x.moi ? `<p class="p-moi">Ajouté par vous <button type="button" class="lien" data-retire="${k}">Retirer</button></p>` : ''}</div></li>`).join('')}</ol>
+  <details class="p-ajout"><summary class="bouton clair">＋ Ajouter moi-même un examen ou un rendez-vous</summary>
+  <form id="p-ajout" novalidate><label>Rendez-vous<input id="a-nom" maxlength="60" placeholder="Par exemple : Kinésithérapie"></label>
+  <div class="a-trois"><label>Heure<input id="a-heure" type="time"></label><label>Étage<input id="a-etage" maxlength="8" placeholder="à vérifier"></label><label>Route<input id="a-route" maxlength="8" placeholder="à vérifier"></label></div>
+  <p class="p-erreur" id="a-erreur" hidden>Écrivez le nom du rendez-vous.</p><button class="bouton">Ajouter à mon parcours</button></form></details>
+  <p class="note">Gardez la feuille avec le QR code : vous pouvez le scanner à nouveau à tout moment. Rien n'est enregistré sur ce téléphone. Vos ajouts restent dans cette page tant qu'elle est ouverte (ou dans vos favoris) ; si vous scannez à nouveau le QR code, ils disparaissent.</p>
   ${appeler()}<p class="p-heures">${BUREAU}</p>`;
 }
 
@@ -107,10 +112,11 @@ function afficher() {
   document.title = vuePatient ? 'Mon parcours du jour' : 'Créer un parcours – équipe';
   page.innerHTML = vuePatient ? patient(m[1]) : equipe();
   if (!vuePatient) dessiner();
-  scrollTo(0, 0);
+  scrollTo(0, garderPos); garderPos = 0;
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.retire) { const p = decoder(actuel); if (!p || !confirm('Retirer ce rendez-vous de votre parcours ?')) return; p.items.splice(+b.dataset.retire, 1); changer(p); return; }
   if (b.dataset.ajoute) {
     lire(); const p = RACCOURCIS.find(x => x.code === b.dataset.ajoute);
     brouillon.lignes.push(p ? { heure: p.heure || '', code: p.code, nom: p.nom, etage: p.etage, route: p.route } : { heure: '', nom: '', etage: '', route: '' });
@@ -119,6 +125,14 @@ document.addEventListener('click', e => {
   else if (b.dataset.enleve) { lire(); brouillon.lignes.splice(+b.dataset.enleve, 1); redessinerLignes(); }
   else if (b.id === 'imprimer') print();
   else if (b.id === 'p-vider') { brouillon = { date: isoDe(ajd()), lignes: [] }; afficher(); }
+});
+function changer(p) { garderPos = scrollY; location.hash = '#p=' + coder(p.date, p.items); }
+document.addEventListener('submit', e => {
+  if (e.target.id !== 'p-ajout') return; e.preventDefault();
+  const v = id => $('#' + id).value.trim(), p = decoder(actuel);
+  if (!v('a-nom')) { $('#a-erreur').hidden = false; $('#a-nom').focus(); return; }
+  if (!p) return;
+  p.items.push({ moi: true, heure: v('a-heure'), nom: v('a-nom'), etage: v('a-etage'), route: v('a-route') }); changer(p);
 });
 document.addEventListener('input', e => { if (e.target.closest('.creer')) { lire(); dessiner(); } });
 addEventListener('hashchange', afficher);

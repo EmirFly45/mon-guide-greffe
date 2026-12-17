@@ -40,3 +40,11 @@ table{width:100%;border-collapse:collapse;margin:.6rem 0;background:#fff}th,td{b
 @media print{.urgence,#barre,.bouton,.creer>h1,.creer>.attention,.creer>.formulaire,.p-qr>:not(.p-imprime){display:none}body{background:#fff}.p-qr{border:0;padding:0}.p-imprime{display:block;text-align:left}.p-imprime .qr svg{width:6cm;height:6cm}}
 /* Nous contacter : appel direct */
 .appel{font-size:1.1rem}
+/* Ajouts du patient */
+.p-ajout{margin:1rem 0}.p-ajout>summary{list-style:none;cursor:pointer}.p-ajout>summary::-webkit-details-marker{display:none}
+.p-ajout form{background:#fff;border:1px solid var(--trait);border-radius:.8rem;padding:.4rem .9rem .9rem;margin-top:.6rem}
+.p-ajout label{display:block;font-weight:700;margin:.7rem 0 .2rem}.p-ajout input{display:block;width:100%;box-sizing:border-box;font:inherit;padding:.55rem;border:2px solid var(--trait);border-radius:.5rem;margin-top:.25rem;font-weight:400}
+.a-trois{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:.5rem}.a-trois label{margin-top:.5rem}
+.p-moi{font-size:.92rem;color:var(--gris);margin:.4rem 0 0}.lien{background:none;border:0;color:#9b1c1c;text-decoration:underline;font:inherit;font-weight:700;cursor:pointer;padding:.2rem .3rem}
+.p-erreur{color:#9b1c1c;font-weight:700}
+@media print{.p-ajout,.p-moi .lien{display:none}}
