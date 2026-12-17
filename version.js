@@ -1,7 +1,7 @@
 // ===== À MODIFIER À CHAQUE MISE EN LIGNE =====
 // Augmentez ce numéro de 1 (16, 17, 18…). Il s'affiche en bas de chaque page
 // et renouvelle aussi la copie hors connexion des téléphones.
-self.VERSION = '46';
+self.VERSION = '47';
 
 // ===== AVIS DES TESTEURS (WhatsApp) =====
 // Votre numéro au format international, chiffres seulement, sans + ni espaces.
