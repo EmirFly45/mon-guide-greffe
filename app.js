@@ -228,7 +228,9 @@ function services() {
   return `<p>Les numéros, étages et routes des services que vous rencontrerez. Touchez un numéro pour appeler.</p>
   <div class="recherche"><label for="qs">Chercher un service</label><input id="qs" type="search" autocomplete="off" placeholder="Exemple : dermatologie, allergie, route 555"></div>
   <p id="rien" class="note" hidden>Aucun service trouvé. Essayez un autre mot, ou voyez <a href="#/contact">Nous contacter</a>.</p>
-  ${annuaire().map(g => `<section class="s-groupe"><h2>${ic(g.icone)}<span>${ech(g.titre)}</span></h2>${g.services.map(carteService).join('')}</section>`).join('')}
+  ${annuaire().map(g => g.repertoire
+    ? `<details class="s-groupe s-repertoire" id="repertoire"><summary><h2>${ic(g.icone)}<span>${ech(g.titre)}</span></h2><span class="s-nb">${g.services.length} services · toucher pour ouvrir</span></summary><p class="note">Répertoire de l'hôpital (février 2017). Certaines informations ont pu changer : en cas de doute, demandez à l'accueil.</p>${g.services.map(carteService).join('')}</details>`
+    : `<section class="s-groupe"><h2>${ic(g.icone)}<span>${ech(g.titre)}</span></h2>${g.services.map(carteService).join('')}</section>`).join('')}
   <p class="legende">« À compléter » : cette information n'est pas encore confirmée. Demandez à l'accueil ou à l'équipe.</p>`;
 }
 function filtrer(q) {
@@ -236,6 +238,7 @@ function filtrer(q) {
   $$('.service').forEach(s => { const ok = m.every(x => s.dataset.x.includes(x)); s.hidden = !ok; n += ok; });
   $$('.s-groupe').forEach(g => { g.hidden = !$$('.service:not([hidden])', g).length; });
   $('#rien').hidden = !!n;
+  const r = $('#repertoire'); if (r) { if (m.length) { r.dataset.cherche = '1'; r.open = true; } else if (r.dataset.cherche) { delete r.dataset.cherche; r.open = false; } }
 }
 
 /* ---------- Contact ---------- */

@@ -138,3 +138,5 @@ h1,h2,h3,.aspects figcaption,.album figcaption{hyphens:auto}
 @media(max-width:560px){.p-ligne{grid-template-columns:minmax(7rem,1.4fr) 1fr 1fr 2.4rem;grid-template-areas:"n n n x" "h e r ."}}
 @media print{#page:has(.creer)>h1,#page:has(.creer) .avis,.creer>.attention,.creer>.formulaire,.p-qr>:not(.p-imprime){display:none}.p-qr{border:0}.p-imprime{display:block;text-align:left}.p-imprime .qr svg{width:6cm;height:6cm}}
 .p-erreur{color:var(--rouge);font-weight:700;margin:.2rem 0}.p-erreur:empty{display:none}
+.s-repertoire>summary{list-style:none;cursor:pointer;border:2px solid var(--trait,#c9d1dd);border-radius:.8rem;padding:.2rem .8rem .6rem;background:#fff}.s-repertoire>summary::-webkit-details-marker{display:none}
+.s-repertoire>summary{position:relative;padding-right:2.8rem}.s-repertoire>summary h2{margin-bottom:.1rem}.s-nb{display:block;font-size:.95rem;color:var(--gris,#45506a);font-weight:600}.s-repertoire[open]>summary{margin-bottom:.6rem}
