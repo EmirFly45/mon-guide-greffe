@@ -181,7 +181,7 @@ for (const n of ['pre', 'post', 'lvad', 'examens', 'medicaments', 'aide']) for (
 }
 index.push({ titre: 'Numéros et horaires', ou: NOMS.contact, lien: 'contact', t: 'numeros horaires contact telephone urgence coordinateur cardiologue', x: 'appeler nuit week-end ferie' },
   { titre: 'Envoyer un e-mail avec photo', ou: NOMS.contact, lien: 'contact/email', t: 'envoyer e-mail email mail photo', x: 'plaie traitement message' },
-  { titre: 'Mon parcours du jour (QR code)', ou: NOMS.parcours, lien: 'parcours', t: 'mon parcours qr code scanner rendez-vous rdv journee', x: 'historique anciens rendez-vous etage route heure equipe creer' });
+  { titre: 'Mon parcours du jour (QR code)', ou: NOMS.parcours, lien: 'parcours', t: 'mon parcours qr code scanner rendez-vous rdv journee', x: 'historique anciens rendez-vous etage route heure equipe creer ecrire ajouter noter mes rendez-vous moi-meme agenda' });
 { // les heures de visite des proches sont dans les réglages : on les rend trouvables
   const c = textes.post.find(c => [c, ...c.sections].some(x => x.lignes.includes('{{visites:tout}}'))), sec = c && [c, ...c.sections].find(x => x.lignes.includes('{{visites:tout}}'));
   if (sec) for (const v of Object.values(R.visitesProches)) index.push({ titre: `Heures de visite : ${v.court.toLowerCase()}`, ou: `${NOMS.post} › ${c.titre}`, lien: `post/${sec.id}`, t: plat(`heures visite visites proches ${v.titre} ${v.court}`), x: plat(`${v.plages.map(p => p.nom + ' ' + enClair(p.heures)).join(' ')} ${v.note || ''} ${v.limite} telephone chambre vol valeur ${v.telephones.map(t => t.nom).join(' ')}`) });
@@ -416,15 +416,17 @@ function vueParcours(s, garde) {
   <p class="note">Suivez les étapes dans l'ordre. L'ordre peut changer : écoutez toujours les consignes de l'équipe.</p>
   <ol class="parcours">${p.items.map(x => `<li><span class="p-heure">${x.heure ? heureLisible(x.heure) : '–'}</span><div class="p-carte${x.etage && x.route ? '' : ' incomplet'}"><b>${ech(x.nom)}</b>${x.detail ? `<small>${ech(x.detail)}</small>` : ''}<p>${pastilleLieu('ascenseur', 'Niveau', x.etage)}${pastilleLieu('lieu', 'Route', x.route)}</p>${x.etage && x.route ? '' : '<p class="p-aide">Demandez votre chemin à l\'accueil.</p>'}${x.lien ? `<a href="#/${x.lien}">Voir la fiche de l'examen ›</a>` : ''}</div></li>`).join('')}</ol>
   ${garde ? `<p class="note">Ce parcours est gardé sur ce téléphone seulement, sans votre nom. Vous le retrouvez dans « Mon parcours ».</p>${ios() && !autonome() ? '<p class="note">Vous avez installé le guide sur l\'écran d\'accueil ? Ouvrez-le et touchez « Scanner mon QR code » : ce parcours y sera aussi gardé.</p>' : ''}` : ''}
+  ${garde ? `<a class="bouton clair" href="#/parcours/modifier-${s}">Modifier ou ajouter un rendez-vous</a>` : ''}
   <a class="bouton clair" href="#/parcours">Tous mes parcours</a>
   ${boutonTel(R.coordination.telephone, 'Une question ? Coordinateurs :')}<p class="p-heures">Appels urgents : ${R.horaires.urgenceDebut}–${R.horaires.urgenceFin}. Non urgents : ${R.horaires.nonUrgentDebut}–${R.horaires.nonUrgentFin}.</p>`;
 }
 function mesParcours() {
   const l = gardes(), j = parcoursDuJour(), autres = l.filter(x => x !== j);
   const ligne = s => { const p = decoder(s); return `<li><a href="#/parcours/voir-${s}">${ech(jourLong(p.date))}<small>${ech(resume(p))} : ${ech(p.items.map(x => x.nom).join(', '))}</small></a><button type="button" class="bouton clair" data-oublie="${s}" aria-label="Effacer le parcours du ${ech(jourLong(p.date))}">Effacer</button></li>`; };
-  return `${j ? `<a class="case" style="--c:var(--bleu)" href="#/parcours/voir-${j}">${ic('ascenseur')}<b>Mon parcours d'aujourd'hui</b><span>${ech(resume(decoder(j)))}</span></a>` : '<p>Vous n\'avez pas de parcours pour aujourd\'hui. Le jour de votre visite, scannez le QR code donné par l\'équipe.</p>'}
+  return `${j ? `<a class="case" style="--c:var(--bleu)" href="#/parcours/voir-${j}">${ic('ascenseur')}<b>Mon parcours d'aujourd'hui</b><span>${ech(resume(decoder(j)))}</span></a>` : '<p>Vous n\'avez pas de parcours pour aujourd\'hui. Le jour de votre visite, scannez le QR code donné par l\'équipe, ou écrivez vous-même vos rendez-vous.</p>'}
   <button type="button" class="bouton" id="scanner">${ic('photo')}Scanner mon QR code</button>
   <div id="lecteur" class="lecteur" hidden></div>
+  <a class="bouton clair" href="#/parcours/moi">${ic('liste')}Écrire mes rendez-vous moi-même</a>
   <h2 class="p-titre">Mes parcours</h2>
   ${autres.length ? `<ul class="p-liste">${autres.map(ligne).join('')}</ul><button type="button" class="bouton clair" id="tout-oublier">Effacer tous mes parcours</button>` : '<p>Aucun autre parcours gardé.</p>'}
   <p class="note">Vos parcours sont gardés sur ce téléphone seulement, sans votre nom. Rien n'est envoyé.</p>
@@ -432,6 +434,8 @@ function mesParcours() {
 }
 function parcours(id) {
   if (id === 'creer') return creer();
+  if (id === 'moi') { brouillonMoi = { date: isoDe(ajd()), lignes: [] }; editeMoi = ''; return creer('moi'); }
+  if (id && id.startsWith('modifier-')) { const s0 = id.slice(9), p = decoder(s0); if (p) { brouillonMoi = { date: isoDe(p.date), lignes: enLignes(p) }; editeMoi = s0; return creer('moi'); } }
   if (id && id.startsWith('voir-')) { const s = id.slice(5); return vueParcours(s, gardes().includes(s)); }
   if (id) { const ok = decoder(id); if (ok) ajouterParcours(id); return vueParcours(id, !!ok); }
   return mesParcours();
@@ -439,21 +443,34 @@ function parcours(id) {
 /* Écran de l'équipe : rien n'est enregistré, le brouillon reste en mémoire jusqu'à la fermeture de la page */
 const isoDe = d => d.slice(0, 4) + '-' + d.slice(4, 6) + '-' + d.slice(6, 8);
 let brouillon = { date: isoDe(ajd()), lignes: [] };
+/* Le patient peut aussi écrire lui-même ses rendez-vous : même formulaire, mais enregistré sur SON téléphone (comme un parcours scanné), sans QR code */
+let brouillonMoi = { date: isoDe(ajd()), lignes: [] }, editeMoi = '';
+const courant = () => $('.creer[data-mode="moi"]') ? brouillonMoi : brouillon;
+const enLignes = p => p.items.map(x => ({ heure: x.heure, code: x.code, nom: x.nom, etage: x.etage, route: x.route }));
+function garderMoi() {
+  lireBrouillon(); const b = brouillonMoi, lignes = b.lignes.filter(l => l.nom.trim()), m = $('#p-erreur');
+  if (!lignes.length) { m.textContent = 'Ajoutez au moins un rendez-vous avec son nom.'; return; }
+  const d = b.date.replace(/-/g, ''), avant = !editeMoi && gardes().find(x => x.slice(0, 8) === d); // le même jour qu'un parcours déjà gardé : on ajoute à ce parcours
+  const s = coder(b.date, [...(avant ? enLignes(decoder(avant)) : []), ...lignes]);
+  if (editeMoi) garder(gardes().filter(x => x !== editeMoi));
+  ajouterParcours(s); editeMoi = ''; brouillonMoi = { date: isoDe(ajd()), lignes: [] }; location.hash = '#/parcours/voir-' + s;
+}
 const ligneRdv = (l, k) => `<div class="p-ligne" data-k="${k}"><label class="p-n"><small>Rendez-vous</small><input maxlength="60" placeholder="Écrivez le rendez-vous" value="${ech(l.nom)}"></label><label class="p-h"><small>Heure</small><input type="time" value="${ech(l.heure)}"></label><label class="p-e"><small>Étage</small><input maxlength="8" placeholder="à vérifier" value="${ech(l.etage)}"></label><label class="p-r"><small>Route</small><input maxlength="8" placeholder="à vérifier" value="${ech(l.route)}"></label><button type="button" data-enleve="${k}" aria-label="Retirer ce rendez-vous">✕</button></div>`;
-function creer() {
-  return `<div class="creer"><p class="attention">Ne mettez ni nom, ni date de naissance, ni numéro de patient. Rien n'est enregistré.</p>
-  <div class="formulaire"><label for="p-date">Date du rendez-vous</label><input type="date" id="p-date" value="${ech(brouillon.date)}">
+function creer(mode) {
+  const moi = mode === 'moi', b = moi ? brouillonMoi : brouillon;
+  return `<div class="creer" data-mode="${moi ? 'moi' : 'equipe'}">${moi ? `<h2 class="p-titre">${editeMoi ? 'Modifier mon parcours' : 'Écrire mes rendez-vous'}</h2><p class="note">Ajoutez vos rendez-vous avec l'heure, l'étage et la route s'ils sont sur votre convocation. Ils restent sur ce téléphone seulement.</p><p class="attention">N'écrivez pas votre nom. Si vous ne connaissez pas l'étage ou la route, laissez vide : demandez à l'accueil.</p>` : '<p class="attention">Ne mettez ni nom, ni date de naissance, ni numéro de patient. Rien n\'est enregistré.</p>'}
+  <div class="formulaire"><label for="p-date">Date du rendez-vous</label><input type="date" id="p-date" value="${ech(b.date)}">
   <p class="p-lbl">Ajouter un rendez-vous fréquent (étage et route remplis tout seuls)</p>
   <div class="p-raccourcis">${raccourcis().map(p => `<button type="button" class="bouton clair" data-ajoute="${p.code}">+ ${ech(p.court || p.nom)}</button>`).join('')}</div>
   <p class="p-lbl">Les rendez-vous de la journée</p>
-  <div id="p-lignes">${brouillon.lignes.map(ligneRdv).join('')}</div>
+  <div id="p-lignes">${b.lignes.map(ligneRdv).join('')}</div>
   <button type="button" class="bouton clair" data-ajoute="x">+ Autre rendez-vous (texte libre)</button></div>
-  <div class="p-qr" id="p-qr" aria-live="polite"></div></div>`;
+  ${moi ? `<button type="button" class="bouton" id="p-garder">Enregistrer sur mon téléphone</button><p id="p-erreur" class="p-erreur" role="status"></p><a class="bouton clair" href="#/parcours">Annuler</a>` : '<div class="p-qr" id="p-qr" aria-live="polite"></div>'}</div>`;
 }
 function lireBrouillon() {
   const d = $('#p-date'); if (!d) return;
-  brouillon.date = d.value || isoDe(ajd());
-  brouillon.lignes = $$('.p-ligne').map(r => { const [n, h, e, ro] = $$('input', r).map(i => i.value); return { ...brouillon.lignes[+r.dataset.k], heure: h, nom: n, etage: e, route: ro }; });
+  const b = courant(); b.date = d.value || isoDe(ajd());
+  b.lignes = $$('.p-ligne').map(r => { const [n, h, e, ro] = $$('input', r).map(i => i.value); return { ...b.lignes[+r.dataset.k], heure: h, nom: n, etage: e, route: ro }; });
 }
 function dessinerParcours() {
   const z = $('#p-qr'); if (!z) return;
@@ -473,8 +490,8 @@ function dessinerParcours() {
 function ajouterRdv(code) {
   lireBrouillon();
   const p = raccourcis().find(x => x.code === code);
-  brouillon.lignes.push(p ? { heure: '', code: p.code, nom: p.nom, etage: p.etage, route: p.route } : { heure: '', nom: '', etage: '', route: '' });
-  $('#p-lignes').innerHTML = brouillon.lignes.map(ligneRdv).join(''); dessinerParcours();
+  const b = courant(); b.lignes.push(p ? { heure: '', code: p.code, nom: p.nom, etage: p.etage, route: p.route } : { heure: '', nom: '', etage: '', route: '' });
+  $('#p-lignes').innerHTML = b.lignes.map(ligneRdv).join(''); dessinerParcours();
   const r = $$('.p-ligne').pop(); $(p ? '.p-h input' : '.p-n input', r).focus();
 }
 /* Lecteur de QR code dans l'application (utile quand le guide est installé sur l'écran d'accueil) */
@@ -602,7 +619,8 @@ document.addEventListener('click', async e => {
   else if (b.id === 'scanner') ouvrirLecteur();
   else if (b.id === 'fermer-lecteur') { arreterLecteur(); $('#lecteur').hidden = true; $('#lecteur').innerHTML = ''; $('#scanner').hidden = false; }
   else if (b.dataset.ajoute) ajouterRdv(b.dataset.ajoute);
-  else if (b.dataset.enleve) { lireBrouillon(); brouillon.lignes.splice(+b.dataset.enleve, 1); $('#p-lignes').innerHTML = brouillon.lignes.map(ligneRdv).join(''); dessinerParcours(); }
+  else if (b.dataset.enleve) { lireBrouillon(); const c = courant(); c.lignes.splice(+b.dataset.enleve, 1); $('#p-lignes').innerHTML = c.lignes.map(ligneRdv).join(''); dessinerParcours(); }
+  else if (b.id === 'p-garder') garderMoi();
   else if (b.id === 'p-vider') { brouillon = { date: isoDe(ajd()), lignes: [] }; afficher(); }
   else if (b.dataset.oublie) { if (confirm('Effacer ce parcours de ce téléphone ?')) { garder(gardes().filter(x => x !== b.dataset.oublie)); afficher(); } }
   else if (b.id === 'tout-oublier') { if (confirm('Effacer tous vos parcours gardés sur ce téléphone ? Ils ne pourront pas être récupérés, sauf en scannant à nouveau le QR code.')) { garder([]); afficher(); } }
