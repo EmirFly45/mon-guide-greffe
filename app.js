@@ -412,15 +412,14 @@ function vueParcours(s, garde) {
   const p = decoder(s); if (!p) return `<p class="attention">Ce QR code ne contient pas de parcours lisible. Demandez un nouveau QR code à l'équipe.</p><a class="bouton clair" href="#/parcours">Mes parcours</a>`;
   const d = p.date, t = ajd();
   return `<h2 class="p-titre">Votre parcours du ${jourLong(d)}</h2>
-  <a class="bouton clair vers-contact" href="#/contact">${ic('telephone')}Nous contacter : numéros et horaires</a>
+  ${boutonTel(R.coordination.telephone, 'Nous contacter :')}
   ${d < t ? '<p class="note">Ce parcours est passé. Il reste dans vos anciens parcours.</p>' : d > t ? '<p class="note">Ce parcours est prévu pour un autre jour. Gardez-le pour ce jour-là.</p>' : ''}
   <p class="note">Suivez les étapes dans l'ordre. L'ordre peut changer : écoutez toujours les consignes de l'équipe.</p>
   <ol class="parcours">${p.items.map(x => `<li><span class="p-heure">${x.heure ? heureLisible(x.heure) : '–'}</span><div class="p-carte${x.etage && x.route ? '' : ' incomplet'}"><b>${ech(x.nom)}</b>${x.detail ? `<small>${ech(x.detail)}</small>` : ''}<p>${pastilleLieu('ascenseur', 'Niveau', x.etage)}${pastilleLieu('lieu', 'Route', x.route)}</p>${x.etage && x.route ? '' : '<p class="p-aide">Demandez votre chemin à l\'accueil.</p>'}${x.lien ? `<a href="#/${x.lien}">Voir la fiche de l'examen ›</a>` : ''}</div></li>`).join('')}</ol>
   ${garde ? `<p class="note">Ce parcours est gardé sur ce téléphone seulement, sans votre nom. Vous le retrouvez dans « Mon parcours ».</p>${ios() && !autonome() ? '<p class="note">Vous avez installé le guide sur l\'écran d\'accueil ? Ouvrez-le et touchez « Scanner mon QR code » : ce parcours y sera aussi gardé.</p>' : ''}` : ''}
   ${garde ? `<a class="bouton clair" href="#/parcours/modifier-${s}">Modifier ou ajouter un rendez-vous</a>` : ''}
   <a class="bouton clair" href="#/parcours">Tous mes parcours</a>
-  ${boutonTel(R.coordination.telephone, 'Une question pendant la journée :')}<p class="p-heures">Ou repassez par le bureau de la transplantation : niveau +6, route 65.</p>
-  <a class="bouton clair" href="#/contact">${ic('telephone')}Nous contacter : tous les numéros et horaires</a>`;
+  ${boutonTel(R.coordination.telephone, 'Nous contacter :')}<p class="p-heures">Ou repassez par le bureau de la transplantation : niveau +6, route 65.</p>`;
 }
 function mesParcours() {
   const l = gardes(), j = parcoursDuJour(), autres = l.filter(x => x !== j);
@@ -460,7 +459,7 @@ function garderMoi() {
 const ligneRdv = (l, k) => `<div class="p-ligne" data-k="${k}"><label class="p-n"><small>Rendez-vous</small><input maxlength="60" placeholder="Écrivez le rendez-vous" value="${ech(l.nom)}"></label><label class="p-h"><small>Heure</small><input type="time" value="${ech(l.heure)}"></label><label class="p-e"><small>Étage</small><input maxlength="8" placeholder="à vérifier" value="${ech(l.etage)}"></label><label class="p-r"><small>Route</small><input maxlength="8" placeholder="à vérifier" value="${ech(l.route)}"></label><button type="button" data-enleve="${k}" aria-label="Retirer ce rendez-vous">✕</button></div>`;
 function creer(mode) {
   const moi = mode === 'moi', b = moi ? brouillonMoi : brouillon;
-  return `<div class="creer" data-mode="${moi ? 'moi' : 'equipe'}"><a class="bouton clair vers-contact" href="#/contact">${ic('telephone')}Nous contacter : numéros et horaires</a>${moi ? `<h2 class="p-titre">${editeMoi ? 'Modifier mon parcours' : 'Écrire mes rendez-vous'}</h2><p class="note">Ajoutez vos rendez-vous avec l'heure, l'étage et la route s'ils sont sur votre convocation. Ils restent sur ce téléphone seulement.</p><p class="attention">N'écrivez pas votre nom. Si vous ne connaissez pas l'étage ou la route, laissez vide : demandez à l'accueil.</p>` : '<p class="attention">Ne mettez ni nom, ni date de naissance, ni numéro de patient. Rien n\'est enregistré.</p>'}
+  return `<div class="creer" data-mode="${moi ? 'moi' : 'equipe'}">${boutonTel(R.coordination.telephone, 'Nous contacter :')}${moi ? `<h2 class="p-titre">${editeMoi ? 'Modifier mon parcours' : 'Écrire mes rendez-vous'}</h2><p class="note">Ajoutez vos rendez-vous avec l'heure, l'étage et la route s'ils sont sur votre convocation. Ils restent sur ce téléphone seulement.</p><p class="attention">N'écrivez pas votre nom. Si vous ne connaissez pas l'étage ou la route, laissez vide : demandez à l'accueil.</p>` : '<p class="attention">Ne mettez ni nom, ni date de naissance, ni numéro de patient. Rien n\'est enregistré.</p>'}
   <div class="formulaire"><label for="p-date">Date du rendez-vous</label><input type="date" id="p-date" value="${ech(b.date)}">
   <p class="p-lbl">Ajouter un rendez-vous fréquent (étage et route remplis tout seuls)</p>
   <div class="p-raccourcis">${raccourcis().map(p => `<button type="button" class="bouton clair" data-ajoute="${p.code}">+ ${ech(p.court || p.nom)}</button>`).join('')}</div>

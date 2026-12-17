@@ -138,5 +138,3 @@ h1,h2,h3,.aspects figcaption,.album figcaption{hyphens:auto}
 @media(max-width:560px){.p-ligne{grid-template-columns:minmax(7rem,1.4fr) 1fr 1fr 2.4rem;grid-template-areas:"n n n x" "h e r ."}}
 @media print{#page:has(.creer)>h1,#page:has(.creer) .avis,.creer>.attention,.creer>.formulaire,.p-qr>:not(.p-imprime){display:none}.p-qr{border:0}.p-imprime{display:block;text-align:left}.p-imprime .qr svg{width:6cm;height:6cm}}
 .p-erreur{color:var(--rouge);font-weight:700;margin:.2rem 0}.p-erreur:empty{display:none}
-.vers-contact{border-width:3px}
-@media print{.vers-contact{display:none}}
