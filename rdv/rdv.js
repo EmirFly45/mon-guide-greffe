@@ -7,14 +7,14 @@
 // NE JAMAIS changer la lettre d'un rendez-vous fréquent : elle est écrite dans les QR codes déjà donnés.
 (() => {
 'use strict';
-const COORDINATEURS = '02 764 61 00', HEURES = 'Appels urgents : 8h–15h. Non urgents : 10h–12h.';
+const QUESTIONS = '02 764 61 09', BUREAU = 'Ou repassez par le bureau de la transplantation : niveau +6, route 65.';
 const RACCOURCIS = [
   { code: 'p', nom: 'Prise de sang', court: 'Prise de sang', detail: 'Bureau de la transplantation', etage: '+6', route: '65' },
-  { code: 'b', nom: 'Biopsie cardiaque', court: 'Biopsie', etage: '−1', route: '355' },
+  { code: 'b', nom: 'Biopsie cardiaque', court: 'Biopsie', etage: '−2', route: '584' },
   { code: 'r', nom: 'Radiographie du thorax', court: 'RX thorax', etage: '−2', route: '610' },
   { code: 'e', nom: 'Électrocardiogramme', court: 'ECG', etage: '−2', route: '555' },
   { code: 'h', nom: 'Échographie du cœur', court: 'Écho cœur', etage: '−2', route: '588' },
-  { code: 'c', nom: 'Consultation cardiologue', court: 'Cardiologue', etage: '−2', route: '555' }
+  { code: 'c', nom: 'Consultation cardiologue', court: 'Cardiologue', etage: '−2', route: '555', heure: '13:00' }
 ];
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const page = $('#page');
@@ -51,14 +51,14 @@ function decoder(s) {
 const pastille = (txt, val, vide) => val ? `<span class="repere">${txt} ${ech(val)}</span>` : `<span class="repere a-verifier">${vide} à vérifier</span>`;
 function patient(s) {
   const p = decoder(s);
-  if (!p) return `<p class="attention">Ce QR code ne contient pas de rendez-vous lisibles. Demandez un nouveau QR code à l'équipe.</p>${telLien(COORDINATEURS, 'Coordinateurs :')}`;
+  if (!p) return `<p class="attention">Ce QR code ne contient pas de rendez-vous lisibles. Demandez un nouveau QR code à l'équipe.</p>${telLien(QUESTIONS, 'Une question :')}`;
   const t = ajd();
   return `<h1>Votre parcours du ${ech(jourLong(p.date))}</h1>
   ${p.date < t ? '<p class="note">Ce parcours est passé.</p>' : p.date > t ? '<p class="note">Ce parcours est prévu pour un autre jour.</p>' : ''}
   <p class="note">Suivez les étapes dans l'ordre. L'ordre peut changer : écoutez toujours les consignes de l'équipe.</p>
   <ol class="parcours">${p.items.map(x => `<li><span class="p-heure">${x.heure ? heureLisible(x.heure) : '–'}</span><div class="p-carte${x.etage && x.route ? '' : ' incomplet'}"><b>${ech(x.nom)}</b>${x.detail ? `<small>${ech(x.detail)}</small>` : ''}<p>${pastille('Niveau', x.etage, 'Étage')}${pastille('Route', x.route, 'Route')}</p>${x.etage && x.route ? '' : '<p class="p-aide">Demandez votre chemin à l\'accueil.</p>'}</div></li>`).join('')}</ol>
   <p class="note">Gardez la feuille avec le QR code : vous pouvez le scanner à nouveau à tout moment. Rien n'est enregistré sur ce téléphone.</p>
-  ${telLien(COORDINATEURS, 'Une question ? Coordinateurs :')}<p class="p-heures">${HEURES}</p>`;
+  ${telLien(QUESTIONS, 'Une question pendant la journée :')}<p class="p-heures">${BUREAU}</p>`;
 }
 
 /* ---------- Écran de l'équipe ---------- */
@@ -91,7 +91,7 @@ function dessiner() {
   <button type="button" class="bouton clair" id="p-vider">Nouveau parcours</button>
   <div class="p-imprime"><h2>Votre parcours du ${ech(jourLong(p.date))}</h2><div class="qr">${svg}</div><p>Scannez ce code avec l'appareil photo de votre téléphone.</p>
   <table><tr><th>Heure</th><th>Rendez-vous</th><th>Étage</th><th>Route</th></tr>${p.items.map(x => `<tr><td>${x.heure ? heureLisible(x.heure) : ''}</td><td>${ech(x.nom)}</td><td>${x.etage ? ech(x.etage) : 'à vérifier'}</td><td>${x.route ? ech(x.route) : 'à vérifier'}</td></tr>`).join('')}</table>
-  <p>L'ordre peut changer : écoutez toujours les consignes de l'équipe. Coordinateurs : ${COORDINATEURS}. Urgence vitale : 112.</p></div>`;
+  <p>L'ordre peut changer : écoutez toujours les consignes de l'équipe. Une question pendant la journée : ${QUESTIONS}, ou repassez par le bureau du 6e étage (route 65). Urgence vitale : 112.</p></div>`;
 }
 const redessinerLignes = () => { $('#p-lignes').innerHTML = brouillon.lignes.map(ligneRdv).join(''); dessiner(); };
 
@@ -109,7 +109,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.ajoute) {
     lire(); const p = RACCOURCIS.find(x => x.code === b.dataset.ajoute);
-    brouillon.lignes.push(p ? { heure: '', code: p.code, nom: p.nom, etage: p.etage, route: p.route } : { heure: '', nom: '', etage: '', route: '' });
+    brouillon.lignes.push(p ? { heure: p.heure || '', code: p.code, nom: p.nom, etage: p.etage, route: p.route } : { heure: '', nom: '', etage: '', route: '' });
     redessinerLignes(); const r = $$('.p-ligne').pop(); $(p ? '.p-h input' : '.p-n input', r).focus();
   }
   else if (b.dataset.enleve) { lire(); brouillon.lignes.splice(+b.dataset.enleve, 1); redessinerLignes(); }

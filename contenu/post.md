@@ -65,6 +65,7 @@ Pour vous rendre ensuite pour 8h00 au +6 à la route 65 (bureau de la transplant
 - vérifier vos médicaments ;
 - répondre à vos questions et vous informer ;
 Ensuite, vous pouvez prendre vos médicaments et vous rendre à vos différents examens.
+Une question pendant la journée ? Appelez le 02 764 61 09 ou repassez par le bureau de la transplantation, au +6, route 65.
 A partir de 13h00, vous avez une consultation médicale au -2 à la route 555, pendant laquelle le médecin:
 - vous ausculte ;
 - vous donne les résultats de vos examens ;

@@ -33,7 +33,8 @@
    "route": "65",
    "texte": [
     "Un coordinateur prend vos paramètres et fait votre prise de sang.",
-    "Il vérifie vos médicaments et répond à vos questions."
+    "Il vérifie vos médicaments et répond à vos questions.",
+    "Une question pendant la journée ? Appelez le 02 764 61 09 ou repassez par ce bureau du 6e étage."
    ],
    "chemin": [],
    "icone": "goutte",
@@ -55,8 +56,8 @@
   {
    "titre": "Biopsie cardiaque, si elle est prévue",
    "heure": "Matinée",
-   "etage": "−1",
-   "route": "355",
+   "etage": "−2",
+   "route": "584",
    "texte": [
     "La radiographie du thorax se fait toujours après la biopsie."
    ],

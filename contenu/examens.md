@@ -68,7 +68,7 @@ Le microcathétérisme permet de mesurer différentes pressions dans votre cœur
 ### Pendant
 Cet examen peut se faire à l'effort ou au repos.
 # Biopsie cardiaque {#biopsie}
-@lieu Niveau −1, route 355
+@lieu Niveau −2, route 584
 @anim biopsie
 ### Quand ?
 Les biopsies cardiaques sont essentiellement réalisées pendant les deux premières années qui suivent votre transplantation cardiaque. Elles sont fréquentes au début et s'espacent avec le temps. Après deux ans, vous n'avez plus de biopsie cardiaque, sauf si votre situation médicale le nécessite.

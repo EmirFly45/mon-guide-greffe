@@ -5,7 +5,7 @@
    "titre": "Cardiologie, chirurgie et hospitalisation",
    "icone": "coeur",
    "services": [
-    { "id": "cardiologie", "nom": "Cardiologie : consultation de suivi", "mots": "cardiologue cardiologie consultation medecin", "tel": [""], "etage": "−2", "route": "555", "note": "Lieu de la consultation médicale lors d'une visite de suivi." },
+    { "id": "cardiologie", "nom": "Cardiologie : consultation de suivi", "mots": "cardiologue cardiologie consultation medecin", "tel": [""], "etage": "−2", "route": "555", "note": "Lieu de la consultation médicale lors d'une visite de suivi, à partir de 13h00." },
     { "id": "chirurgie-cardiaque", "nom": "Chirurgie cardiaque", "mots": "chirurgien chirurgie operation", "tel": [""], "etage": "", "route": "" },
     { "id": "soins-intensifs", "nom": "Soins intensifs (CVI 1 et CVI 2)", "mots": "soins intensifs cvi reanimation", "visites": "soins-intensifs", "lien": ["post/visites", "Heures de visite"] },
     { "id": "unite-61", "nom": "Unité 61", "mots": "unite hospitalisation chambre u61 infirmieres", "tel": ["02 764 61 03"], "etage": "+6", "route": "", "note": "Chambre : 02 764 06 + numéro de la chambre.", "lien": ["post/visites", "Heures de visite"] },
