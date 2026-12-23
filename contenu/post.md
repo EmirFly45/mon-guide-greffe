@@ -249,7 +249,8 @@ Dans les mois qui suivent, nous vous conseillons de continuer votre entrainement
 Passé la période de revalidation encadrée, il est primordial (même si vous n'avez pas une âme de sportif) de maintenir une activité physique régulière. Privilégiez l'endurance à l'activité physique intense.
 [[post/revalidation|Revalidation cardiaque : vos droits et les démarches]]
 ## Revalidation cardiaque et kiné {#revalidation}
-Après une greffe du cœur, vous avez droit à un programme de revalidation cardiaque, remboursé en grande partie par votre mutuelle. Il se fait au Centre de Réadaptation pour Cardiaques de Saint-Luc, avec une équipe : médecin, kiné, psychologue, assistante sociale, diététicienne.
+Après une greffe du cœur, vous avez droit à un programme de revalidation cardiaque, remboursé en grande partie par votre mutuelle. Il se fait dans un centre de revalidation cardiaque agréé par l'INAMI (qui a la convention avec les mutuelles), avec une équipe : médecin, kiné, psychologue, assistante sociale, diététicienne.
+À Saint-Luc, c'est le Centre de Réadaptation pour Cardiaques. Il existe aussi des centres agréés partout en Belgique : voir la liste plus bas.
 {{pictos:lit=Pendant l'hospitalisation : séances individuelles;velo=Après la sortie : séances en groupe;calendrier=Jusqu'à 10 mois après la sortie;document=Votre signature est obligatoire pour le remboursement}}
 ### Pendant l'hospitalisation
 - Séances individuelles, seul avec l'équipe.
@@ -280,6 +281,97 @@ Après une greffe du cœur, vous avez droit à un programme de revalidation card
 - Les autres jours, une kiné chez un kiné en ville reste possible avec une prescription. Demandez à votre kiné quel remboursement s'applique.
 !! Parlez-en à l'équipe avant de prendre un kiné en ville pendant le programme de revalidation.
 Centre de Réadaptation pour Cardiaques de Saint-Luc : 02/764.18.25
+### Les centres agréés en Belgique
+Ces 66 centres ont la convention INAMI de revalidation cardiaque (liste officielle de l'INAMI).
+- Pendant l'hospitalisation, la revalidation se fait dans l'hôpital où vous êtes hospitalisé.
+- Après la sortie, demandez à l'équipe si vous pouvez continuer dans un centre plus proche de chez vous. Parlez-en avant votre sortie.
+**Bruxelles**
+|= Ville | Hôpital
+| Bruxelles (Woluwe) | Cliniques universitaires Saint-Luc
+| Anderlecht | Hôpital Erasme (H.U.B)
+| Etterbeek | Cliniques de l'Europe – site Saint-Michel
+| Uccle | Cliniques de l'Europe – site Sainte-Élisabeth
+| Jette | UZ Brussel
+| Neder-Over-Heembeek | CHU Brugmann – site Reine Astrid
+| Bruxelles | CHU Saint-Pierre – site César De Paepe
+| Auderghem | CHIREC – Hôpital Delta
+**Brabant wallon**
+|= Ville | Hôpital
+| Ottignies | Clinique Saint-Pierre
+| Nivelles | Pôle hospitalier Jolimont – Hôpital de Nivelles
+**Hainaut**
+|= Ville | Hôpital
+| Montigny-le-Tilleul | CHU de Charleroi – André Vésale
+| Lodelinsart | CHU de Charleroi – Marie Curie
+| Tournai | CHwapi – site Union
+| La Louvière | Pôle hospitalier Jolimont – Hôpital de Jolimont
+**Liège**
+|= Ville | Hôpital
+| Liège | CHR Citadelle
+| Seraing | CHBA (Bois de l'Abbaye)
+| Liège (Sart-Tilman) | CHU de Liège
+| Esneux | CHU de Liège – site Ourthe-Amblève
+| Chênée | CHU de Liège – Notre-Dame des Bruyères
+| Huy | CHR de Huy
+| Verviers | CHR Verviers East Belgium – La Tourelle
+**Namur**
+|= Ville | Hôpital
+| Mont-Godinne | CHU UCL Namur – site Godinne
+| Bouge | Clinique Saint-Luc
+**Brabant flamand**
+|= Ville | Hôpital
+| Leuven | UZ Leuven – Gasthuisberg
+| Asse | OLV Ziekenhuis – campus Asse
+| Halle | AZ Sint-Maria
+**Anvers**
+|= Ville | Hôpital
+| Bonheiden | Imelda Ziekenhuis
+| Edegem | UZA
+| Turnhout | AZ Turnhout – Sint-Jozef
+| Anvers | ZNA Middelheim
+| Merksem | ZNA Jan Palfijn
+| Deurne | AZ Monica
+| Brasschaat | AZ Klina
+| Herentals | AZ Herentals
+| Geel | Ziekenhuis Geel
+| Rumst | AZ Rivierenland – campus Rumst
+| Lier | Heilig Hart Ziekenhuis
+| Malines | AZ Sint-Maarten
+**Limbourg**
+|= Ville | Hôpital
+| Hasselt | Jessa Ziekenhuis – Virga Jesse
+| Genk | ZOL – Sint-Jan
+| Maaseik | ZOL – Maas en Kempen
+| Pelt | Noorderhart – Mariaziekenhuis
+| Heusden-Zolder | Sint-Franciscus Ziekenhuis
+| Saint-Trond | Sint-Trudo Ziekenhuis
+| Tongres | AZ Vesalius
+**Flandre orientale**
+|= Ville | Hôpital
+| Gand | UZ Gent
+| Gand | AZ Maria Middelares
+| Gand | AZ Sint-Lucas
+| Alost | OLV Ziekenhuis – campus Aalst
+| Alost | ASZ – campus Aalst
+| Wetteren | ASZ – campus Wetteren
+| Grammont | ASZ – campus Geraardsbergen
+| Termonde | AZ Sint-Blasius – Dendermonde
+| Zele | AZ Sint-Blasius – campus Zele
+| Zottegem | AZ Sint-Elisabeth
+| Saint-Nicolas | VITAZ – campus Sint-Niklaas
+| Eeklo | AZ Alma
+**Flandre occidentale**
+|= Ville | Hôpital
+| Bruges | AZ Sint-Jan
+| Bruges | AZ Sint-Lucas
+| Courtrai | AZ Groeninge – Kennedylaan
+| Ostende | AZ Oostende – campus Damiaan
+| Ostende | AZ Oostende – campus Serruys
+| Roulers | AZ Delta
+| Ypres | Jan Yperman Ziekenhuis
+| Tielt | Sint-Andriesziekenhuis
+| Blankenberge | AZ Zeno – campus Blankenberge
+[[https://www.inami.fgov.be/SiteCollectionDocuments/liste_centre_reeducation_conventionne_7821_fr.pdf|Liste officielle de l'INAMI (PDF)]]
 ## Reprise du travail {#travail}
 Après une période raisonnable de plusieurs mois de revalidation, si vous êtes en âge de travailler et que celui-ci est adapté à votre nouvelle situation, nous vous soutenons dans votre retour à la vie active.
 ## Sexualité {#sexualite}
