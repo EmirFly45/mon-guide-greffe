@@ -247,6 +247,39 @@ Pratiquer une activité physique régulière est essentiel pour entretenir ou am
 Pendant les trois premiers mois qui suivent votre transplantation, votre kinésithérapeute vous aide à domicile à poursuivre les exercices physiques initiés lors de votre hospitalisation.
 Dans les mois qui suivent, nous vous conseillons de continuer votre entrainement régulier et progressif dans un centre de réadaptation cardiaque. C'est l'occasion de développer votre capacité physique et de découvrir vos nouvelles possibilités dans un cadre contrôlé et sécurisant.
 Passé la période de revalidation encadrée, il est primordial (même si vous n'avez pas une âme de sportif) de maintenir une activité physique régulière. Privilégiez l'endurance à l'activité physique intense.
+[[post/revalidation|Revalidation cardiaque : vos droits et les démarches]]
+## Revalidation cardiaque et kiné {#revalidation}
+Après une greffe du cœur, vous avez droit à un programme de revalidation cardiaque, remboursé en grande partie par votre mutuelle. Il se fait au Centre de Réadaptation pour Cardiaques de Saint-Luc, avec une équipe : médecin, kiné, psychologue, assistante sociale, diététicienne.
+{{pictos:lit=Pendant l'hospitalisation : séances individuelles;velo=Après la sortie : séances en groupe;calendrier=Jusqu'à 10 mois après la sortie;document=Votre signature est obligatoire pour le remboursement}}
+### Pendant l'hospitalisation
+- Séances individuelles, seul avec l'équipe.
+- Au maximum 30 séances, d'au moins 30 minutes.
+- Au maximum 1 séance par jour.
+- Au début, le médecin et l'équipe font une évaluation pour adapter le programme à vous.
+### Après la sortie de l'hôpital
+- Séances en groupe, avec 8 personnes au maximum pour l'entraînement.
+- Au maximum **90 séances**, d'au moins 1 heure.
+- En général 5 fois par semaine, au maximum 1 séance par jour.
+- À faire dans les **10 mois** qui suivent votre sortie de l'hôpital.
+- Les autres patients cardiaques ont droit à 45 séances en 6 mois. Après une greffe, vous avez droit au double.
+- Les séances en groupe peuvent déjà commencer pendant l'hospitalisation.
+### Les papiers : votre signature est obligatoire
+- Le centre remplit la demande de remboursement pour votre mutuelle, avec la prescription et l'évaluation.
+- **Vous devez signer cette demande**, vous ou une personne qui vous représente.
+- Sans votre signature, la demande ne part pas à la mutuelle.
+- **Pas de signature, pas de remboursement** : la mutuelle ne rembourse pas les séances.
+- Signez dès que l'équipe vous présente le document, au début de la revalidation.
+- La demande doit arriver vite chez le médecin-conseil de la mutuelle. Les séances faites plus de 30 jours avant la réception de la demande ne sont pas remboursées.
+- Si la mutuelle ne refuse pas dans les 2 semaines, la demande est acceptée.
+### Ce que vous payez
+- La mutuelle paie directement le centre.
+- Vous payez une petite part par séance (le ticket modérateur). Elle est plus basse si vous avez le statut BIM (intervention majorée).
+- Pendant l'hospitalisation, vous payez aussi les frais habituels de séjour.
+### Et le kiné en ville ?
+- Les jours où vous avez une séance de revalidation, la mutuelle ne rembourse pas en plus une séance de kiné ni une consultation chez le cardiologue ou l'interniste.
+- Les autres jours, une kiné chez un kiné en ville reste possible avec une prescription. Demandez à votre kiné quel remboursement s'applique.
+!! Parlez-en à l'équipe avant de prendre un kiné en ville pendant le programme de revalidation.
+Centre de Réadaptation pour Cardiaques de Saint-Luc : 02/764.18.25
 ## Reprise du travail {#travail}
 Après une période raisonnable de plusieurs mois de revalidation, si vous êtes en âge de travailler et que celui-ci est adapté à votre nouvelle situation, nous vous soutenons dans votre retour à la vie active.
 ## Sexualité {#sexualite}
