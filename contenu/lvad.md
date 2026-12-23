@@ -56,6 +56,29 @@ La plupart des personnes se sentent mieux et peuvent reprendre des activités. P
 - Gardez sur vous votre liste de médicaments et les numéros de l'équipe.
 - Protégez le contrôleur et les batteries de la pluie.
 - Attachez votre ceinture en voiture.
+## Revalidation cardiaque {#revalidation}
+Après la pose de l'assistance cardiaque, vous avez droit à un programme de revalidation cardiaque, remboursé en grande partie par votre mutuelle. Il se fait dans un centre de revalidation cardiaque agréé par l'INAMI, avec une équipe : médecin, kiné, psychologue, assistante sociale, diététicienne.
+{{pictos:lit=Pendant l'hospitalisation : séances individuelles;velo=Après la sortie : séances en groupe;calendrier=Jusqu'à 6 mois après la sortie;document=Votre signature est obligatoire pour le remboursement}}
+### Pendant l'hospitalisation
+- Séances individuelles, seul avec l'équipe.
+- Au maximum 30 séances, d'au moins 30 minutes.
+- Au maximum 1 séance par jour.
+### Après la sortie de l'hôpital
+- Séances en groupe, avec 8 personnes au maximum pour l'entraînement.
+- Au maximum **45 séances**, d'au moins 1 heure.
+- En général 5 fois par semaine, au maximum 1 séance par jour.
+- À faire dans les **6 mois** qui suivent votre sortie de l'hôpital.
+- Tous les centres n'ont pas l'habitude des assistances cardiaques. Demandez à l'équipe où continuer, avant votre sortie.
+### Les papiers : votre signature est obligatoire
+- Le centre remplit la demande de remboursement pour votre mutuelle.
+- **Vous devez signer cette demande**, vous ou une personne qui vous représente.
+- **Pas de signature, pas de remboursement** : la mutuelle ne rembourse pas les séances.
+- Signez dès que l'équipe vous présente le document, au début de la revalidation.
+### Pendant les séances
+- Emportez toujours votre matériel de secours : le contrôleur de rechange et des batteries chargées.
+- Protégez le câble et la sortie du câble pendant les exercices.
+- Les jours de séance, la mutuelle ne rembourse pas en plus une séance de kiné en ville.
+[[post/revalidation|Ce que vous payez et la liste des centres agréés en Belgique]]
 ## En cas de panne de courant {#panne}
 - Passez sur vos batteries.
 - Prévenez l'équipe si la panne se prolonge, pour organiser une solution avant que les batteries soient vides.
