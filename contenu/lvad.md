@@ -77,7 +77,7 @@ Après la pose de l'assistance cardiaque, vous avez droit à un programme de rev
 ### Pendant les séances
 - Emportez toujours votre matériel de secours : le contrôleur de rechange et des batteries chargées.
 - Protégez le câble et la sortie du câble pendant les exercices.
-- Les jours de séance, la mutuelle ne rembourse pas en plus une séance de kiné en ville.
+- Les jours de séance, la mutuelle ne rembourse pas en plus une séance chez votre kiné (à domicile ou au cabinet).
 [[post/revalidation|Ce que vous payez et la liste des centres agréés en Belgique]]
 ## En cas de panne de courant {#panne}
 - Passez sur vos batteries.
