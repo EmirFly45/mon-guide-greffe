@@ -258,7 +258,7 @@ Après une greffe du cœur, vous avez droit à un programme de revalidation card
 - Au maximum 1 séance par jour.
 - Au début, le médecin et l'équipe font une évaluation pour adapter le programme à vous.
 ### Après la sortie de l'hôpital
-- **Les 3 premiers mois** après la greffe : un kiné vient chez vous, à domicile, avec une prescription. Il vous aide à continuer les exercices commencés à l'hôpital.
+- **Dès votre sortie**, vous pouvez déjà commencer la kiné à domicile, avec une prescription. Le kiné vous aide à continuer les exercices commencés à l'hôpital.
 - **Ensuite, vers 3 mois après la greffe** : notre équipe vous conseille de commencer la revalidation dans un centre agréé.
 - Séances en groupe, avec 8 personnes au maximum pour l'entraînement.
 - Au maximum **90 séances**, d'au moins 1 heure.
@@ -278,7 +278,7 @@ Après une greffe du cœur, vous avez droit à un programme de revalidation card
 - Vous payez une petite part par séance (le ticket modérateur). Elle est plus basse si vous avez le statut BIM (intervention majorée).
 - Pendant l'hospitalisation, vous payez aussi les frais habituels de séjour.
 ### Et le kiné à domicile ?
-- Avant le centre (les 3 premiers mois) : c'est le kiné à domicile qui vous fait faire vos exercices.
+- De votre sortie jusqu'au début du centre : c'est le kiné à domicile qui vous fait faire vos exercices.
 - Pendant le programme au centre : les jours où vous avez une séance de revalidation, la mutuelle ne rembourse pas en plus une séance de kiné ni une consultation chez le cardiologue ou l'interniste.
 !! Parlez-en à l'équipe si vous voulez garder votre kiné pendant le programme au centre.
 Centre de Réadaptation pour Cardiaques de Saint-Luc : 02/764.18.25
