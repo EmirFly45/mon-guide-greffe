@@ -281,7 +281,7 @@ Après une greffe du cœur, vous avez droit à un programme de revalidation card
 - De votre sortie jusqu'au début du centre : c'est le kiné à domicile qui vous fait faire vos exercices.
 - Pendant le programme au centre : les jours où vous avez une séance de revalidation, la mutuelle ne rembourse pas en plus une séance de kiné ni une consultation chez le cardiologue ou l'interniste.
 !! Parlez-en à l'équipe si vous voulez garder votre kiné pendant le programme au centre.
-Centre de Réadaptation pour Cardiaques de Saint-Luc : 02/764.18.25
+Centre de Réadaptation pour Cardiaques de Saint-Luc : 02 764 19 36 (niveau −1, route 323)
 ### Les centres agréés en Belgique
 Ces 66 centres ont la convention INAMI de revalidation cardiaque (liste officielle de l'INAMI).
 - Pendant l'hospitalisation, la revalidation se fait dans l'hôpital où vous êtes hospitalisé.
